@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6460f4a7f7f7fd948bfa149be9ecbe01, type: 3}
+  m_Name: PlayerStraightMissile
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.ProjectileData
+  <prefab>k__BackingField: {fileID: 7842271681529085943, guid: 7a6f5babcedd2b14785d41c18a4f291a, type: 3}
+  <speed>k__BackingField: 60

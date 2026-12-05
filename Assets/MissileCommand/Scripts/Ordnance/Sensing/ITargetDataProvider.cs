@@ -1,0 +1,11 @@
+using System;
+using UnityEngine;
+
+namespace BP.MissileCommand
+{ 
+    public interface ITargetDataProvider
+    {
+        ITarget TargetInstance { get; }
+        HitSphere Target { get; }
+    }
+}

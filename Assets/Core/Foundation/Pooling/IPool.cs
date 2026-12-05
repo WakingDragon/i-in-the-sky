@@ -8,7 +8,7 @@ namespace BP.Core.Foundation.Pooling
     /// </summary>
     public interface IPool
     {
-        T Acquire<T>(ObjectData data, Vector3 pos, Quaternion rot) where T : Component;
+        T Acquire<T>(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent) where T : Component;
 
         void Release(GameObject instance);
     }

@@ -17,7 +17,7 @@ namespace BP.MissileCommand
         private float tickTimer = 0f;
 
         [SerializeField]
-        private BaseTargetsSet targetsSet;
+        private BaseTargetsRegister targets;
 
         [SerializeField]
         private AttackWaves attackWaves;
@@ -58,7 +58,7 @@ namespace BP.MissileCommand
 
         private bool HasTargets()
         {
-            if (targetsSet == null || targetsSet.TargetCount == 0)
+            if (targets == null || targets.TargetCount == 0)
             {
                 Debug.LogWarning("No targets assigned");
                 return false;
@@ -93,7 +93,7 @@ namespace BP.MissileCommand
                 attackWaveManager.Setup(
                     attackWaves, 
                     launchAreaDefiner, 
-                    targetsSet);
+                    targets);
                 return false;
             }
             return true;

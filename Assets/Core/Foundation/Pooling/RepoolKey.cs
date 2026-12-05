@@ -7,9 +7,8 @@ namespace BP.Core.Foundation.Pooling
     /// </summary>
     public class RepoolKey : MonoBehaviour
     {
-        public ObjectData Key { get; private set; }
-
-        public void SetKey(ObjectData key) => Key = key;
+        public GameObject Key { get; private set; }
+        public void SetKey(GameObject prefab) => Key = prefab;
 
     }
 }
