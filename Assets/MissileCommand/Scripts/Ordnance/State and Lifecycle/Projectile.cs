@@ -5,10 +5,9 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class Projectile : MonoBehaviour, IProjectileDataProvider, ILaunchNotifier, ITargetDataProvider, IHitTargetNotifier
+    public class Projectile : MonoBehaviour, IProjectileDataProvider, ILaunchNotifier, IHitTargetNotifier
     {
         public ProjectileData Data { get; private set; }
-        public Vector3 Launchpoint { get; private set; }
         
         public ProjectileState State = ProjectileState.Packed;
 
@@ -17,8 +16,12 @@ namespace BP.MissileCommand
         private ITargetReachedNotifier targetReachedNotifier;
         private IDestroyedNotifier destroyedNotifier;
         private IDetonator detonator;
+        private EnemyOrdnanceRegistrar registrar;
 
-        //extras
+        private ITerminationEffect[] terminationEffects;
+
+        //helpers
+        public FlightControl Flight { get; private set; }
         private Repacker repacker;
 
         //IProjectileDataProvider
@@ -28,20 +31,17 @@ namespace BP.MissileCommand
         public event Action Launched;
         public event Action<Vector3> HitPosition;
 
-        //IHitRadiusProvider
-        public float HitRadius => Data.HitRadius;
-
-
-        //ITargetDataProvider
-        public HitSphere Target { get; private set; }
-        public ITarget TargetInstance { get; private set; } //optional reference to target
 
         #region initialisation
         private void Awake()
         {
+            Flight = GetComponent<FlightControl>();
             mover = GetComponent<IProjectileMover>();
             detonator = GetComponent<IDetonator>();
+            registrar = GetComponent<EnemyOrdnanceRegistrar>();
             repacker = new Repacker(transform);
+
+            terminationEffects = GetComponents<ITerminationEffect>();
 
             targetReachedNotifier = GetComponent<ITargetReachedNotifier>();
             if (targetReachedNotifier != null) targetReachedNotifier.TargetReached += TargetReached;
@@ -65,11 +65,11 @@ namespace BP.MissileCommand
             switch (State)
             {
                 case ProjectileState.Launched:
-                    Launched?.Invoke(); //e.g. ordnanceregistrar
+                    Launched?.Invoke();
                     break;
 
-                case ProjectileState.HitTarget:
-                    HitPosition?.Invoke(Target.Position); //e.g. fx
+                case ProjectileState.HitTarget: //will both become Terminate
+                    HitPosition?.Invoke(Flight.Ctx.TargetSphere.Position); //e.g. fx
                     break;
 
                 case ProjectileState.Repacking:
@@ -79,29 +79,24 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        #region PrepareForLaunch
-        public void PrepareForLaunch(Vector3 launchPoint, ITarget instance)
-        {
-            TargetInstance = instance;
-            TargetInstance.TargetDestroyed += RemoveTargetIfAlreadyDestroyed;
-            PrepareForLaunch(launchPoint, TargetInstance.TargetSphere);
-        }
-
-        public void PrepareForLaunch(Vector3 launchPoint, HitSphere target)
+        #region PrepareForFlight
+        public void PrepareForFlight(
+            Vector3 launchPoint, 
+            HitSphere target, 
+            ITarget instance = null)
         {
             UpdateState(ProjectileState.PrepareForLaunch);
 
-            Launchpoint = launchPoint;
-            Target = target;
-            mover.SetTargetAndSpeed(
-                new HitSphere(Launchpoint,Data.HitRadius), 
-                Target, 
-                Data.speed);
+            var ctx = Flight.FlightPlan(
+                launchSphere: new HitSphere(launchPoint, Data.HitRadius),
+                targetSphere: instance?.TargetSphere ?? target,
+                speed: Data.speed,
+                buffer: Consts.ENEMY_SENSITIVITY,
+                targetInstance: instance
+                );
 
-            if (targetReachedNotifier != null) 
-                targetReachedNotifier.SetProfile(
-                    Consts.ENEMY_SENSITIVITY, 
-                    Consts.BASE_RADIUS);
+            mover.SetFlightContext(ctx);
+            if(registrar != null) registrar.RegisterOrdnance();
         }
         #endregion
 
@@ -111,27 +106,44 @@ namespace BP.MissileCommand
             gameObject.SetActive(true);
             mover.StartMoving();
             UpdateState(ProjectileState.Launched);
+            
         }
         #endregion
 
-        #region TargetHit and Destroyed - from events
-        private void RemoveTargetIfAlreadyDestroyed()
+        #region Termination
+        private void RunTerminationEffects(TerminationReason reason)
         {
-            if (TargetInstance == null) return;
-            TargetInstance.TargetDestroyed -= RemoveTargetIfAlreadyDestroyed;
-            TargetInstance = null;
+            var ctx = new TerminationContext(
+                transform.position,
+                Flight.TargetSphere,
+                Flight.TargetInstance,
+                Data.Damage
+                );
+
+            foreach (var effect in terminationEffects)
+            {
+                if(effect.TriggerReason == reason)
+                {
+                    effect.Apply(ctx);
+                }
+            }
         }
 
         private void TargetReached()
         {
-            detonator.Detonate(Target.Position, TargetInstance);
+            detonator.Detonate(Data.Damage, Flight.Ctx.TargetSphere.Position, Flight.TargetInstance);
             UpdateState(ProjectileState.HitTarget);
             Repack();
         }
 
         private void OnDestroyed()
         {
+            if (State == ProjectileState.Destroyed) return;
+
             UpdateState(ProjectileState.Destroyed);
+            if (registrar != null) registrar.RemoveOrdnance();
+            RunTerminationEffects(TerminationReason.Intercepted);
+
             Repack();
         }
         #endregion
@@ -139,8 +151,6 @@ namespace BP.MissileCommand
         #region Repack and repool
         private void Repack()
         {
-            if(TargetInstance!= null) TargetInstance.TargetDestroyed -= RemoveTargetIfAlreadyDestroyed;
-            TargetInstance = null;
             repacker.Repack();
             State = ProjectileState.Packed;
         }
@@ -148,8 +158,11 @@ namespace BP.MissileCommand
 
         private void OnDrawGizmos()
         {
+            if (!Application.isPlaying) return;
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, HitRadius);
+            Gizmos.DrawWireSphere(
+                transform.position, 
+                Data.HitRadius);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace BP.MissileCommand
         [SerializeField]
         private AoeData flakData;
 
-        public void Detonate(Vector3 pos, ITarget target = null)
+        public void Detonate(Dmg dmg, Vector3 pos, ITarget target = null)
         {            
             if (flakData == null)
             {

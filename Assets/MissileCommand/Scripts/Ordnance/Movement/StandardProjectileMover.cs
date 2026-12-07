@@ -9,10 +9,7 @@ namespace BP.MissileCommand
     public class StandardProjectileMover : MonoBehaviour, IProjectileMover, IRepackable
     {
         private Rigidbody rb;
-        private Vector3 launchPoint;
-        private HitSphere hitSphere;
-        private HitSphere target;
-        private float speed;
+        private FlightContext ctx;
         private bool moving = false;
 
         private ITargetReachedNotifier distanceChecker;
@@ -26,17 +23,10 @@ namespace BP.MissileCommand
         }
 
         #region IProjectileMover
-        public void SetTargetAndSpeed(
-            HitSphere launchpointSphere, 
-            HitSphere target, 
-            float speed)
+        public void SetFlightContext(FlightContext ctx)
         {
-            launchPoint = launchpointSphere.Position;
-            hitSphere = launchpointSphere;
-            this.speed = speed;
-            this.target = target;
-
-            rb.position = launchPoint;
+            this.ctx = ctx;
+            rb.position = ctx.OrdnanceSphere.Position;
         }
 
         public void StartMoving()
@@ -49,9 +39,8 @@ namespace BP.MissileCommand
         public void Repack()
         {
             moving = false;
-            launchPoint = Vector3.zero;
-            target = new HitSphere();
-            rb.position = launchPoint;
+            ctx = new FlightContext();
+            rb.position = Vector3.zero;
         }
         #endregion
 
@@ -61,19 +50,21 @@ namespace BP.MissileCommand
 
             Vector3 nextPosition = Vector3.MoveTowards(
                 rb.position,
-                target.Position,
-                speed * Time.fixedDeltaTime
+                ctx.TargetSphere.Position,
+                ctx.Speed * Time.fixedDeltaTime
             );
 
+            ctx.OrdnanceSphere = new HitSphere(nextPosition, ctx.OrdnanceSphere.HitRadius);
             rb.MovePosition(nextPosition);
-            CheckDistance(nextPosition);
+            CheckDistance();
         }
 
-        private void CheckDistance(Vector3 pos)
+        private void CheckDistance()
         {
             distanceChecker.CheckDistance(
-                target, 
-                new HitSphere(pos,hitSphere.HitRadius)
+                ctx.TargetSphere, 
+                ctx.OrdnanceSphere, 
+                ctx.Buffer
                 );
         }
     }

@@ -4,7 +4,8 @@ namespace BP.MissileCommand
 { 
     public interface IProjectileMover
     {
-        void SetTargetAndSpeed(HitSphere atLaunch, HitSphere target, float speed);
+        void SetFlightContext(FlightContext ctx);
+        //void SetTargetAndSpeed(HitSphere atLaunch, HitSphere target, float speed);
         void StartMoving();
     }
 }

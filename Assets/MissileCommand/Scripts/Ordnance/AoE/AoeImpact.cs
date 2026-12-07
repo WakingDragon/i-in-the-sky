@@ -9,6 +9,7 @@ namespace BP.MissileCommand
         public AoeState State = AoeState.Packed;
         private AoeSensor sensor;
         private AoeDamageDoer damagerDoer;
+        private AoeVFX vfx;
         private Transform t;
         private Repacker repacker;
 
@@ -26,19 +27,13 @@ namespace BP.MissileCommand
 
         public void Prepare()
         {
-            var dmg = new Dmg()
-            {
-                Type = DmgType.Kinetic,
-                Amount = 100f
-            };
-
             State = AoeState.Preparing;
             t = transform;
             if (sensor == null) sensor = GetComponent<AoeSensor>();
             if (repacker == null) repacker = new Repacker(t);
-            if (damagerDoer == null) damagerDoer = new AoeDamageDoer(dmg); //Issue - this will not update with new dmgs if we introduce upgrades
+            if (damagerDoer == null) damagerDoer = new AoeDamageDoer(Data.Damage); //Issue - this will not update with new dmgs if we introduce upgrades
+            if (vfx == null) vfx = GetComponent<AoeVFX>();
             sensor.Initialise();
-            //setup the visuals thing
         }
 
         public void Deploy()
@@ -47,6 +42,7 @@ namespace BP.MissileCommand
             gameObject.SetActive(true);
             sensor.Activate();
             isActive = true;
+            vfx.Activate(Data.StartRadius);
             //transmit dmg to each thing within range
         }
 
@@ -71,6 +67,7 @@ namespace BP.MissileCommand
                 );
 
             var sphere = new HitSphere(pos, r);
+            vfx.AdjustScale(r);
             var targetsFound = sensor.CheckTargets(dt, sphere);
             if (targetsFound.Count > 0) DestroyTargets(targetsFound);            
         }
@@ -101,6 +98,7 @@ namespace BP.MissileCommand
 
         private void OnDrawGizmos()
         {
+            if (!Application.isPlaying) return;
             Gizmos.color = Color.rebeccaPurple;
             Gizmos.DrawWireSphere(t.position, r);
         }

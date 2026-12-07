@@ -4,6 +4,6 @@ namespace BP.MissileCommand
 {
     public interface IDetonator
     {
-        void Detonate(Vector3 pos, ITarget victim = null);
+        void Detonate(Dmg dmg, Vector3 pos, ITarget victim = null);
     }
 }

@@ -6,6 +6,6 @@ namespace BP.MissileCommand
     public interface ITargetDataProvider
     {
         ITarget TargetInstance { get; }
-        HitSphere Target { get; }
+        HitSphere TargetSphere { get; }
     }
 }

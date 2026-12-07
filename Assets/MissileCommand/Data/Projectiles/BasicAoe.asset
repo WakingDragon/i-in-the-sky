@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: BasicAoe
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.AoeData
   <Prefab>k__BackingField: {fileID: 7842271681529085943, guid: d317d13be6c5a8049a19ef7865ca7851, type: 3}
+  <Damage>k__BackingField:
+    Type: 0
+    Amount: 100
   <Lifespan>k__BackingField: 3.5
   <StartRadius>k__BackingField: 1
   <MaxRadius>k__BackingField: 6

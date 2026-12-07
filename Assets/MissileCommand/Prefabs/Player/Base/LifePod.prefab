@@ -102,7 +102,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseDestructible
   <baseType>k__BackingField: 0
-  <HitRadius>k__BackingField: 2
+  <TargetSphere>k__BackingField:
+    Position: {x: 0, y: 0, z: 0}
+    HitRadius: 2
   baseRegister: {fileID: 11400000, guid: 69684c5fa2c2da5439b3a2cc514bc807, type: 2}
 --- !u!114 &8982671313562607993
 MonoBehaviour:

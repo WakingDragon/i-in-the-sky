@@ -10,6 +10,9 @@ namespace BP.MissileCommand
         public GameObject prefab { get; private set; }
 
         [field: SerializeField]
+        public Dmg Damage { get; private set; }
+
+        [field: SerializeField]
         public float speed { get; private set; } = 10f;
 
         [field: SerializeField]

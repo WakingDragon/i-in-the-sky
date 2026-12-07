@@ -4,17 +4,13 @@ namespace BP.MissileCommand
 {
     public class EnemyOrdnanceRegistrar : MonoBehaviour, IEnemyOrdnance, IRepackable
     {
-        private ILaunchNotifier launchNotifier;
         private IProjectileDataProvider dataProvider;
         public GameObject GameObject => gameObject;
         public float HitRadius { get; private set; }
+        private bool isLiveAmmo = false;
 
         private void Awake()
         {
-            launchNotifier = GetComponent<ILaunchNotifier>();
-            if (launchNotifier != null)
-                launchNotifier.Launched += RegisterOrdnance;
-
             dataProvider = GetComponent<IProjectileDataProvider>();
             if (dataProvider != null)
                 dataProvider.OnDataProvided += UpdateFromData;
@@ -27,14 +23,21 @@ namespace BP.MissileCommand
 
         public HitSphere Sphere => new HitSphere(transform.position, HitRadius);
 
-        private void RegisterOrdnance()
+        public void RegisterOrdnance()
         {
             LiveEnemyOrdnanceRegister.TrackOrdnance(this);
+            isLiveAmmo = true;
+        }
+
+        public void RemoveOrdnance()
+        {
+            LiveEnemyOrdnanceRegister.RemoveOrdnance(this);
+            isLiveAmmo = false;
         }
 
         public void Repack()
         {
-            LiveEnemyOrdnanceRegister.RemoveOrdnance(this);
+            if(isLiveAmmo) RemoveOrdnance();
         }
     }
 }

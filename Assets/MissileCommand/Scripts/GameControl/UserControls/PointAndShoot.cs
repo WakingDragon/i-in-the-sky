@@ -1,5 +1,6 @@
 using BP.Core.InputSystem.MouseOnly;
 using UnityEngine;
+//using UnityEngine.EventSystems;
 
 namespace BP.MissileCommand
 {
@@ -57,6 +58,12 @@ namespace BP.MissileCommand
 
         private void Fire()
         {
+            //if (EventSystem.current != null &&
+            //    EventSystem.current.IsPointerOverGameObject())
+            //{
+            //    return;
+            //}
+
             Ray ray = mainCamera.ScreenPointToRay(
                 MouseInput.Position);
 

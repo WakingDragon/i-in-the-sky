@@ -11,16 +11,13 @@ namespace BP.MissileCommand
             ITarget target = null)
         {
             var projectile = projectileData.CreateProjectile(launchPoint, Quaternion.identity);
-            if(target == null)
-            {
-                projectile.PrepareForLaunch(
-                    launchPoint, 
-                    targetSphere);
-            }
-            else
-            {
-                projectile.PrepareForLaunch(launchPoint, target);
-            }
+
+            projectile.PrepareForFlight(
+                launchPoint,
+                target?.TargetSphere ?? targetSphere, 
+                target
+                );
+
             projectile.Launch();
             return projectile;
         }

@@ -7,18 +7,8 @@ namespace BP.MissileCommand
     /// </summary>
     public class EnemyWarhead : MonoBehaviour, IDetonator
     {
-        private Dmg dmg;
-
-        private void Awake()
-        {
-            dmg = new Dmg()
-            {
-                Type = DmgType.Kinetic,
-                Amount = 100f
-            };
-        }
-
-        public void Detonate(Vector3 pos, ITarget target = null)
+        
+        public void Detonate(Dmg dmg, Vector3 pos, ITarget target = null)
         {
             //do damage if there is a target
             if (target == null) return;

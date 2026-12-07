@@ -13,4 +13,8 @@ MonoBehaviour:
   m_Name: EnemyStraightMissile
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.ProjectileData
   <prefab>k__BackingField: {fileID: 7842271681529085943, guid: 3d35ee045f7ee9544862b2657f658828, type: 3}
-  <speed>k__BackingField: 3
+  <Damage>k__BackingField:
+    Type: 0
+    Amount: 100
+  <speed>k__BackingField: 7
+  <HitRadius>k__BackingField: 1

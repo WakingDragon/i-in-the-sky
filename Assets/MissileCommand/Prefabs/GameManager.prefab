@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 468897077891267272}
   - component: {fileID: 2877649769164597568}
+  - component: {fileID: 2498997518675622675}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -44,3 +45,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bf8e6c10287ec04497b4b4e6fc3124e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MissileCommandGM
+  ui: {fileID: 2498997518675622675}
+--- !u!114 &2498997518675622675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779142304273252640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99682124c6c11754f999fabb7307803e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.UIManager
+  splash: {fileID: 0}
+  loadingCanvas: {fileID: 0}
+  hudCanvas: {fileID: 0}
+  menuCanvas: {fileID: 0}
