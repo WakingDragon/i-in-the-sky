@@ -6,6 +6,7 @@ namespace BP.MissileCommand
     [CreateAssetMenu(fileName = "BaseTargetsRegister", menuName = "BP/MissileCommand/BaseTargetsRegister")]
     public class BaseTargetsRegister : ScriptableObject
     {
+        [field:SerializeField]
         public int TargetCount { get; private set; } = 0;
         private List<ITarget> targets = new List<ITarget>();
 

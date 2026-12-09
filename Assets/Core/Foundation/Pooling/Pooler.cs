@@ -43,6 +43,21 @@ namespace BP.Core.Foundation.Pooling
             return t;
         }
 
+        public static GameObject Acquire(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent)
+        {
+            GameObject go;
+            if (poolManager == null)
+            {
+                go = InstantiateInstance(prefab, pos, rot, parent);
+            }
+            else
+            {
+                go = poolManager.Acquire(prefab, pos, rot, parent);
+            }
+            AttachRepoolKey(go, prefab);
+            return go;
+        }
+
         private static void AttachRepoolKey(GameObject go, GameObject prefab)
         {
             if(!go.TryGetComponent<RepoolKey>(out var repoolKey))

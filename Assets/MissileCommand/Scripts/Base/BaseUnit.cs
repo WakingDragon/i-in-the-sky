@@ -22,14 +22,20 @@ namespace BP.MissileCommand
 
         private void Awake()
         {
-            TargetSphere = new HitSphere(transform.position, TargetSphere.HitRadius);
             healthStateNotifier = GetComponent<IBaseHealthNotifier>();
             healthStateNotifier.HealthChanged += OnEnterHealthState;
+        }
+
+        public void Initialise(BaseManager manager, BaseTargetsRegister register)
+        {
+            baseRegister = register;
+
+            TargetSphere = new HitSphere(transform.position, TargetSphere.HitRadius);
 
             if (baseRegister == null) Debug.LogError($"No {nameof(baseRegister)} on {gameObject.name}");
         }
 
-        private void OnEnable()
+        public void Activate()
         {
             baseRegister.AddTarget(this);
         }

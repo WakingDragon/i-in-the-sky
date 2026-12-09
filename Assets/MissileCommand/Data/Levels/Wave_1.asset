@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a7de571c8511d4483ad49908f1772f, type: 3}
+  m_Name: Wave_1
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.AttackWaves
+  <Environment>k__BackingField: {fileID: 1678836367427244497, guid: aae9b322c1092c44a99b323d96d21c6f, type: 3}
+  <ProjectileData>k__BackingField: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
+  <MissileCount>k__BackingField: 12
+  <MissileSpeed>k__BackingField: 5
+  <ChanceOfMissileSplit>k__BackingField: 0
+  <BombData>k__BackingField: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
+  <BombCount>k__BackingField: 0
+  <BombSpeed>k__BackingField: 5
+  <MaxOrdnanceInPlay>k__BackingField: 10

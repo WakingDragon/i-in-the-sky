@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bf8e6c10287ec04497b4b4e6fc3124e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MissileCommandGM
+  masterAsset: {fileID: 11400000, guid: 94f38540d00905b47aa193f911241954, type: 2}
   ui: {fileID: 2498997518675622675}
 --- !u!114 &2498997518675622675
 MonoBehaviour:
@@ -60,5 +61,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.UIManager
   splash: {fileID: 0}
   loadingCanvas: {fileID: 0}
-  hudCanvas: {fileID: 0}
+  gameUI: {fileID: 0}
   menuCanvas: {fileID: 0}

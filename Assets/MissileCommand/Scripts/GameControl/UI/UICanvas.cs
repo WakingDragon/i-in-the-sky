@@ -6,7 +6,7 @@ namespace BP.MissileCommand
     public class UICanvas : MonoBehaviour
     {
         [field:SerializeField]
-        public GameState ActiveState { get; private set; }
+        public AppState ActiveState { get; private set; }
         public event Action<bool> OnChangeVisibility;
         public bool IsVisible { get; private set; }
 
@@ -23,6 +23,7 @@ namespace BP.MissileCommand
         public void ToggleVisibility(bool isActive)
         {
             gameObject.SetActive(isActive);
+            OnChangeVisibility?.Invoke(isActive);
         }
     }
 }

@@ -16,9 +16,10 @@ namespace BP.MissileCommand
             currentOrdnance = new List<IEnemyOrdnance>();
         }
 
-        public static bool CanFire()
+        public static bool CanFire(out int headroom)
         {
-            return (currentOrdnance.Count < maxOrdnanceInPlay);
+            headroom = maxOrdnanceInPlay - currentOrdnance.Count;
+            return headroom > 0;
         }
 
         public static void TrackOrdnance(IEnemyOrdnance thing)
@@ -27,7 +28,6 @@ namespace BP.MissileCommand
             {
                 currentOrdnance.Add(thing);
             }
-            //Debug.Log($"Ordnance count:{currentOrdnance.Count}");
         }
 
         public static void RemoveOrdnance(IEnemyOrdnance thing)

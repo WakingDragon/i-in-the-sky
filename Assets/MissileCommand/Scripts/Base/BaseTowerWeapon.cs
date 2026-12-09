@@ -22,12 +22,12 @@ namespace BP.MissileCommand
 
         private void OnEnable()
         {
-            MissileCommandPlayer.FireCommand += TryFire;
+            PlayerInputRouter.FireCommand += TryFire;
         }
 
         private void OnDisable()
         {
-            MissileCommandPlayer.FireCommand -= TryFire;
+            PlayerInputRouter.FireCommand -= TryFire;
         }
 
         private void TryFire(Vector3 target)

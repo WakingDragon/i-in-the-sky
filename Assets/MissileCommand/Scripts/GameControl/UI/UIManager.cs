@@ -13,7 +13,7 @@ namespace BP.MissileCommand
         private UICanvas loadingCanvas;
 
         [field: SerializeField]
-        private UICanvas hudCanvas;
+        private UICanvas gameUI;
 
         [field: SerializeField]
         private UICanvas menuCanvas;
@@ -27,7 +27,7 @@ namespace BP.MissileCommand
             canvases.Clear();
             InitialiseCanvas(splash);
             InitialiseCanvas(loadingCanvas);
-            InitialiseCanvas(hudCanvas);
+            InitialiseCanvas(gameUI);
             InitialiseCanvas(menuCanvas);
         }
 
@@ -42,19 +42,19 @@ namespace BP.MissileCommand
 
         public void UpdateGameState(UIStateContext newCtx)
         {
-            if (newCtx.State == ctx.State) return;
+            if (newCtx.AppState == ctx.AppState) return;
             ctx = newCtx;
 
             foreach(var canvas in canvases)
             {
-                canvas.ToggleVisibility(IsActiveInState(ctx.State, canvas.ActiveState));                
+                canvas.ToggleVisibility(IsActiveInState(ctx.AppState, canvas.ActiveState));                
             }
 
             return;
         }
-        private bool IsActiveInState(GameState state, GameState uiStates)
+        private bool IsActiveInState(AppState state, AppState uiStates)
         {
-            return uiStates == GameState.None ? false : (uiStates & state) != 0;
+            return uiStates == AppState.None ? false : (uiStates & state) != 0;
         }
     }
 }

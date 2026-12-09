@@ -10,6 +10,8 @@ namespace BP.Core.Foundation.Pooling
     {
         T Acquire<T>(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent) where T : Component;
 
+        GameObject Acquire(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent);
+
         void Release(GameObject instance);
     }
 }

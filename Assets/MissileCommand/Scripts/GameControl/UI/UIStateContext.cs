@@ -4,7 +4,7 @@ namespace BP.MissileCommand
 {
     public struct UIStateContext
     {
-        public GameState State;
+        public AppState AppState;
         public bool HasLiveGame;
     }
 }

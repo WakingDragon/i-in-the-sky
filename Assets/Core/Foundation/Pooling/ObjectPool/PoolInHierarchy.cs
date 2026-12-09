@@ -23,6 +23,14 @@ namespace BP.Core.Foundation.Pooling
             return instance.GetComponent<T>();
         }
 
+        public GameObject Acquire(GameObject prefab, Vector3 pos, Quaternion rot, Transform parent)
+        {
+            GetOrCreatePool(prefab, out var pool);
+            pool.FetchFromPool(out GameObject instance);
+            Pooler.SetPosRotT(instance, pos, rot, parent);
+            return instance;
+        }
+
         public void Release(GameObject instance)
         {
             if(InstanceHasValidKey(instance, out GameObject key))

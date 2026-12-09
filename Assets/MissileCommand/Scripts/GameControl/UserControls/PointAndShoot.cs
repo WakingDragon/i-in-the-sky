@@ -17,21 +17,10 @@ namespace BP.MissileCommand
         {
             mainCamera = Camera.main;
             reticule = GetComponent<RectTransform>();
-        }
 
-        private void OnEnable()
-        {
             MouseInput.PositionChanged += MoveReticule;
             MouseInput.LeftClicked += Fire;
             MouseInput.ModeChanged += ToggleReticuleAndCursor;
-            
-        }
-
-        private void OnDisable()
-        {
-            MouseInput.PositionChanged -= MoveReticule;
-            MouseInput.LeftClicked -= Fire;
-            MouseInput.ModeChanged -= ToggleReticuleAndCursor;
         }
 
         private void MoveReticule(Vector2 screenPosition)
@@ -58,12 +47,6 @@ namespace BP.MissileCommand
 
         private void Fire()
         {
-            //if (EventSystem.current != null &&
-            //    EventSystem.current.IsPointerOverGameObject())
-            //{
-            //    return;
-            //}
-
             Ray ray = mainCamera.ScreenPointToRay(
                 MouseInput.Position);
 
@@ -73,7 +56,7 @@ namespace BP.MissileCommand
                 target.z = 0f;
 
                 
-                MissileCommandPlayer.RequestFireCommand(target);
+                PlayerInputRouter.RequestFireCommand(target);
             }
         }
     }
