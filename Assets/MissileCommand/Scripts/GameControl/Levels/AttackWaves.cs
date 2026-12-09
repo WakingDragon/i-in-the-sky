@@ -20,7 +20,9 @@ namespace BP.MissileCommand
 
         [field: SerializeField]
         public float ChanceOfMissileSplit { get; private set; } = 0f;
-        public int MaxMissilesPerSalvo { get; private set; } = 0;
+
+        [field: SerializeField]
+        public int MaxMissilesPerSalvo { get; private set; } = 3;
 
 
         [field: Header("SmartBombs")]
@@ -33,8 +35,11 @@ namespace BP.MissileCommand
         [field: SerializeField]
         public float BombSpeed { get; private set; } = 5;
 
+        [field: SerializeField]
         public float ChanceOfBombSplit { get; private set; } = 0f;
-        public int MaxBombsPerSalvo { get; private set; } = 0;
+
+        [field: SerializeField]
+        public int MaxBombsPerSalvo { get; private set; } = 1;
 
 
         [field: Header("General Enemy Stats")]

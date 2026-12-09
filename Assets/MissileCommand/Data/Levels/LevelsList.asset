@@ -13,4 +13,9 @@ MonoBehaviour:
   m_Name: LevelsList
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Levels
   waves:
+  - {fileID: 11400000, guid: 181ba7088f2e6df43bf16cc06f7fa5e9, type: 2}
   - {fileID: 11400000, guid: e2c0ff45cebb1e248983ca96b1e30500, type: 2}
+  newWaves:
+  - PlayerAmmo: 0
+    MaxLiveOrdnance: 0
+    MaxMissiles: 0

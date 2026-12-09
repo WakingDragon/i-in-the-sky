@@ -20,6 +20,11 @@ namespace BP.MissileCommand
                 );
         }
 
+        public Vector3 GetLaunchpointAboveTarget(Vector3 targetPos)
+        {
+            return new Vector3(targetPos.x, spawnY, gameAreaZPosition);
+        }
+
         public Vector3 GetRandomSpawnLocation()
         {
             float randomX = Random.Range(minX, maxX);

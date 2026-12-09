@@ -9,8 +9,6 @@ namespace BP.MissileCommand
     /// </summary>
     public class Enemy : MonoBehaviour
     {
-        private float tickInterval;
-        private float tickTimer;
         private bool isReady = false;
         private bool isEnabled = false; //game state says this should be running
         private EnemyLaunchZone zone;
@@ -23,10 +21,6 @@ namespace BP.MissileCommand
 
         public void Initialise(MasterAsset master) //just setup, no level params
         {
-            //time
-            tickInterval = master.TickInterval;
-            tickTimer = 0f;
-
             //launch area definer
             zone = new EnemyLaunchZone();
             zone.Initialise(
@@ -64,12 +58,7 @@ namespace BP.MissileCommand
                 return;
             }
 
-            tickTimer += Time.deltaTime;
-            if (tickTimer >= tickInterval)
-            {
-                tickTimer = 0f;
-                attackControl.Tick();
-            }
+            attackControl.Tick(Time.deltaTime);
         }
 
         private void CheckReadiness()

@@ -33,6 +33,7 @@ namespace BP.MissileCommand
 
             //pass in the level data for this level
             currentWaveIndex = 0;
+            levels.Initialise();
             currentWave = levels.GetWave(currentWaveIndex);
 
             //set starting stats

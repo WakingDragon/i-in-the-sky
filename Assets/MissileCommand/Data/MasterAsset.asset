@@ -22,7 +22,7 @@ MonoBehaviour:
   TowerLocations:
   - {x: 0.2, y: 0, z: 4.5}
   EnemyPrefab: {fileID: 2384832256872224367, guid: 8bad6f9bf3559fd4dbaf38b29f2c9833, type: 3}
-  TickInterval: 2
+  TickInterval: 0.5
   SideMargin: 5
   VerticalOffset: 0
   GameAreaZPosition: 0

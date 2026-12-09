@@ -17,7 +17,11 @@ MonoBehaviour:
   <MissileCount>k__BackingField: 12
   <MissileSpeed>k__BackingField: 5
   <ChanceOfMissileSplit>k__BackingField: 0
+  <MaxMissilesPerSalvo>k__BackingField: 3
   <BombData>k__BackingField: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
   <BombCount>k__BackingField: 0
   <BombSpeed>k__BackingField: 5
-  <MaxOrdnanceInPlay>k__BackingField: 10
+  <ChanceOfBombSplit>k__BackingField: 0
+  <MaxBombsPerSalvo>k__BackingField: 1
+  <MaxOrdnanceInPlay>k__BackingField: 5
+  <SalvoInterval>k__BackingField: 5
