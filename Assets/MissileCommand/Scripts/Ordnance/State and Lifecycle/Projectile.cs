@@ -28,7 +28,7 @@ namespace BP.MissileCommand
         private Repacker repacker;
 
         //IProjectileDataProvider
-        public event Action<ProjectileData> OnMissileDataProvided;
+        //public event Action<ProjectileData> OnMissileDataProvided;
 
         //Lifecycle events: ILaunchNotifier, IHitTargetNotifier
         public event Action Launched;

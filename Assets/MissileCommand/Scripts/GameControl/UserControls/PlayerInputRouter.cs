@@ -14,7 +14,7 @@ namespace BP.MissileCommand
         public static event Action<Vector3> FireCommand;
         public static event Action PauseClicked;
         public static event Action NewGameClicked;
-        public static event Action ContinueGameClicked;
+        //public static event Action ContinueGameClicked;
 
         public static void RequestFireCommand(Vector3 target)
         {
