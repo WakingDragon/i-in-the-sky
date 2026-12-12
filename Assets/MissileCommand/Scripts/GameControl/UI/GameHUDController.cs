@@ -23,8 +23,7 @@ namespace BP.MissileCommand
             else
             {
                 reticule.gameObject.SetActive(false);
-            }
-            
+            }            
         }
     }
 }

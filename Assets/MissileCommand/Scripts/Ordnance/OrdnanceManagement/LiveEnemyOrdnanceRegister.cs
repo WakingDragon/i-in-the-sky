@@ -10,6 +10,8 @@ namespace BP.MissileCommand
 
         public static List<IEnemyOrdnance> currentOrdnance { get; private set; }
 
+        public static int Count => currentOrdnance.Count;
+
         public static void InitialiseOrdnanceInPlay(int max)
         {
             maxOrdnanceInPlay = max;

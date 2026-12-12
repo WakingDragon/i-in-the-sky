@@ -7,13 +7,16 @@ namespace BP.MissileCommand
     public class ProjectileData : ScriptableObject
     {
         [field: SerializeField]
+        public AmmoType AmmoType { get; private set; }
+
+        [field: SerializeField]
         public GameObject prefab { get; private set; }
 
         [field: SerializeField]
         public Dmg Damage { get; private set; }
 
         [field: SerializeField]
-        public float speed { get; private set; } = 10f;
+        public float Speed { get; private set; } = 10f; //used for player tower
 
         [field: SerializeField]
         public float HitRadius { get; private set; } = 2f;

@@ -10,12 +10,12 @@ namespace BP.MissileCommand
 
         public void Initialise(UICanvas canvas)
         {
-            HUDStats.OnScoreChanged += UpdateText;
+            GameStats.Score.OnScoreChanged += UpdateText;
         }
 
-        private void UpdateText(int newScore)
+        private void UpdateText(int scoreChange)
         {
-            scoretext.text = newScore.ToString();
+            scoretext.text = GameStats.Score.TotalScore.ToString();
         }
     }
 }

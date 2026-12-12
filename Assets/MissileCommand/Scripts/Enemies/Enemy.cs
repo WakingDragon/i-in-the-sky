@@ -1,5 +1,5 @@
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+using System;
 
 namespace BP.MissileCommand
 {
@@ -9,12 +9,12 @@ namespace BP.MissileCommand
     /// </summary>
     public class Enemy : MonoBehaviour
     {
-        private bool isReady = false;
+        private bool isSetUp = false;
         private bool isEnabled = false; //game state says this should be running
         private EnemyLaunchZone zone;
         private AttackController attackControl;
         private BaseTargetsRegister targets;
-        private AttackWaves currentWave;
+        private WaveData currentWave;
 
         public void Enable() => isEnabled = true;
         public void Disable() => isEnabled = false;
@@ -37,11 +37,11 @@ namespace BP.MissileCommand
             //set params
         }
 
-        public void PrepareWave(AttackWaves wave)
+        public void PrepareWave(WaveData waveData)
         {
-            currentWave = wave;
+            currentWave = waveData;
             attackControl.PrepareWave(
-                wave,
+                waveData,
                 targets);
 
             CheckReadiness();
@@ -52,7 +52,7 @@ namespace BP.MissileCommand
         {
             if (!isEnabled) return; 
 
-            if (!isReady)
+            if (!isSetUp)
             {
                 CheckReadiness();
                 return;
@@ -65,7 +65,7 @@ namespace BP.MissileCommand
         {
             if (HasTargets() && HasLaunchArea() && HasAttackWaves())
             {
-                isReady = true;
+                isSetUp = true;
             }
         }
 

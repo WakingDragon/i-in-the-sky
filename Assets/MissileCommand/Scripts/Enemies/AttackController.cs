@@ -6,11 +6,11 @@ namespace BP.MissileCommand
     {
         public bool IsReady { get; private set; } = false;
         private bool isOuttaAmmo = false;
-        private AttackWaves wave;
+        private WaveData waveData;
         private EnemyLaunchZone zone;
         private BaseTargetsRegister targets;
         private ProjectileLauncher launcher;
-        private Armoury armoury;
+        private EnemyArmoury armoury;
 
         //timing
         private float salvoInterval = 5f;
@@ -21,19 +21,19 @@ namespace BP.MissileCommand
         {
             zone = launchZone;
             launcher = new ProjectileLauncher();
-            armoury = new Armoury();
+            armoury = new EnemyArmoury();
         }
 
         public void PrepareWave(
-            AttackWaves newWave, 
+            WaveData newData, 
             BaseTargetsRegister newTargets)
         {
-            wave = newWave;            
+            waveData = newData;            
             targets = newTargets;
-            salvoInterval = wave.SalvoInterval;
-            armoury.PrepareWave(wave);
+            salvoInterval = waveData.SalvoInterval;
+            armoury.PrepareWave(waveData);
 
-            LiveEnemyOrdnanceRegister.InitialiseOrdnanceInPlay(wave.MaxOrdnanceInPlay);
+            LiveEnemyOrdnanceRegister.InitialiseOrdnanceInPlay(waveData.MaxLiveOrdnance);
 
             isOuttaAmmo = false;
 
@@ -55,9 +55,12 @@ namespace BP.MissileCommand
 
         private void Attack()
         {
-            //is firing possible?
+            //is the wave finished
+            CheckIfWaveCompleted();
             if (isOuttaAmmo) return;
-            if(!LiveEnemyOrdnanceRegister.CanFire(out int headroom))
+
+            //is firing possible?
+            if (!LiveEnemyOrdnanceRegister.CanFire(out int headroom))
                 return;
 
             //determine ammo type and salvo size
@@ -85,7 +88,8 @@ namespace BP.MissileCommand
                 var projectile = launcher.Launch(
                     launchpoint,
                     target.TargetSphere,
-                    wave.ProjectileData,
+                    ctx.Data,
+                    waveData.MissileSpeed,
                     target);
 
                 //decrement armoury stocks
@@ -96,10 +100,17 @@ namespace BP.MissileCommand
             CheckAmmoStocks();
         }
 
+        private void CheckIfWaveCompleted()
+        {
+            if (isOuttaAmmo && LiveEnemyOrdnanceRegister.Count <= 1)
+            {
+                App.Game.OnWaveCompleted();
+            }
+        }
+
         private void CheckAmmoStocks()
         {
             isOuttaAmmo = (armoury.RemainingAmmo <= 0);
-            if (isOuttaAmmo) Debug.Log($"Enemy out of ammo. Wave completed! Notify game that wave is complete.");
         }
     }
 }

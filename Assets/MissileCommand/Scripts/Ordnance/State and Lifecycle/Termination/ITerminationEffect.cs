@@ -7,6 +7,6 @@ namespace BP.MissileCommand
     public interface ITerminationEffect
     {
         TerminationReason TriggerReason { get; } //for what reason will this be triggered?
-        void Apply(TerminationContext ctx);
+        void ApplyTerminationEffect(TerminationContext ctx);
     }
 }

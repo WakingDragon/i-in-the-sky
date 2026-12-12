@@ -7,6 +7,6 @@ namespace BP.MissileCommand
         None,
         Missile,
         Bomb,
-        Flyer
+        Minion
     }
 }

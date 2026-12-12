@@ -5,6 +5,9 @@ namespace BP.MissileCommand
 {
     public class BaseManager : MonoBehaviour
     {
+        [SerializeField]
+        private ProjectileData playerAmmoData;
+
         private BaseTargetsRegister register;
         private BaseUnit podPrefab, towerPrefab;
         private Vector3[] podLayout, towerLayout;
@@ -19,11 +22,14 @@ namespace BP.MissileCommand
             register = master.BasesRegister;
         }
 
-        public void PrepareNewBase()
+        public void PrepareNewBase(WaveData waveData)
         {
             ClearAllBaseUnits();
+
             pods = BuildUnits(podPrefab, podLayout);
             towers = BuildUnits(towerPrefab, towerLayout);
+
+            GameplayConsts.SetMaxPodCount(pods.Length);
         }
 
         private BaseUnit[] BuildUnits(BaseUnit prefab, Vector3[] layout)
@@ -45,12 +51,12 @@ namespace BP.MissileCommand
             return items;
         }
 
-        private void InitialiseBase(BaseUnit b)
+        private void InitialiseBase(BaseUnit bu)
         {
             
-            b.Initialise(this, register);
-            b.gameObject.SetActive(true);
-            b.Activate();
+            bu.Initialise(this, register);
+            bu.gameObject.SetActive(true);
+            bu.Activate();
         }
 
         private void ClearAllBaseUnits()
@@ -75,5 +81,18 @@ namespace BP.MissileCommand
 
             register.ClearTargets();
         }
+
+        #region results
+        public void CalculateLifePodsBonus(WaveResult result)
+        {
+            int surviving = 0;
+            for(int i = 0; i < pods.Length; i++)
+            {
+                if (pods[i].HealthState != BaseHealthState.Ruined)
+                    surviving++;
+            }
+            result.RemainingLifePods = surviving;
+        }
+        #endregion
     }
 }

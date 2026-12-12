@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33bc7801c95ec8643b1a8e71d66a669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.BaseManager
+  playerAmmoData: {fileID: 11400000, guid: 3969ad7f7c13bd24ca367629f7fa3d93, type: 2}

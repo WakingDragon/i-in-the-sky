@@ -10,7 +10,7 @@ namespace BP.MissileCommand
         private WaveData baseWave;
 
         [Header("Per-Wave Increments")]
-        public int PlayerAmmoMod = 1;
+        public int PlayerAmmoMod = 0;
         public int MissilesCountMod = 1;
         public float MissileSpeedMod = 0.25f;
         public int MaxOrdnanceMod = 1;
@@ -26,9 +26,10 @@ namespace BP.MissileCommand
         {
             var wave = new WaveData();
             wave.InjectData(baseWave);
+            wave.SetIndex(newIndex);
             var multiplier = newIndex - baseIndex;
 
-            wave.PlayerAmmo += PlayerAmmoMod * multiplier;
+            wave.PlayerAmmoMod = PlayerAmmoMod;
             wave.MissileCount += MissilesCountMod * multiplier;
             wave.MissileSpeed += MissileSpeedMod * multiplier;
             wave.MaxLiveOrdnance += MaxOrdnanceMod * multiplier;

@@ -1,0 +1,67 @@
+using System;
+using UnityEngine;
+
+namespace BP.MissileCommand
+{
+    public class InfectionManager
+    {
+        public int InfectionRemaining { get; private set; } = 0;
+        public int MaxInfection { get; private set; } = 750;
+        public float PurgePercentage { get; private set; } = 0f;
+
+        private WaveData wave;
+
+        public event Action<float> OnPurgeChanged; //transmits the percentage of purge accomplished
+
+        #region lifecycle
+        public void Initialise()
+        {
+            AmmoEventBus.OnProjectileTerminated += OnProjectileIntercepted;
+        }
+
+        public void Shutdown()
+        {
+            AmmoEventBus.OnProjectileTerminated -= OnProjectileIntercepted;
+        }
+
+        public void StartNewGame(WaveData data)
+        {
+            wave = data;
+            InfectionRemaining = MaxInfection;
+            ChangeInfection(0);
+        }
+
+        public void StartNewWave(WaveData data)
+        {
+            wave = data;
+        }
+        #endregion
+
+        #region purge logging
+        private void OnProjectileIntercepted(TerminationContext ctx)
+        {
+            
+            var type = ctx.Data.AmmoType;
+            var change = wave.GetInfection(type);
+            ChangeInfection(change);
+        }
+
+        private void ChangeInfection(int change)
+        {
+            InfectionRemaining -= change;
+            PurgePercentage = (float)InfectionRemaining / (float)MaxInfection;
+            //Debug.Log($"{PurgePercentage}%");
+            OnPurgeChanged?.Invoke(PurgePercentage);
+        }
+        #endregion
+
+        #region results
+        public void UpdateWaveResult(WaveResult result)
+        {
+            //amount of infection purged
+            result.PurgePercentage = PurgePercentage;
+        }
+        #endregion
+    }
+}
+

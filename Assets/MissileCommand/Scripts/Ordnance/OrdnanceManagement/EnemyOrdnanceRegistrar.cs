@@ -2,23 +2,15 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class EnemyOrdnanceRegistrar : MonoBehaviour, IEnemyOrdnance, IRepackable
+    public class EnemyOrdnanceRegistrar : MonoBehaviour, IEnemyOrdnance, IRepackable, IAmmoDataConsumer
     {
-        private IProjectileDataProvider dataProvider;
         public GameObject GameObject => gameObject;
         public float HitRadius { get; private set; }
         private bool isLiveAmmo = false;
 
-        private void Awake()
+        public void SetAmmoData(ProjectileData newData)
         {
-            dataProvider = GetComponent<IProjectileDataProvider>();
-            if (dataProvider != null)
-                dataProvider.OnDataProvided += UpdateFromData;
-        }
-
-        private void UpdateFromData(ProjectileData data)
-        {
-            HitRadius = data.HitRadius;
+            HitRadius = newData.HitRadius;
         }
 
         public HitSphere Sphere => new HitSphere(transform.position, HitRadius);

@@ -10,23 +10,13 @@ namespace BP.MissileCommand
         public ITarget TargetInstance { get; private set; } //optional reference to target
 
         #region preflight: prepare ctxs
-        public FlightContext FlightPlan(
-            HitSphere launchSphere,
-            HitSphere targetSphere,
-            float speed,
-            float buffer,
+        public void FlightPlan(
+            FlightContext newCtx,
             ITarget targetInstance = null
             )
         {
-            SetNewTarget(targetSphere, targetInstance);
-
-            Ctx = new FlightContext(
-                TargetSphere,
-                launchSphere,
-                speed,
-                buffer
-                );
-            return Ctx;
+            SetNewTarget(newCtx.TargetSphere, targetInstance);
+            Ctx = newCtx;
         }
         #endregion
 

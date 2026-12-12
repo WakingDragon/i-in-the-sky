@@ -5,9 +5,9 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class Projectile : MonoBehaviour, IProjectileDataProvider, ILaunchNotifier, IHitTargetNotifier
+    public class Projectile : MonoBehaviour, ILaunchNotifier, IHitTargetNotifier
     {
-        public ProjectileData Data { get; private set; }
+        public ProjectileData MissileData { get; private set; }
         
         public ProjectileState State = ProjectileState.Packed;
 
@@ -19,13 +19,16 @@ namespace BP.MissileCommand
         private EnemyOrdnanceRegistrar registrar;
 
         private ITerminationEffect[] terminationEffects;
+        private IAmmoDataConsumer[] dataConsumers;
+        
+        
 
         //helpers
         public FlightControl Flight { get; private set; }
         private Repacker repacker;
 
         //IProjectileDataProvider
-        public event Action<ProjectileData> OnDataProvided;
+        public event Action<ProjectileData> OnMissileDataProvided;
 
         //Lifecycle events: ILaunchNotifier, IHitTargetNotifier
         public event Action Launched;
@@ -42,6 +45,7 @@ namespace BP.MissileCommand
             repacker = new Repacker(transform);
 
             terminationEffects = GetComponents<ITerminationEffect>();
+            dataConsumers = GetComponents<IAmmoDataConsumer>();
 
             targetReachedNotifier = GetComponent<ITargetReachedNotifier>();
             if (targetReachedNotifier != null) targetReachedNotifier.TargetReached += TargetReached;
@@ -53,8 +57,12 @@ namespace BP.MissileCommand
 
         public void SetData(ProjectileData data)
         {
-            Data = data;
-            OnDataProvided?.Invoke(Data);
+            MissileData = data;
+
+            foreach(var c in dataConsumers)
+            {
+                c.SetAmmoData(data);
+            }
         }
         #endregion
 
@@ -81,19 +89,13 @@ namespace BP.MissileCommand
 
         #region PrepareForFlight
         public void PrepareForFlight(
-            Vector3 launchPoint, 
-            HitSphere target, 
+            FlightContext ctx, 
             ITarget instance = null)
         {
             UpdateState(ProjectileState.PrepareForLaunch);
+            ctx.Buffer = 1f;
+            Flight.FlightPlan(ctx, instance);
 
-            var ctx = Flight.FlightPlan(
-                launchSphere: new HitSphere(launchPoint, Data.HitRadius),
-                targetSphere: instance?.TargetSphere ?? target,
-                speed: Data.speed,
-                buffer: Consts.ENEMY_SENSITIVITY,
-                targetInstance: instance
-                );
 
             mover.SetFlightContext(ctx);
             if(registrar != null) registrar.RegisterOrdnance();
@@ -117,21 +119,22 @@ namespace BP.MissileCommand
                 transform.position,
                 Flight.TargetSphere,
                 Flight.TargetInstance,
-                Data.Damage
+                MissileData,
+                reason
                 );
 
             foreach (var effect in terminationEffects)
             {
                 if(effect.TriggerReason == reason)
                 {
-                    effect.Apply(ctx);
+                    effect.ApplyTerminationEffect(ctx);
                 }
             }
         }
 
         private void TargetReached()
         {
-            detonator.Detonate(Data.Damage, Flight.Ctx.TargetSphere.Position, Flight.TargetInstance);
+            detonator.Detonate(MissileData.Damage, Flight.Ctx.TargetSphere.Position, Flight.TargetInstance);
             UpdateState(ProjectileState.HitTarget);
             Repack();
         }
@@ -162,7 +165,7 @@ namespace BP.MissileCommand
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(
                 transform.position, 
-                Data.HitRadius);
+                MissileData.HitRadius);
         }
     }
 }

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3d2ced21ceed8458e3e83861bb13ac, type: 3}
   m_Name: MasterAsset
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MasterAsset
+  EnvironmentPrefab: {fileID: 1678836367427244497, guid: aae9b322c1092c44a99b323d96d21c6f, type: 3}
   BaseManagerPrefab: {fileID: 9220237016937714137, guid: 90a93028960ebe14ea1d19cf679bfec5, type: 3}
   PodPrefab: {fileID: 882831568445216413, guid: 391e5821717d8a1419ca600eb6cadcaf, type: 3}
   PodLocations:

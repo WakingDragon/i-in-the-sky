@@ -7,19 +7,22 @@ namespace BP.MissileCommand
         public readonly Vector3 ProjectilePosition;
         public readonly HitSphere TargetSphere;
         public readonly ITarget LiveTarget;
-        public readonly Dmg Damage;
+        public readonly ProjectileData Data;
+        public readonly TerminationReason Reason;
 
         public TerminationContext(
             Vector3 projectilePosition,
             HitSphere targetSphere,
             ITarget liveTarget,
-            Dmg dmg
+            ProjectileData data,
+            TerminationReason reason
             )
         {
             ProjectilePosition = projectilePosition;
             TargetSphere = targetSphere;
             LiveTarget = liveTarget;
-            Damage = dmg;
+            Data = data;
+            Reason = reason;
         }
 
     }

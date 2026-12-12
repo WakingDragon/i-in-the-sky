@@ -10,7 +10,7 @@ namespace BP.MissileCommand
 
         public TerminationReason TriggerReason => TerminationReason.Intercepted;
 
-        public void Apply(TerminationContext ctx)
+        public void ApplyTerminationEffect(TerminationContext ctx)
         {
             FlakLauncher.DeployFlak(transform.position, flakData);
         }

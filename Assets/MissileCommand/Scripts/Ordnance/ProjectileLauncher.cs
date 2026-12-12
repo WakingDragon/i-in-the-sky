@@ -8,18 +8,22 @@ namespace BP.MissileCommand
             Vector3 launchPoint, 
             HitSphere targetSphere, 
             ProjectileData projectileData,
+            float speed,
             ITarget target = null)
         {
             var projectile = projectileData.CreateProjectile(launchPoint, Quaternion.identity);
 
-            projectile.PrepareForFlight(
-                launchPoint,
-                target?.TargetSphere ?? targetSphere, 
-                target
+            var ctx = new FlightContext(
+                target?.TargetSphere ?? targetSphere,
+                new HitSphere(launchPoint, projectileData.HitRadius),
+                speed,
+                0f
                 );
+
+            projectile.PrepareForFlight(ctx, target);
 
             projectile.Launch();
             return projectile;
-        }
+        }        
     }
 }
