@@ -3,11 +3,11 @@
     <ui:VisualElement name="settingsBg" class="menuBgStyle" style="flex-grow: 1;">
         <ui:Label text="settings" class="pageTitle"/>
         <ui:VisualElement style="flex-grow: 1; margin-top: 50px;">
-            <ui:VisualElement name="musicContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
-                <ui:Slider label="MUSIC" value="42" high-value="1" name="musicSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
+            <ui:VisualElement name="masterContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
+                <ui:Slider label="MASTER" value="42" high-value="1" name="masterSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="sfxContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
-                <ui:Slider label="SFX" value="42" high-value="1" name="sfxSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
+            <ui:VisualElement name="soundtrackContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
+                <ui:Slider label="MUSIC" value="42" high-value="1" name="soundtrackSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
             </ui:VisualElement>
             <ui:VisualElement style="flex-grow: 1;">
                 <ui:Button text="DONE" name="settingsDoneBtn" class="menuBtn" style="width: 50%; align-self: center;"/>

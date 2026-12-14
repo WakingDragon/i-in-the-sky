@@ -2,7 +2,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/PlanetPurgeStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#PlanetPurgeStyles"/>
     <ui:VisualElement name="splashBg" picking-mode="Ignore" class="fullscreenPanel" style="align-items: center; align-content: center;">
         <ui:VisualElement name="splashContentContainer" style="flex-grow: 1; justify-content: center;">
-            <ui:Label text="planet purge" name="splashText" class="splashFont" style="color: rgb(255, 0, 255); font-size: 180px; -unity-text-align: middle-center; -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(255, 166, 255); text-shadow: 0 0 30px rgb(255, 0, 244);"/>
+            <ui:Label text="i in the sky" name="splashText" class="splashFont" style="color: rgb(255, 0, 255); font-size: 180px; -unity-text-align: middle-center; -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(255, 166, 255); text-shadow: 0 0 30px rgb(255, 0, 244);"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

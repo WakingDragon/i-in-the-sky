@@ -12,3 +12,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccd46ab693c067d468f7152fea96d322, type: 3}
   m_Name: AudioSettings-WebGL
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.WebGLInitialiser
+  <Platform>k__BackingField: 0
+  <MaxAudioSources>k__BackingField: 32
+  <Mixer>k__BackingField: {fileID: 24100000, guid: ed32f00921de3974ca419805c8289931, type: 2}
+  <ChannelSettings>k__BackingField:
+  - key: 0
+    value:
+      Group: {fileID: 24300002, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: MasterVol
+  - key: 1
+    value:
+      Group: {fileID: 6332392332578591030, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: UIVol
+  - key: 2
+    value:
+      Group: {fileID: 4638374755145548603, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: AllMusicVol
+  - key: 3
+    value:
+      Group: {fileID: -4547708782329214319, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: Music1Vol
+  - key: 4
+    value:
+      Group: {fileID: 5009378095148235335, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: Music2Vol
+  - key: 5
+    value:
+      Group: {fileID: -4591544385728530772, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: Music3Vol
+  - key: 6
+    value:
+      Group: {fileID: 6999611402271673545, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: Music4Vol
+  - key: 7
+    value:
+      Group: {fileID: -6043849404850519256, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: AllSFXVol
+  - key: 8
+    value:
+      Group: {fileID: 648591625218698556, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: SFX1Vol
+  - key: 9
+    value:
+      Group: {fileID: 1080942342467254346, guid: ed32f00921de3974ca419805c8289931, type: 2}
+      VolumeParam: SFX2Vol

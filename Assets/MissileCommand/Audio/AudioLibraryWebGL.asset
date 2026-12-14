@@ -23,3 +23,7 @@ MonoBehaviour:
     value: {fileID: 8300000, guid: 41e929ccd23d6d146b5bace95e1bc696, type: 3}
   - key: {fileID: 11400000, guid: 9548fbafa01cb0c40a10347e188d0a47, type: 2}
     value: {fileID: 8300000, guid: 5ac24549258f74b44a3d626360335c44, type: 3}
+  - key: {fileID: 11400000, guid: 6e51ce50368253649b59d6f97e356ca8, type: 2}
+    value: {fileID: 8300000, guid: f3797ee03f6cc56439c07f3a6402c262, type: 3}
+  - key: {fileID: 11400000, guid: 8a3f5fd491082924982c0900920aa2c5, type: 2}
+    value: {fileID: 8300000, guid: e4d92cb1d1d282746a3f8272fa0abd2a, type: 3}
