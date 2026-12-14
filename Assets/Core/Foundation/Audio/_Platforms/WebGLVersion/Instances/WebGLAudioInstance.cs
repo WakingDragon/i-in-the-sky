@@ -1,5 +1,3 @@
-using BP.Core.Foundation.Pooling;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace BP.Core.Foundation.Audio.WebGL
@@ -9,7 +7,9 @@ namespace BP.Core.Foundation.Audio.WebGL
         public AudioInstanceState State { get; private set; }
         public Transform Transform => transform;
         private AudioSource src;
+        private bool repoolWhenDone = true;
 
+        #region lifecycle
         private void Awake()
         {
             src = GetComponent<AudioSource>();
@@ -17,20 +17,42 @@ namespace BP.Core.Foundation.Audio.WebGL
 
         public void Initialise(IAudioRequest request)
         {
+            if (src == null) src = GetComponent<AudioSource>();
+
+            var clipParams = request.Parameters;
+            var spatialCtx = request.SpatialCtx;
+
             //get local resource
             var webgl = (WebGLAudioRequest)request;
-            var resource = webgl.Resource;
 
             //config src
-            if (src == null) src = GetComponent<AudioSource>();
             UnityAudioSourceConfig.ConfigureUnityAudioSource(
                 src,
-                resource,
-                request.SpatialCtx.Mode,
-                request.Parameters
+                webgl.Resource,
+                webgl.MixerChannel,
+                spatialCtx.Mode,
+                clipParams
                 );
+
+            //check repool
+            if (clipParams.AutoRepool && !clipParams.Loop)
+            {
+                SetupRepool(clipParams.ClipLength, clipParams.Pitch.Pitch);
+            }
         }
 
+        private void Update()
+        {
+            if (State != AudioInstanceState.Live) return;
+
+            if(repoolWhenDone)
+            {
+                if (!src.isPlaying) Repack();
+            }
+        }
+        #endregion
+
+        #region commands
         public void Play()
         {
             State = AudioInstanceState.Live;
@@ -38,12 +60,35 @@ namespace BP.Core.Foundation.Audio.WebGL
             src.Play();
         }
 
+        public void Continue()
+        {
+            src.Play();
+        }
+
+        public void Stop()
+        {
+            src.Stop();
+        }
+
         public void Repack()
         {
             //do whatever is locally required
-
             State = AudioInstanceState.Packed;
+            src.Stop();
             AudioBoss.Pool.Return(this);
         }
+        #endregion
+
+        #region extra components
+        private void SetupRepool(float clipLength, float pitch)
+        {
+            if(clipLength <= 0f || pitch == 0f)
+            {
+                repoolWhenDone = false;
+                return;
+            }
+            repoolWhenDone = true;
+        }
+        #endregion
     }
 }

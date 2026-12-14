@@ -1,4 +1,6 @@
+using System.Xml.Schema;
 using Unity.VisualScripting;
+using UnityEditor.VersionControl;
 using UnityEngine;
 
 namespace BP.Core.Foundation.Audio.WebGL
@@ -16,10 +18,17 @@ namespace BP.Core.Foundation.Audio.WebGL
             return lib;
         }
 
-        public override IAudioPlayer GetPlayer(IAudioPool pool)
+        public override IMixer GetMixer()
+        {
+            var mixer = new WebGLMixer();
+            mixer.Initialise(assets.MasterAsset);
+            return mixer;
+        }
+
+        public override IAudioPlayer GetPlayer(IAudioPool pool, IMixer mixer)
         {
             var player = new WebGLAudioPlayer();
-            player.Initialise(pool);
+            player.Initialise(pool, assets.MasterAsset, mixer);
             return player;
         }
 

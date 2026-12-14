@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace BP.Core.Foundation.Audio
 {
@@ -10,13 +11,16 @@ namespace BP.Core.Foundation.Audio
         public static void ConfigureUnityAudioSource(
             AudioSource src,
             AudioClip resource,
+            AudioMixerGroup mixerGroup,
             SpatialMode spatialMode,
             ClipParams settings
             )
         {
             src.generator = resource;
+            src.outputAudioMixerGroup = mixerGroup;
             src.playOnAwake = false;
             src.loop = settings.Loop;
+            src.pitch = settings.Pitch.Pitch;
             SetSpatialBlendByMode(src, spatialMode, settings.SpatialBlend);
         }
 

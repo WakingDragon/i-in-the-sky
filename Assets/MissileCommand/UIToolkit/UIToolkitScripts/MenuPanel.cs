@@ -15,7 +15,7 @@ namespace BP.MissileCommand
             continueBtn = Root.Q<Button>("menuContinueBtn");
             newGameBtn = Root.Q<Button>("menuNewGameBtn");
             settingsBtn = Root.Q<Button>("menuSettingsBtn");
-            
+
             continueBtn.clicked += () => PlayerInputRouter.RequestContinue();
             newGameBtn.clicked += () => PlayerInputRouter.RequestNewGame();
             settingsBtn.clicked += () => PlayerInputRouter.RequestSettings();

@@ -34,8 +34,19 @@ namespace BP.MissileCommand
         #endregion
 
         #region new game
-        public void StartNewGame() //TODO - animate this and use timings
+        ///when newgame is triggered, app hands off to gamecontrol
+        ///gc will then ask UI for timings on the interstitial tween and any other tweens needed (e.g. hud start up)
+        public void NewGameTriggered() //handover from App (state=loading)
         {
+            StartCoroutine(NewGameSequence());
+        }
+
+        private IEnumerator NewGameSequence()
+        {
+            yield return StartCoroutine(uiManager.OpenInterstitial(
+                "WE CAN REBUILD"
+                ));
+
             ClearPreviousGame();
 
             //pass in the level data for this level
@@ -50,7 +61,10 @@ namespace BP.MissileCommand
             scenery.CreateScenery(masterAsset.EnvironmentPrefab);
 
             //tell App we are ready to reveal
-            App.StartGameplay();
+            App.EnableGameplayState();
+
+            //reveal
+            yield return StartCoroutine(uiManager.CloseInterstitial());
 
             //base setup
             CreateBase(masterAsset);
@@ -60,13 +74,13 @@ namespace BP.MissileCommand
             CreateEnemy(masterAsset);
             enemy.PrepareWave(CurrentWave);
 
-            //animate in what we need to animate? this is nicer than - first level version and later level versions
-
-            //trigger gameplay start            
+            //trigger gameplay start
+            uiManager.ToggleReticule(true);
             MetaState.SetLevelState(LevelState.Playing);
             OnLevelStateChanged?.Invoke(LevelState.Playing);
             MetaState.SetHasLiveGame(true);
             enemy.Enable();
+
         }
 
         private void CreateBase(MasterAsset master)

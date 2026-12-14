@@ -12,8 +12,9 @@ namespace BP.Core.Foundation.Audio
         }
 
         public abstract IAudioLibrarian GetLibrarian();
+        public abstract IMixer GetMixer();
         public abstract IAudioPool GetPool(Transform parent, int maxInstances);
-        public abstract IAudioPlayer GetPlayer(IAudioPool pool);
+        public abstract IAudioPlayer GetPlayer(IAudioPool pool, IMixer mixer);
     }
 }
 

@@ -9,7 +9,12 @@ namespace BP.Core.Foundation.Audio.UnityAudio
             throw new System.NotImplementedException();
         }
 
-        public override IAudioPlayer GetPlayer(IAudioPool pool)
+        public override IMixer GetMixer()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override IAudioPlayer GetPlayer(IAudioPool pool, IMixer mixer)
         {
             throw new System.NotImplementedException();
         }

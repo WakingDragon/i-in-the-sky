@@ -37,14 +37,13 @@ namespace BP.MissileCommand
 
             pauseControl = new PauseController();
             
-            UI.Initialize(); //init after gamestats for reg observers
-            UI.ShowSplash(MetaState.GetCtx());
-
-            
+            UI.Initialize(); //init after gamestats for reg observers            
             
             //Register listeners
             PlayerInputRouter.PauseClicked += PauseClicked;
             PlayerInputRouter.NewGameClicked += NewGameClicked;
+            PlayerInputRouter.SettingsClicked += Settings;
+            PlayerInputRouter.SettingsDoneClicked += SettingsDone;
 
             //set states
             pauseControl.Unpause();
@@ -56,40 +55,58 @@ namespace BP.MissileCommand
 
             PlayerInputRouter.PauseClicked -= PauseClicked;
             PlayerInputRouter.NewGameClicked -= NewGameClicked;
+            PlayerInputRouter.SettingsClicked -= Settings;
+            PlayerInputRouter.SettingsDoneClicked -= SettingsDone;
         }
         #endregion
 
+        #region menu and settings
         public static void Menu()
         {
             MetaState.SetAppState(AppState.Menu);
 
             pauseControl.Pause();
-            UI.ShowMenu(MetaState.GetCtx());
+            UI.ShowMenu();
         }
 
+        private static void Settings()
+        {
+            UI.ShowSettings();
+        }
+
+        private static void SettingsDone()
+        {
+            UI.ShowMenu();
+        }
+        #endregion
+
+
+        ///when newgame is triggered, app hands off to gamecontrol
+        ///gc will then ask UI for timings on the interstitial tween and any other tweens needed (e.g. hud start up)
+        #region new game sequence
         private static void NewGameClicked()
         {
             MetaState.SetAppState(AppState.Loading);
-            UI.LoadNewGame(MetaState.GetCtx());
-
             pauseControl.Unpause();
-            
-            Game.StartNewGame();
+            Game.NewGameTriggered();
+
+            //UI.LoadNewGame(MetaState.GetCtx());            
+            //Game.StartNewGame();
         }
 
-        public static void StartGameplay()
+        public static void EnableGameplayState()
         {
             MetaState.SetAppState(AppState.Gameplay);
             MouseInput.SetInputMode(MouseInputMode.Gameplay);
-            UI.StartGameplay(MetaState.GetCtx());
         }
+        #endregion
 
         private static void PauseClicked()
         {
             Debug.Log("pause clicked");
 
             if (MetaState.ApplicationState == AppState.Gameplay)
-                UI.ShowMenu(MetaState.GetCtx());
+                UI.ShowMenu();
         }
 
         

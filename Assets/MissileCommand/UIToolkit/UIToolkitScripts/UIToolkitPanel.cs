@@ -8,7 +8,7 @@ namespace BP.MissileCommand.UIToolkit
         private PanelRenderer panelRenderer;
         private int uiVersion = -1;
         public VisualElement Root { get; private set; }
-        public bool IsPanelReady { get; private set; } = false;
+        public bool IsRootReady { get; private set; } = false;
         public bool IsVisible { get; private set; } = false;
         public IPanelRootObserver[] rootRecipients;
 
@@ -25,7 +25,6 @@ namespace BP.MissileCommand.UIToolkit
             VisualElement rootElement,
             int version)
         {
-            Debug.Log($"got callback for {gameObject.name}");
             if (version == uiVersion) return;
 
             Root = rootElement;
@@ -34,7 +33,7 @@ namespace BP.MissileCommand.UIToolkit
 
             BindElements();
 
-            IsPanelReady = true;
+            IsRootReady = true;
             IsVisible = renderer.enabled;
         }
 
@@ -51,7 +50,7 @@ namespace BP.MissileCommand.UIToolkit
         private void OnDestroy()
         {
             panelRenderer.UnregisterUIReloadCallback(OnUIReload);
-            IsPanelReady = false;
+            IsRootReady = false;
         }
         #endregion
 
@@ -61,6 +60,13 @@ namespace BP.MissileCommand.UIToolkit
         public void Toggle(bool isVisible)
         {
             panelRenderer.enabled = isVisible;
+            if (IsVisible == isVisible)
+            {
+                IsVisible = isVisible;
+                return;
+            }
+
+            //only trigger events on a change
             if(isVisible)
             {
                 OnShow();

@@ -9,7 +9,12 @@ namespace BP.Core.Foundation.Audio.FMOD
             throw new System.NotImplementedException();
         }
 
-        public override IAudioPlayer GetPlayer(IAudioPool pool)
+        public override IMixer GetMixer()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override IAudioPlayer GetPlayer(IAudioPool pool, IMixer mixer)
         {
             throw new System.NotImplementedException();
         }

@@ -1,9 +1,8 @@
-using BP.MissileCommand.UIToolkit;
 using DG.Tweening;
 using UnityEngine.UIElements;
 using UnityEngine;
 
-namespace BP.MissileCommand
+namespace BP.MissileCommand.UIToolkit
 {
     public class SplashPanel : UIToolkitPanel
     {

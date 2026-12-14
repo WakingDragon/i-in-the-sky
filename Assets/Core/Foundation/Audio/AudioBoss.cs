@@ -1,3 +1,4 @@
+using BP.Core.Foundation.Audio.WebGL;
 using System;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ namespace BP.Core.Foundation.Audio
         private static IAudioLibrarian librarian;
         public static IAudioPool Pool;
         private static IAudioPlayer player;
+        private static IMixer mixer;
 
         #region lifecycle
         public static void Initialise(
@@ -29,7 +31,8 @@ namespace BP.Core.Foundation.Audio
 
             librarian = init.GetLibrarian();
             Pool = init.GetPool(poolParent, assets.MasterAsset.MaxAudioSources);
-            player = init.GetPlayer(Pool);
+            mixer = init.GetMixer();
+            player = init.GetPlayer(Pool, mixer);
 
             OnAudioInitialised?.Invoke();
         }
@@ -42,32 +45,32 @@ namespace BP.Core.Foundation.Audio
         #endregion
 
         #region route incoming requests
-        public static void RequestPlay(AudioKey key) //plays at listener
+        public static IAudioInstance RequestPlay(AudioKey key) //plays at listener
         {
             var ctx = GetSpatialContext();
-            ProcessRequest(key, ctx);
+            return ProcessRequest(key, ctx);
         }
 
-        public static void RequestPlay(AudioKey key, Vector3 loc) //plays at location
+        public static IAudioInstance RequestPlay(AudioKey key, Vector3 loc) //plays at location
         {
             var ctx = GetSpatialContext(loc);
-            ProcessRequest(key, ctx);
+            return ProcessRequest(key, ctx);
         }
 
-        public static void RequestPlay(AudioKey key, Transform target) //audioinstance is childed to a gameobject
+        public static IAudioInstance RequestPlay(AudioKey key, Transform target) //audioinstance is childed to a gameobject
         {
             var ctx = GetSpatialContext(target);
-            ProcessRequest(key, ctx);            
+            return ProcessRequest(key, ctx);            
         }
         #endregion
 
         #region process requests
-        private static void ProcessRequest(AudioKey key, SpatialContext ctx)
+        private static IAudioInstance ProcessRequest(AudioKey key, SpatialContext ctx)
         {
-            var request = librarian.GenerateRequest(key);
+            var request = librarian.GenerateRequest(key);            
             request.SpatialCtx = ctx;
 
-            player.Play(request);
+            return player.FetchAndPlay(request);
         }
         #endregion
 
@@ -93,6 +96,18 @@ namespace BP.Core.Foundation.Audio
             ctx.Mode = SpatialMode.Target;
             ctx.Target = target;
             return ctx;
+        }
+        #endregion
+
+        #region levels / volume control
+        public static float GetVolume(TargetChannel channel)
+        {
+            return mixer.GetVolume(channel);
+        }
+
+        public static void SetVolume(TargetChannel channel, float vol)
+        {
+            mixer.SetVolume(channel, vol);
         }
         #endregion
     }

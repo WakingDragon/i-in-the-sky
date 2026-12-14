@@ -18,12 +18,21 @@ namespace BP.Core.Foundation.Audio.WebGL
 
             library = (WebGLAudioLibrary)lib;
             clips = library.GetLibrary();
+            //SetClipLengths();
         }
+
+        
 
         public IAudioRequest GenerateRequest(AudioKey key)
         {
+            //get audio clip
             var resource = FindResource(key);
-            return CompileRequest(key.Parameters, resource);
+
+            //check randomisations
+            var cp = AudioF.TryRandomisePitch(key.Parameters, resource.length);
+
+            //return compiled request
+            return CompileRequest(cp, resource);
         }
 
         private AudioClip FindResource(AudioKey key)

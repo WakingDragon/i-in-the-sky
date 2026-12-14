@@ -13,5 +13,10 @@ MonoBehaviour:
   m_Name: bass_key
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.AudioKey
   <Parameters>k__BackingField:
-    Loop: 0
+    Loop: 1
+    MixerChannel: 3
+    Volume: 1
+    Pitch: 1
     SpatialBlend: 0
+    AutoRepool: 0
+    ClipLength: 3.8095238

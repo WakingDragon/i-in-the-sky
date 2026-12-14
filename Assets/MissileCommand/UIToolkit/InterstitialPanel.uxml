@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="722755129">
+    <Style src="project://database/Assets/UI%20Toolkit/PlanetPurgeStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#PlanetPurgeStyles"/>
+    <ui:VisualElement class="menuBgStyle" style="flex-grow: 1; align-content: center; justify-content: center; z-index: 5;">
+        <ui:Label text="SOME INTRO TEXT" name="screenText" class="purgeText" style="align-self: center;"/>
+    </ui:VisualElement>
+</ui:UXML>

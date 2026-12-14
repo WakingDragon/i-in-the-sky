@@ -9,7 +9,7 @@ namespace BP.MissileCommand
     {
         [SerializeField] private AudioKey btnHoverSfx;
         [SerializeField] private AudioKey btnClickSfx;
-        //private VisualElement root;
+
         private Button continueBtn;
         private Button newGameBtn;
         private Button settingsBtn;

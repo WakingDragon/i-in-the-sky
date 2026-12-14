@@ -15,7 +15,6 @@ namespace BP.MissileCommand
         private MasterAsset masterAsset;
 
         [Header("Debugging")]
-        [SerializeField] private AudioKey testAudio;
         [SerializeField] private float splashInterval = 1f;
 
         [Header("Set in Hierarchy")]
@@ -45,8 +44,6 @@ namespace BP.MissileCommand
 
         private IEnumerator PauseBeforeMenu(float interval, Action action)
         {
-            //yield return null;
-            testAudio.Play();
             yield return new WaitForSeconds(interval);
             action.Invoke();
         }

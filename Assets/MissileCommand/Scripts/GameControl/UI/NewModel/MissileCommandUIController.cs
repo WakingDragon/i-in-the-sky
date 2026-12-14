@@ -1,4 +1,6 @@
+using BP.MissileCommand.UIToolkit;
 using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,85 +17,102 @@ namespace BP.MissileCommand
         [SerializeField] private SplashPanel splashPanel;
         [SerializeField] private MenuPanel menuPanel;
         [SerializeField] private ReticulePanel reticulePanel;
-
+        [SerializeField] private SettingsPanel settingsPanel;
+        [SerializeField] private EndWavePanel waveEndPanel;
+        [SerializeField] private HUDPanel hudPanel;
+        [SerializeField] private InterstitialPanel interstitialPanel; //just text on dark background
+        
         [Header("Set in Hierarchy")]
 
         [field: SerializeField]
         private UICanvas loadingCanvas;
+
+        private List<UIToolkitPanel> panels = new();
 
         //Gameplay UI elements
         [field: SerializeField]
         private UICanvas gameUI;
         private WaveCompleteUI waveEndUI;
 
-        private MetaStateContext metaCtx;
-        private List<UICanvas> canvases = new();
 
         #region initialise
         public void Initialize()
         {
-            canvases.Clear();
-            InitialiseCanvas(loadingCanvas);
-            InitialiseCanvas(gameUI);
-
-            //orchestrated sections
-            waveEndUI = gameUI.GetComponentInChildren<WaveCompleteUI>();
-            waveEndUI.Initialise(gameUI);
-            //Debug.Log($"has wave end ui:{waveEndUI != null}");
+            ActivateAndRegisterPanels();
+            StartCoroutine(HideAllExceptSplash());
         }
 
-        private void InitialiseCanvas(UICanvas canvas)
+        private void ActivateAndRegisterPanels()
         {
-            if (canvas == null || canvases.Contains(canvas)) return;
-            canvases.Add(canvas);
-            canvas.Initialise();
+            RegisterPanel(splashPanel);
+            RegisterPanel(interstitialPanel);
+            RegisterPanel(menuPanel);
+            RegisterPanel(settingsPanel);
+            RegisterPanel(reticulePanel);
+            RegisterPanel(hudPanel);
+            RegisterPanel(waveEndPanel);
+        }
+
+        private void RegisterPanel(UIToolkitPanel panel)
+        {
+            if(panel == null)
+            {
+                Debug.LogWarning($"panel not configured! {nameof(panel)}");
+                return;
+            }
+
+            panel.gameObject.SetActive(true);
+            panels.Add(panel);
+        }
+
+        private IEnumerator HideAllExceptSplash()
+        {
+            yield return null;
+            ToggleAllPanels(splashPanel);
         }
         #endregion
 
+        private void ToggleAllPanels(UIToolkitPanel onPanel)
+        {
+            foreach(var panel in panels)
+            {
+                panel.Toggle(panel == onPanel);
+            }
+        }
+
        #region specific app states
-        public void ShowSplash(MetaStateContext ctx)
+        public void ShowMenu()
         {
-            //UpdateUIAppState(ctx); //old
-            splashPanel.Toggle(true);
-            menuPanel.Toggle(false);
+            ToggleAllPanels(menuPanel);
         }
 
-        public void ProcessSplash()
+        public void ShowSettings()
         {
-            var viz = splashPanel.IsVisible;
-            if(MetaState.ApplicationState is 
-                AppState.None or AppState.Initialising)
-            {
-                if(!viz) splashPanel.Toggle(true);
-            }
-            else if (viz)
-            {
-                splashPanel.Toggle(false);
-            }
-            menuPanel.Toggle(false);
+            ToggleAllPanels(settingsPanel);
         }
 
-        public void ShowMenu(MetaStateContext ctx)
+        public void ToggleReticule(bool isActive)
         {
-            var showContinue = 
-                (MetaState.ApplicationState == AppState.Gameplay) 
-                && MetaState.GameInProgress;
-            menuPanel.Toggle(true);
-
-            if (splashPanel.IsVisible) splashPanel.Toggle(false);
-        }
-
-        public void LoadNewGame(MetaStateContext ctx)
-        {
-            menuPanel.Toggle(false);
-        }
-
-        public void StartGameplay(MetaStateContext ctx)
-        {
-            
+            reticulePanel.Toggle(isActive);
         }
 
 
+        #endregion
+
+        #region interstitial coro
+        public IEnumerator OpenInterstitial(string text)
+        {
+            interstitialPanel.SetText(text);
+            interstitialPanel.Toggle(true);
+            ToggleAllPanels(interstitialPanel);
+            yield return new WaitForSeconds(interstitialPanel.FadeInTime);
+        }
+
+        public IEnumerator CloseInterstitial()
+        {
+            ToggleAllPanels(hudPanel);
+            yield return new WaitForSeconds(interstitialPanel.FadeOutTime);
+        }
         #endregion
 
         #region End Wave

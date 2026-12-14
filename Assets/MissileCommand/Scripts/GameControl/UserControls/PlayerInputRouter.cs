@@ -14,6 +14,8 @@ namespace BP.MissileCommand
         public static event Action<Vector3> FireCommand;
         public static event Action PauseClicked;
         public static event Action NewGameClicked;
+        public static event Action SettingsClicked;
+        public static event Action SettingsDoneClicked;
         //public static event Action ContinueGameClicked;
 
         public static void RequestFireCommand(Vector3 target)
@@ -34,7 +36,12 @@ namespace BP.MissileCommand
 
         public static void RequestSettings()
         {
-            Debug.Log("settings btn clicked");
+            SettingsClicked?.Invoke();
+        }
+
+        public static void RequestSettingsDone()
+        {
+            SettingsDoneClicked?.Invoke();
         }
         #endregion
 

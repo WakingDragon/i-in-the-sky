@@ -12,3 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 582d06d2f81713c44a68fe656b0cb430, type: 3}
   m_Name: btnClick_key
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.AudioClipKey
+  <Parameters>k__BackingField:
+    Loop: 0
+    MixerChannel: 1
+    Volume: 1
+    Pitch:
+      Pitch: 1
+      RandomisePitch: 0
+      PitchVariance: 0.103
+    SpatialBlend: 0
+    AutoRepool: 1
+    ClipLength: 1.44

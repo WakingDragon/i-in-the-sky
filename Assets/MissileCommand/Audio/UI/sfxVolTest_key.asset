@@ -10,5 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 582d06d2f81713c44a68fe656b0cb430, type: 3}
-  m_Name: volumeTest_key
+  m_Name: sfxVolTest_key
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.AudioClipKey
+  <Parameters>k__BackingField:
+    Loop: 1
+    MixerChannel: 0
+    Volume: 1
+    Pitch: 1
+    SpatialBlend: 0
+    AutoRepool: 0
+    ClipLength: 3.6431065

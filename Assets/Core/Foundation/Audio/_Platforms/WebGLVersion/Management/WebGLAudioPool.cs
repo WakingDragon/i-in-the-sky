@@ -53,6 +53,7 @@ namespace BP.Core.Foundation.Audio.WebGL
             {
                 instance = available[0];
                 active.Add(instance);
+                available.Remove(instance);
             }
             else
             {

@@ -1,11 +1,15 @@
+using BP.Core.Foundation.Audio.WebGL;
 using UnityEngine;
 
 namespace BP.Core.Foundation.Audio
 {
     public interface IAudioPlayer
     {
-        void Initialise(IAudioPool pool);
+        void Initialise(
+            IAudioPool pool,
+            AudioMasterSettingsAsset masterAsset,
+            IMixer mixer);
 
-        void Play(IAudioRequest request);
+        IAudioInstance FetchAndPlay(IAudioRequest request);
     }
 }

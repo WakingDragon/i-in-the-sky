@@ -14,6 +14,8 @@ namespace BP.Core.Foundation.Audio
         Transform Transform { get; }
         void Initialise(IAudioRequest request);
         void Play();
+        void Continue();
+        void Stop();
         void Repack();
     }
 }
