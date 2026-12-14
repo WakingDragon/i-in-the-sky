@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e76f9d9eb3e83714e8c50109d43d0369, type: 3}
+  m_Name: AudioLibraryWebGL
+  m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.WebGL.WebGLAudioLibrary
+  clips:
+  - key: {fileID: 11400000, guid: 92f4c41929ce5274dbc60638f30c9f2c, type: 2}
+    value: {fileID: 8300000, guid: dbf57ac00137e9a43ad85833bd51da1f, type: 3}
+  - key: {fileID: 11400000, guid: 71018d96d21858f40b421070ef7430f6, type: 2}
+    value: {fileID: 8300000, guid: 6e988a8bf2919674cb521515e3b746da, type: 3}
+  - key: {fileID: 11400000, guid: 732dd701305c4b84b9de52d6d0f713a5, type: 2}
+    value: {fileID: 8300000, guid: 33f9fae0c01db2542bc4e4f189fe9e8c, type: 3}
+  - key: {fileID: 11400000, guid: 6afb73e4192eb3d419647db16c720721, type: 2}
+    value: {fileID: 8300000, guid: 41e929ccd23d6d146b5bace95e1bc696, type: 3}
+  - key: {fileID: 11400000, guid: 9548fbafa01cb0c40a10347e188d0a47, type: 2}
+    value: {fileID: 8300000, guid: 5ac24549258f74b44a3d626360335c44, type: 3}

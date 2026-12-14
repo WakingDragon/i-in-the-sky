@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="722755129">
+    <Style src="project://database/Assets/UI%20Toolkit/PlanetPurgeStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#PlanetPurgeStyles"/>
+    <ui:VisualElement name="settingsBg" class="menuBgStyle" style="flex-grow: 1;">
+        <ui:Label text="settings" class="pageTitle"/>
+        <ui:VisualElement style="flex-grow: 1; margin-top: 50px;">
+            <ui:VisualElement name="musicContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
+                <ui:Slider label="MUSIC" value="42" high-value="1" name="musicSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="sfxContainer" style="flex-grow: 1; width: 50%; align-self: center; flex-direction: column; flex-wrap: nowrap;">
+                <ui:Slider label="SFX" value="42" high-value="1" name="sfxSlider" class="volume-slider" style="-unity-font-definition: url(&quot;project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&amp;guid=20d5411d860da1f49bae5312a6bab719&amp;type=2#GIL_____ SDF&quot;); color: rgb(143, 207, 205); font-size: 50px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1;">
+                <ui:Button text="DONE" name="settingsDoneBtn" class="menuBtn" style="width: 50%; align-self: center;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="menuBgBottomImg" style="flex-grow: 1;"/>
+    </ui:VisualElement>
+</ui:UXML>

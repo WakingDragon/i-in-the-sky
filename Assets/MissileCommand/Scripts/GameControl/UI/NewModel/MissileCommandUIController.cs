@@ -11,9 +11,12 @@ namespace BP.MissileCommand
     /// </summary>
     public class MissileCommandUIController : MonoBehaviour
     {
+        [Header("UIToolkit Panels")]
+        [SerializeField] private SplashPanel splashPanel;
+        [SerializeField] private MenuPanel menuPanel;
+        [SerializeField] private ReticulePanel reticulePanel;
+
         [Header("Set in Hierarchy")]
-        [field: SerializeField]
-        private UICanvas splash;
 
         [field: SerializeField]
         private UICanvas loadingCanvas;
@@ -23,10 +26,6 @@ namespace BP.MissileCommand
         private UICanvas gameUI;
         private WaveCompleteUI waveEndUI;
 
-
-        [field: SerializeField]
-        private UICanvas menuCanvas;
-
         private MetaStateContext metaCtx;
         private List<UICanvas> canvases = new();
 
@@ -34,10 +33,8 @@ namespace BP.MissileCommand
         public void Initialize()
         {
             canvases.Clear();
-            InitialiseCanvas(splash);
             InitialiseCanvas(loadingCanvas);
             InitialiseCanvas(gameUI);
-            InitialiseCanvas(menuCanvas);
 
             //orchestrated sections
             waveEndUI = gameUI.GetComponentInChildren<WaveCompleteUI>();
@@ -53,44 +50,47 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        #region switching visibility : called to activate canvases
-        private void UpdateUIAppState(MetaStateContext newCtx)
-        {
-            metaCtx = newCtx;
-            //Debug.Log(metaCtx);
-
-            foreach(var canvas in canvases)
-            {
-                canvas.ToggleVisibility(IsActiveInState(metaCtx.AppState, canvas.ActiveState));                
-            }
-
-            return;
-        }
-        private bool IsActiveInState(AppState state, AppState uiStates)
-        {
-            return uiStates == AppState.None ? false : (uiStates & state) != 0;
-        }
-        #endregion
-
-        #region specific app states
+       #region specific app states
         public void ShowSplash(MetaStateContext ctx)
         {
-            UpdateUIAppState(ctx);
+            //UpdateUIAppState(ctx); //old
+            splashPanel.Toggle(true);
+            menuPanel.Toggle(false);
+        }
+
+        public void ProcessSplash()
+        {
+            var viz = splashPanel.IsVisible;
+            if(MetaState.ApplicationState is 
+                AppState.None or AppState.Initialising)
+            {
+                if(!viz) splashPanel.Toggle(true);
+            }
+            else if (viz)
+            {
+                splashPanel.Toggle(false);
+            }
+            menuPanel.Toggle(false);
         }
 
         public void ShowMenu(MetaStateContext ctx)
         {
-            UpdateUIAppState(ctx);
+            var showContinue = 
+                (MetaState.ApplicationState == AppState.Gameplay) 
+                && MetaState.GameInProgress;
+            menuPanel.Toggle(true);
+
+            if (splashPanel.IsVisible) splashPanel.Toggle(false);
         }
 
         public void LoadNewGame(MetaStateContext ctx)
         {
-            UpdateUIAppState(ctx);
+            menuPanel.Toggle(false);
         }
 
         public void StartGameplay(MetaStateContext ctx)
         {
-            UpdateUIAppState(ctx);
+            
         }
 
 

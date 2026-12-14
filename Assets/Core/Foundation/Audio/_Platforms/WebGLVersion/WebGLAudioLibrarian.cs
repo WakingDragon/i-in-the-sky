@@ -1,0 +1,56 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+namespace BP.Core.Foundation.Audio.WebGL
+{
+    public class WebGLAudioLibrarian : IAudioLibrarian
+    {
+        private WebGLAudioLibrary library;
+        private Dictionary<AudioKey, AudioClip> clips;
+
+        public void Initialise(AudioLibrary lib)
+        {
+            if (lib is not WebGLAudioLibrary)
+            {
+                Debug.LogError($"wrong library type supplied");
+                return;
+            }
+
+            library = (WebGLAudioLibrary)lib;
+            clips = library.GetLibrary();
+        }
+
+        public IAudioRequest GenerateRequest(AudioKey key)
+        {
+            var resource = FindResource(key);
+            return CompileRequest(key.Parameters, resource);
+        }
+
+        private AudioClip FindResource(AudioKey key)
+        {
+            AudioClip clip;
+            if (clips.ContainsKey(key))
+            {
+                clip = clips[key];
+                if(clip == null) Debug.LogError($"Clip missing in library: {key}");
+            }
+            else
+            {
+                clip = null;
+                Debug.LogError($"Key not found in library: {key}");
+            }
+            return clip;
+        }
+
+        private IAudioRequest CompileRequest(ClipParams p, AudioClip resource)
+        {
+            var request = new WebGLAudioRequest
+            {
+                Parameters = p,
+                Resource = resource
+            };
+            return request;
+        }
+    }
+}
+

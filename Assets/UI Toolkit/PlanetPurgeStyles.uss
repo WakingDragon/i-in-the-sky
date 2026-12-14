@@ -3,7 +3,7 @@
 
 .fullscreenPanel {
     flex-grow: 1;
-    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
     align-items: center;
     align-content: center;
 }
@@ -13,4 +13,128 @@
     -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
     font-size: 180px;
     -unity-text-align: middle-center;
+}
+
+.purgeText {
+    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    color: rgb(148, 191, 197);
+    font-size: 32px;
+    -unity-paragraph-spacing: 50px;
+    -unity-text-align: upper-center;
+    word-spacing: 5px;
+    letter-spacing: 2px;
+}
+
+.brightMenuBtn {
+    height: 100px;
+    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    font-size: 64px;
+    background-color: rgb(0, 255, 255);
+    border-left-color: rgb(255, 0, 255);
+    border-right-color: rgb(255, 0, 255);
+    border-top-color: rgb(255, 0, 255);
+    border-bottom-color: rgb(255, 0, 255);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    -unity-font-style: normal;
+    margin-bottom: 30px;
+}
+
+.brightMenuBtn:hover {
+    background-color: rgba(255, 0, 255, 255);
+    color: rgb(0, 0, 0);
+}
+
+.menuBtn {
+    height: 100px;
+    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    font-size: 64px;
+    border-left-color: rgb(0, 145, 145);
+    border-right-color: rgb(0, 145, 145);
+    border-top-color: rgb(0, 145, 145);
+    border-bottom-color: rgb(0, 145, 145);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    -unity-font-style: normal;
+    background-color: rgba(255, 0, 255, 0);
+    color: rgb(0, 255, 255);
+    margin-bottom: 30px;
+}
+
+.menuBtn:hover {
+    background-color: rgba(255, 0, 255, 255);
+    color: rgb(0, 0, 0);
+}
+
+.reticule {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    translate: -50% -50%;
+}
+
+.menuBgStyle {
+    flex-grow: 1;
+    background-image: linear-gradient(180deg, rgb(0, 0, 0), rgb(30, 6, 29));
+    align-content: flex-start;
+}
+
+.menuBgBottomImg {
+    flex-grow: 1;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-image: url("project://database/Assets/MissileCommand/Textures/Layer1.png?fileID=2800000&guid=89ccbde56e6bf414b9de0849b06e9088&type=3#Layer1");
+    -unity-background-image-tint-color: rgb(52, 4, 47);
+    background-position-y: bottom 0;
+    scale: 1 1;
+    transform-origin: bottom;
+    position: absolute;
+    height: 411px;
+}
+
+.pageTitle {
+    font-size: 120px;
+    color: rgb(255, 0, 255);
+    -unity-text-outline-color: rgb(255, 255, 255);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 0 30px rgb(192, 0, 192);
+    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
+    align-self: center;
+}
+
+.volume-slider .unity-base-slider__tracker {
+    background-color: #30142f;
+    border-width: 0;
+    border-radius: 4px;
+    height: 8px;
+}
+
+.volume-slider .unity-base-slider__dragger {
+    background-color: #00ffff;
+    border-width: 0;
+    border-radius: 4px;
+    width: 16px;
+    height: 24px;
+}
+
+.volume-slider:hover .unity-base-slider__dragger {
+    background-color: #ff00ff;
+}
+
+.volume-slider .unity-base-field__label {
+    margin-right: 24px;
 }

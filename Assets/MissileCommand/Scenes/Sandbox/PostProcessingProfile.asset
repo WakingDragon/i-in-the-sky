@@ -22,6 +22,12 @@ MonoBehaviour:
   acesPreset:
     m_OverrideState: 0
     m_Value: 3
+  agxContrast:
+    m_OverrideState: 0
+    m_Value: 1.193
+  agxMidGrey:
+    m_OverrideState: 0
+    m_Value: 0.18
   hueShiftAmount:
     m_OverrideState: 0
     m_Value: 0
@@ -79,7 +85,7 @@ MonoBehaviour:
     m_Value: 2.5
   scatter:
     m_OverrideState: 1
-    m_Value: 0.397
+    m_Value: 0.4
   clamp:
     m_OverrideState: 0
     m_Value: 65472

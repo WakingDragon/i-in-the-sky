@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using System;
+using BP.Core.Foundation.Audio;
 
 namespace BP.MissileCommand
 {
@@ -13,21 +14,39 @@ namespace BP.MissileCommand
         [SerializeField]
         private MasterAsset masterAsset;
 
+        [Header("Debugging")]
+        [SerializeField] private AudioKey testAudio;
+        [SerializeField] private float splashInterval = 1f;
+
         [Header("Set in Hierarchy")]
         [field: SerializeField]
         private MissileCommandUIController ui;
 
+        private GameControl gc;
+
         private void Start()
         {
-            var gc = GetComponent<GameControl>();
+            gc = GetComponent<GameControl>();
             if (ui == null) Debug.LogError($"No UI set in AppBootstrapper!");
-            App.Initialise(gc, ui, masterAsset);
-
-            StartCoroutine(LittleWaiter(1f, App.Menu));
+            StartCoroutine(WaitFrameBeforeInit()); // allow UI callbacks
+            StartCoroutine(PauseBeforeMenu(splashInterval, App.Menu));
         }
 
-        private IEnumerator LittleWaiter(float interval, Action action)
+        private IEnumerator WaitFrameBeforeInit()
         {
+            yield return null;
+            InitialiseApp();
+        }
+
+        private void InitialiseApp()
+        {
+            App.Initialise(gc, ui, masterAsset);
+        }
+
+        private IEnumerator PauseBeforeMenu(float interval, Action action)
+        {
+            //yield return null;
+            testAudio.Play();
             yield return new WaitForSeconds(interval);
             action.Invoke();
         }

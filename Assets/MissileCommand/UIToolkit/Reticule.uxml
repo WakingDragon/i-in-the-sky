@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/PlanetPurgeStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#PlanetPurgeStyles"/>
+    <ui:VisualElement picking-mode="Ignore" class="fullscreenPanel" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
+        <ui:VisualElement name="reticule" class="reticule" style="background-image: url(&quot;project://database/Assets/MissileCommand/Textures/squareReticule.png?fileID=21300000&amp;guid=46f084f1ff7e84240ad4c30b83bde22d&amp;type=3#squareReticule&quot;); -unity-background-image-tint-color: rgb(255, 255, 0);"/>
+    </ui:VisualElement>
+</ui:UXML>
