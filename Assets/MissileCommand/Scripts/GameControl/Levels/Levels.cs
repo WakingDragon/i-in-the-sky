@@ -1,5 +1,6 @@
 using UnityEngine;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 
 namespace BP.MissileCommand
 {
@@ -14,6 +15,9 @@ namespace BP.MissileCommand
         [Header("Auto Waves")]
         [SerializeField]
         private AutoWave auto;
+
+        [Header("new autowaves")]
+        [SerializeField] public AutoWaveDataParams autoData;
 
         //init function checks there is at least 1 wave, then uses the last wave as the baseline for AutoWave
         public void Initialise()

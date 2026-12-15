@@ -18,7 +18,7 @@ MonoBehaviour:
     MaxLiveOrdnance: 5
     SalvoInterval: 5
     MissileData: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
-    MissileCount: 2
+    MissileCount: 10
     MissileSpeed: 10
     MissileSplitChance: 0
     MaxMissileSalvo: 3
@@ -35,7 +35,7 @@ MonoBehaviour:
     MaxLiveOrdnance: 5
     SalvoInterval: 5
     MissileData: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
-    MissileCount: 5
+    MissileCount: 13
     MissileSpeed: 5
     MissileSplitChance: 0
     MaxMissileSalvo: 3

@@ -139,3 +139,27 @@
 .volume-slider .unity-base-field__label {
     margin-right: 24px;
 }
+
+.hudIcon {
+    width: 64px;
+}
+
+.hudItemBox {
+    flex-grow: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: row;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+.hudText {
+    align-self: center;
+    font-size: 46px;
+    padding-top: 0;
+    margin-top: 0;
+    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    color: rgb(255, 255, 255);
+}

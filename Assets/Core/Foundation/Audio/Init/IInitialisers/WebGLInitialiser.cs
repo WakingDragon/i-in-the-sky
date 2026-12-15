@@ -1,6 +1,3 @@
-using System.Xml.Schema;
-using Unity.VisualScripting;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 namespace BP.Core.Foundation.Audio.WebGL
@@ -36,7 +33,7 @@ namespace BP.Core.Foundation.Audio.WebGL
             Transform parent,
             int maxInstances)
         {
-            var pool = parent.AddComponent<WebGLAudioPool>();
+            var pool = parent.gameObject.AddComponent<WebGLAudioPool>();
             pool.Initialise(maxInstances);
             return pool;
         }

@@ -37,6 +37,8 @@ namespace BP.MissileCommand.UIToolkit
             IsVisible = renderer.enabled;
         }
 
+        public virtual void Initialise() { }
+
         private void ProvideRootToObservers()
         {
             if (rootRecipients.Length == 0 || Root == null) return;

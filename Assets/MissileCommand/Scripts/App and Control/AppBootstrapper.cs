@@ -23,29 +23,18 @@ namespace BP.MissileCommand
 
         private GameControl gc;
 
-        private void Start()
+        private IEnumerator Start()
         {
             gc = GetComponent<GameControl>();
             if (ui == null) Debug.LogError($"No UI set in AppBootstrapper!");
-            StartCoroutine(WaitFrameBeforeInit()); // allow UI callbacks
-            StartCoroutine(PauseBeforeMenu(splashInterval, App.Menu));
-        }
 
-        private IEnumerator WaitFrameBeforeInit()
-        {
             yield return null;
-            InitialiseApp();
-        }
 
-        private void InitialiseApp()
-        {
-            App.Initialise(gc, ui, masterAsset);
-        }
+            App.Initialise(gc, ui, masterAsset); // allow UI callbacks
 
-        private IEnumerator PauseBeforeMenu(float interval, Action action)
-        {
-            yield return new WaitForSeconds(interval);
-            action.Invoke();
+            yield return new WaitForSeconds(splashInterval);
+
+            App.Menu();
         }
 
         private void OnDestroy()

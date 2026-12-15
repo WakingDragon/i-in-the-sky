@@ -30,19 +30,17 @@ namespace BP.MissileCommand
         private List<UIToolkitPanel> panels = new();
 
         //Gameplay UI elements
-        [field: SerializeField]
-        private UICanvas gameUI;
         private WaveCompleteUI waveEndUI;
 
 
         #region initialise
         public void Initialize()
         {
-            ActivateAndRegisterPanels();
+            ActivateRegisterInitialisePanels();
             StartCoroutine(HideAllExceptSplash());
         }
 
-        private void ActivateAndRegisterPanels()
+        private void ActivateRegisterInitialisePanels()
         {
             RegisterPanel(splashPanel);
             RegisterPanel(interstitialPanel);
@@ -63,6 +61,7 @@ namespace BP.MissileCommand
 
             panel.gameObject.SetActive(true);
             panels.Add(panel);
+            panel.Initialise();
         }
 
         private IEnumerator HideAllExceptSplash()
@@ -95,8 +94,6 @@ namespace BP.MissileCommand
         {
             reticulePanel.Toggle(isActive);
         }
-
-
         #endregion
 
         #region interstitial coro
