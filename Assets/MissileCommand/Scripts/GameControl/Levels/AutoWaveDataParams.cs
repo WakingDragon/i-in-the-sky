@@ -58,7 +58,7 @@ namespace BP.MissileCommand
         [SerializeField] private int rawAmmoUnitBonus = 100;
 
 
-        public void DebugAutoWave(int startIndex, int numberOfRuns)
+        public void DebugAutoWaveGeneration(int startIndex, int numberOfRuns)
         {
             for(int i = startIndex; i<(numberOfRuns+1+startIndex); i++)
             {
@@ -75,7 +75,6 @@ namespace BP.MissileCommand
             //basics
             int level = index + 1;
             float multiplier = Multi(level);
-            w.TestFloat = multiplier;
             float nMinus = Nminus(multiplier);
 
             //missiles
@@ -210,7 +209,7 @@ namespace BP.MissileCommand
         #region minions
         private int MinionCount(float multiplier)
         {
-            var x = (int)Mathf.Clamp(multiplier - 1, 0, 5);
+            var x = (int)Mathf.Clamp(multiplier - 1, 0, maxMinions);
             return x;
         }
 
@@ -246,12 +245,6 @@ namespace BP.MissileCommand
 
         private float SalvoInterval(int index)
         {
-            //=ROUNDUP(IF($A3>14,1,$K$28-2-$A3^$K$29),1)
-            //28=max
-            //k29=falloff
-            //14=attentr
-            //1=min
-
             if (index > ordnanceAttenuator) return minMaxSalvoInterval.x;
             return minMaxSalvoInterval.y - 2f - Mathf.Pow(index, salvoIntervalFalloff);
         }

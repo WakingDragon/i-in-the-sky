@@ -44,38 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aeb2aeaacc72c94ea316bff45496e01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoDebugger
-  autoTest:
-    <StartAtIndex>k__BackingField: 0
-    multiplierIncrPower: 0.6
-    nMinusCap: 7
-    missileIncrAttenuator: 0.5
-    missileMinSpeed: 5
-    missileSplitFirstLevel: 2
-    missileSplitAttenuator: 0.3
-    missileScoreBase: 80
-    missileScoreMulti: 20
-    missilePurge: 2
-    firstBombLevel: 2
-    lastBombIncrLevel: 14
-    steadyBombCount: 10
-    randomBombRange: {x: -2, y: 3}
-    minMaxBombBaseSpeed: {x: 2, y: 9}
-    minBombSpeedForVariance: 7
-    maxBombSpeedVariance: 2
-    bombScoreMulti: 50
-    bombPurge: 5
-    maxMinions: 5
-    maxSalvosPerMinion: 2
-    minionScoreMulti: 150
-    minionPurge: 10
-    minMaxAmmoMod: {x: -3, y: 5}
-    playerAmmoBaseSpeed: 35
-    playerAmmoSpeedMulti: 6
-    ordnanceAttenuator: 14
-    minMaxSalvoInterval: {x: 1, y: 7}
-    salvoIntervalFalloff: 0.5
-    maxSalvoSize: 4
-    rawBaseBonus: 1000
-    rawAmmoUnitBonus: 100
-  startIndex: 0
-  testCount: 20
+  levelsAsset: {fileID: 11400000, guid: 0f19948671ea55340a4f3fe54171910d, type: 2}
+  startIndex: 3
+  testCount: 5

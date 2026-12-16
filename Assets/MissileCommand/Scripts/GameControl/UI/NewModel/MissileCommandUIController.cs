@@ -22,11 +22,7 @@ namespace BP.MissileCommand
         [SerializeField] private HUDPanel hudPanel;
         [SerializeField] private InterstitialPanel interstitialPanel; //just text on dark background
         
-        [Header("Set in Hierarchy")]
-
-        [field: SerializeField]
-        private UICanvas loadingCanvas;
-
+        
         private List<UIToolkitPanel> panels = new();
 
         //Gameplay UI elements

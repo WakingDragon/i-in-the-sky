@@ -17,7 +17,8 @@ namespace BP.MissileCommand
         private AutoWave auto;
 
         [Header("new autowaves")]
-        [SerializeField] public AutoWaveDataParams autoData;
+        [field:SerializeField] 
+        public AutoWaveDataParams AutoWaveGenerator { get; private set; }
 
         //init function checks there is at least 1 wave, then uses the last wave as the baseline for AutoWave
         public void Initialise()
