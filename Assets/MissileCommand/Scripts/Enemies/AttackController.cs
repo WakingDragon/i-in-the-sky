@@ -17,11 +17,13 @@ namespace BP.MissileCommand
         private float salvoCountdown = 1f;
 
         public void Initialise(
-            EnemyLaunchZone launchZone)
+            EnemyLaunchZone launchZone,
+            AmmoStore newAmmoStore)
         {
             zone = launchZone;
             launcher = new ProjectileLauncher();
             armoury = new EnemyArmoury();
+            armoury.Initialise(newAmmoStore);
         }
 
         public void PrepareWave(
@@ -102,7 +104,7 @@ namespace BP.MissileCommand
 
         private void CheckIfWaveCompleted()
         {
-            if (isOuttaAmmo && LiveEnemyOrdnanceRegister.Count <= 1)
+            if (isOuttaAmmo && LiveEnemyOrdnanceRegister.Count == 0)
             {
                 App.Game.OnWaveCompleted();
             }

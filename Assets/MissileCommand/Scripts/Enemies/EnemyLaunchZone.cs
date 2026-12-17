@@ -8,15 +8,13 @@ namespace BP.MissileCommand
         private float minX, maxX, spawnY, gameAreaZPosition;
 
         public void Initialise(
-            float sideMargin,
-            float verticalOffset,
-            float zPos)
+            EnemyLaunchZoneSettings newSettings)
         {
-            gameAreaZPosition = zPos;
+            gameAreaZPosition = newSettings.GameAreaZPosition;
             DefineLaunchArea(
-                sideMargin,
-                verticalOffset,
-                zPos
+                newSettings.SideMargin,
+                newSettings.VerticalOffset,
+                gameAreaZPosition
                 );
         }
 

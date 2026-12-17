@@ -19,20 +19,19 @@ namespace BP.MissileCommand
         public void Enable() => isEnabled = true;
         public void Disable() => isEnabled = false;
 
-        public void Initialise(MasterAsset master) //just setup, no level params
+        public void Initialise(
+            EnemyLaunchZoneSettings newLaunchZoneSettings,
+            BaseTargetsRegister newBaseRegister,
+            AmmoStore newAmmoStore)
         {
             //launch area definer
             zone = new EnemyLaunchZone();
-            zone.Initialise(
-                master.SideMargin,
-                master.VerticalOffset,
-                master.GameAreaZPosition
-                );
+            zone.Initialise(newLaunchZoneSettings);
 
             //attack control
             attackControl = new AttackController();
-            attackControl.Initialise(zone);
-            targets = master.BasesRegister;
+            attackControl.Initialise(zone, newAmmoStore);
+            targets = newBaseRegister;
 
             //set params
         }

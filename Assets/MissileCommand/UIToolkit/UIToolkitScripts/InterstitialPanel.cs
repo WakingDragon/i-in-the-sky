@@ -7,6 +7,7 @@ namespace BP.MissileCommand.UIToolkit
     public class InterstitialPanel : UIToolkitPanel, ICanSetUIText
     {
         private Label title;
+        private VisualElement wrapper;
 
         [field:SerializeField]
         public float FadeInTime { get; private set; } = 1f;
@@ -17,6 +18,7 @@ namespace BP.MissileCommand.UIToolkit
         protected override void BindElements() 
         {
             title = Root.Q<Label>("screenText");
+            wrapper = Root.Q<Label>("wrapper");
         }
 
         public void SetText(string text)

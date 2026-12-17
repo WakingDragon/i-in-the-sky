@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4070b1788230dde40844f0eeb503f9c6, type: 3}
+  m_Name: LevelsData
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Levels
+  <AutoWaveGenerator>k__BackingField:
+    useDebugWave: 0
+    debugWaveIndex: 0
+    debugAmmo: {x: 1, y: 0, z: 0}
+    <StartAtIndex>k__BackingField: 0
+    multiplierIncrPower: 0.6
+    nMinusCap: 7
+    missileIncrAttenuator: 0.5
+    missileMinSpeed: 5
+    missileSplitFirstLevel: 2
+    missileSplitAttenuator: 0.3
+    missileScoreBase: 80
+    missileScoreMulti: 20
+    missilePurge: 2
+    firstBombLevel: 2
+    lastBombIncrLevel: 14
+    steadyBombCount: 10
+    randomBombRange: {x: -2, y: 3}
+    minMaxBombBaseSpeed: {x: 2, y: 9}
+    minBombSpeedForVariance: 7
+    maxBombSpeedVariance: 2
+    bombScoreMulti: 50
+    bombPurge: 5
+    maxMinions: 5
+    maxSalvosPerMinion: 2
+    minionScoreMulti: 150
+    minionPurge: 10
+    minMaxAmmoMod: {x: -3, y: 5}
+    playerAmmoBaseSpeed: 35
+    playerAmmoSpeedMulti: 6
+    ordnanceAttenuator: 14
+    minMaxSalvoInterval: {x: 1, y: 7}
+    salvoIntervalFalloff: 0.5
+    maxSalvoSize: 4
+    rawBaseBonus: 1000
+    rawAmmoUnitBonus: 100
+  <AmmoStore>k__BackingField:
+    <MissileData>k__BackingField: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
+    <BombData>k__BackingField: {fileID: 11400000, guid: 29b783857b6d9dd408bc99419582edfe, type: 2}

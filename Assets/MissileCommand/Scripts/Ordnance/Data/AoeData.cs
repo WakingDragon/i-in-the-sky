@@ -1,5 +1,6 @@
 using UnityEngine;
 using BP.Core.Foundation.Pooling;
+using BP.Core.Foundation.Audio;
 
 namespace BP.MissileCommand
 {
@@ -27,5 +28,11 @@ namespace BP.MissileCommand
             new Keyframe(0.5f, 1f, 0f, 0f),
             new Keyframe(1f, 0f, -2f, -2f)
             );
+
+        [field: SerializeField]
+        public AudioKey explosionSFX { get; private set; }
+
+        [field: SerializeField]
+        public VFXData explosionVFX { get; private set; }
     }
 }

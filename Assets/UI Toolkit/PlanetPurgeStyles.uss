@@ -163,3 +163,29 @@
     -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
     color: rgb(255, 255, 255);
 }
+
+.tallyText1 {
+    font-size: 24px;
+    -unity-text-align: upper-left;
+    margin-top: -4px;
+    margin-right: -4px;
+    margin-bottom: -4px;
+    margin-left: -4px;
+}
+
+.tallyTextWrapper {
+    flex-grow: 1;
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.tallyIocn {
+    width: 100px;
+    height: 100px;
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}

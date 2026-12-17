@@ -1,11 +1,14 @@
 using BP.MissileCommand.UIToolkit;
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace BP.MissileCommand
 {
+    public enum AlertType { Block, InGame } //chooses the overlay type
+
     /// <summary>
     /// This is the orchestrator. It knows what different subsidiary modules do.
     /// It also knows the capabilities of the children e.g. WaveEndSequence
@@ -18,16 +21,12 @@ namespace BP.MissileCommand
         [SerializeField] private MenuPanel menuPanel;
         [SerializeField] private ReticulePanel reticulePanel;
         [SerializeField] private SettingsPanel settingsPanel;
-        [SerializeField] private EndWavePanel waveEndPanel;
+        [SerializeField] private WaveEndPanel waveEndPanel;
         [SerializeField] private HUDPanel hudPanel;
-        [SerializeField] private InterstitialPanel interstitialPanel; //just text on dark background
-        
-        
+        [SerializeField] private InterstitialPanel blockingAlert; //just text on dark background
+        [SerializeField] private InterstitialPanel inGameAlert; //text on transparent background
+
         private List<UIToolkitPanel> panels = new();
-
-        //Gameplay UI elements
-        private WaveCompleteUI waveEndUI;
-
 
         #region initialise
         public void Initialize()
@@ -39,12 +38,13 @@ namespace BP.MissileCommand
         private void ActivateRegisterInitialisePanels()
         {
             RegisterPanel(splashPanel);
-            RegisterPanel(interstitialPanel);
+            RegisterPanel(blockingAlert);
             RegisterPanel(menuPanel);
             RegisterPanel(settingsPanel);
             RegisterPanel(reticulePanel);
             RegisterPanel(hudPanel);
             RegisterPanel(waveEndPanel);
+            RegisterPanel(inGameAlert);
         }
 
         private void RegisterPanel(UIToolkitPanel panel)
@@ -60,6 +60,14 @@ namespace BP.MissileCommand
             panel.Initialise();
         }
 
+        private void ToggleAllPanels(UIToolkitPanel onPanel = null)
+        {
+            foreach (var panel in panels)
+            {
+                panel.Toggle(panel == onPanel);
+            }
+        }
+
         private IEnumerator HideAllExceptSplash()
         {
             yield return null;
@@ -67,13 +75,7 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        private void ToggleAllPanels(UIToolkitPanel onPanel)
-        {
-            foreach(var panel in panels)
-            {
-                panel.Toggle(panel == onPanel);
-            }
-        }
+        
 
        #region specific app states
         public void ShowMenu()
@@ -95,35 +97,53 @@ namespace BP.MissileCommand
         #region interstitial coro
         public IEnumerator OpenInterstitial(string text)
         {
-            interstitialPanel.SetText(text);
-            interstitialPanel.Toggle(true);
-            ToggleAllPanels(interstitialPanel);
-            yield return new WaitForSeconds(interstitialPanel.FadeInTime);
+            blockingAlert.SetText(text);
+            blockingAlert.Toggle(true);
+            ToggleAllPanels(blockingAlert);
+            yield return new WaitForSeconds(blockingAlert.FadeInTime);
         }
 
         public IEnumerator CloseInterstitial()
         {
             ToggleAllPanels(hudPanel);
-            yield return new WaitForSeconds(interstitialPanel.FadeOutTime);
+            yield return new WaitForSeconds(blockingAlert.FadeOutTime);
+        }
+        #endregion
+
+        #region next wave interstitial
+        public IEnumerator OpenNextWave(int waveNumber, Action onComplete)
+        {
+            inGameAlert.SetText($"WAVE {waveNumber} STARTING");
+            inGameAlert.Toggle(true);
+            yield return new WaitForSeconds(inGameAlert.FadeInTime);
+            onComplete();
+            yield return new WaitForSeconds(3f);
+            yield return CloseNextWave();
+        }
+
+        public IEnumerator CloseNextWave()
+        {
+            inGameAlert.Toggle(false);
+            yield return new WaitForSeconds(inGameAlert.FadeOutTime);
         }
         #endregion
 
         #region End Wave
         public Sequence GetEndWaveSequenceStart(WaveResult result)
         {
-            waveEndUI.SetWaveResult(result);
-
-            string popTitleText = $"WAVE {result.WaveNumber} COMPLETED!";
+            waveEndPanel.SetWaveResult(result);
+            ToggleAllPanels(waveEndPanel);
 
             var s = DOTween.Sequence();
-            s.Append(waveEndUI.Show(popTitleText));
+            s.Append(waveEndPanel.ShowSequence());
             return s;
         }
 
         public Sequence GetEndWaveSequenceFinish()
         {
             var s = DOTween.Sequence();
-            s.Append(waveEndUI.Hide());
+            s.Append(waveEndPanel.HideSequence());
+            s.AppendCallback(() => waveEndPanel.Toggle(false));
             return s;
         }
         #endregion

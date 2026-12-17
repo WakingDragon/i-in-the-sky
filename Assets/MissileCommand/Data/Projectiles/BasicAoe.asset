@@ -52,3 +52,5 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  <explosionSFX>k__BackingField: {fileID: 11400000, guid: 45ff773babd6a0f46abd584e86fa9cd7, type: 2}
+  <explosionVFX>k__BackingField: {fileID: 11400000, guid: 46b7bc9cd475c334c9a5eae55421554d, type: 2}

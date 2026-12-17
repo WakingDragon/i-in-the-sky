@@ -51,9 +51,9 @@ namespace BP.MissileCommand
         {
             titleComp.UpdateText($"WAVE {result.WaveNumber} COMPLETED!");
             //missilesTally.UpdateTally(result.MissilesIntercepted);
-            SetTally(missilesTally, result.MissilesIntercepted);
-            SetTally(bombsTally, result.BombsIntercepted);
-            SetTally(minionsTally, result.MinionsIntercepted);
+            //SetTally(missilesTally, result.MissilesIntercepted);
+            //SetTally(bombsTally, result.BombsIntercepted);
+            //SetTally(minionsTally, result.MinionsIntercepted);
             ammoBonus.SetBonus(result.RemainingAmmo, result.AmmoBonus);
             baseBonus.SetBonus(result.RemainingLifePods, result.PodsBonus);
         }

@@ -4,49 +4,15 @@ using Unity.VisualScripting;
 
 namespace BP.MissileCommand
 {
-    [CreateAssetMenu(fileName = "LevelsList", menuName = "BP/MissileCommand/Levels List")]
+    [CreateAssetMenu(fileName = "LevelsData", menuName = "BP/MissileCommand/Levels Data")]
     public class Levels : ScriptableObject
     {
-        [TableList(AlwaysExpanded =true, ShowIndexLabels = true)]
-        [Header("Waves")]
-        [SerializeField]
-        private WaveData[] newWaves;
-
-        [Header("Auto Waves")]
-        [SerializeField]
-        private AutoWave auto;
-
-        [Header("new autowaves")]
+        [Header("Wave Generation")]
         [field:SerializeField] 
-        public AutoWaveDataParams AutoWaveGenerator { get; private set; }
+        public WaveDataFactory AutoWaveGenerator { get; private set; }
 
-        //init function checks there is at least 1 wave, then uses the last wave as the baseline for AutoWave
-        public void Initialise()
-        {
-            if(newWaves.Length < 1)
-            {
-                Debug.LogError($"No waves in levels asset");
-                return;
-            }
-
-            var baseIndex = newWaves.Length - 1;
-            var baseWave = newWaves[baseIndex];
-
-            auto.SetBaselineWave(baseIndex, baseWave);
-        }
-
-        public WaveData GetWave(int index) //index starts at 0
-        {
-            if(index < newWaves.Length)
-            {
-                newWaves[index].SetIndex(index);
-                return newWaves[index];
-            }
-            else
-            {
-                return auto.GetAutoWave(index);
-            }
-        }
+        [field: SerializeField]
+        public AmmoStore AmmoStore { get; private set; }
     }
 }
 

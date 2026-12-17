@@ -13,16 +13,18 @@ namespace BP.MissileCommand
         private Vector3[] podLayout, towerLayout;
         private BaseUnit[] pods, towers; //instances
 
-        public void Initialise(MasterAsset master)
+        public void Initialise(
+            BaseSettings newBaseSettings,
+            BaseTargetsRegister newBasesRegister)
         {
-            podPrefab = master.PodPrefab;
-            towerPrefab = master.TowerPrefab;
-            podLayout = master.PodLocations;
-            towerLayout = master.TowerLocations;
-            register = master.BasesRegister;
+            podPrefab = newBaseSettings.PodPrefab;
+            towerPrefab = newBaseSettings.TowerPrefab;
+            podLayout = newBaseSettings.PodLocations;
+            towerLayout = newBaseSettings.TowerLocations;
+            register = newBasesRegister;
         }
 
-        public void PrepareNewBase(WaveData waveData)
+        public void PrepareNewBase()
         {
             ClearAllBaseUnits();
 
@@ -83,7 +85,7 @@ namespace BP.MissileCommand
         }
 
         #region results
-        public void CalculateLifePodsBonus(WaveResult result)
+        public void CalculateRemainingLifePods(WaveResult result)
         {
             int surviving = 0;
             for(int i = 0; i < pods.Length; i++)

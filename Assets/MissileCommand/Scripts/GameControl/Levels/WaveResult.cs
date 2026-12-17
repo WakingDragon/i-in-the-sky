@@ -10,7 +10,6 @@ namespace BP.MissileCommand
         //core
         public int WaveIndex = 0; 
         public int WaveNumber => WaveIndex + 1;
-        public int Multiplier = 1; //multiplier used
 
         //score before bonuses
         public int ScoreBeforeBonuses = 0; 
@@ -19,12 +18,12 @@ namespace BP.MissileCommand
         public int RemainingAmmo = 0;
         public int AmmoBonus = 0;
         public int RemainingLifePods = 0;
-        public int PodsBonus = 0; 
+        public int PodsBonus = 0;
 
         //tally
-        public int MissilesIntercepted = 0;
-        public int BombsIntercepted = 0;
-        public int MinionsIntercepted = 0; 
+        public Tally MissileTally;
+        public Tally BombTally;
+        public Tally MinionTally;
 
         //purge
         public float PurgePercentage = 0f; 

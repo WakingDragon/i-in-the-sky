@@ -42,7 +42,27 @@ namespace BP.MissileCommand
         {
             
             var type = ctx.Data.AmmoType;
-            var change = wave.GetInfection(type);
+
+            int change;
+            switch (type)
+            {
+                case AmmoType.Missile:
+                    change = wave.MissilePurge;
+                    break;
+
+                case AmmoType.Bomb:
+                    change = wave.BombPurge;
+                    break;
+
+                case AmmoType.Minion:
+                    change = wave.MinionPurge;
+                    break;
+
+                default:
+                    change = wave.MissilePurge;
+                    break;
+            }
+            
             ChangeInfection(change);
         }
 

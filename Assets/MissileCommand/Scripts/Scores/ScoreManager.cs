@@ -59,7 +59,27 @@ namespace BP.MissileCommand
         {
             
             var type = ctx.Data.AmmoType;
-            var change = wave.GetScore(type);
+
+            int change;
+            switch (type)
+            {
+                case AmmoType.Missile:
+                    change = wave.MissileScore;
+                    break;
+
+                case AmmoType.Bomb:
+                    change = wave.BombScore;
+                    break;
+
+                case AmmoType.Minion:
+                    change = wave.MinionScore;
+                    break;
+
+                default:
+                    change = wave.MissileScore;
+                    break;
+            }
+
             ChangeScore(change);
             UpdateTally(type, 1);
         }
@@ -96,9 +116,7 @@ namespace BP.MissileCommand
             result.ScoreBeforeBonuses = TotalScore;
 
             //tally
-            result.MissilesIntercepted = MissilesIntercepted;
-            result.BombsIntercepted = BombsIntercepted;
-            result.MinionsIntercepted = MinionsIntercepted;
+            UpdateTallies(result);
 
             //bonuses
             result.AmmoBonus = CalculateAmmoBonus(result.RemainingAmmo);
@@ -111,24 +129,48 @@ namespace BP.MissileCommand
             result.AwardNewLifePod = AwardNewLifePod(result.FinalScore);
         }
 
+        private void UpdateTallies(WaveResult result)
+        {
+            //missiles
+            result.MissileTally = new Tally()
+            {
+                Launched = wave.MissileCount,
+                Intercepted = MissilesIntercepted,
+                Score = MissilesIntercepted * wave.MissileScore,
+                Purge = MissilesIntercepted * wave.MissilePurge
+            };
+
+            //bombs
+            result.BombTally = new Tally()
+            {
+                Launched = wave.BombCount,
+                Intercepted = BombsIntercepted,
+                Score = BombsIntercepted * wave.BombScore,
+                Purge = BombsIntercepted * wave.BombPurge
+            };
+
+            //minions
+            result.MinionTally = new Tally()
+            {
+                Launched = wave.MinionCount,
+                Intercepted = MinionsIntercepted,
+                Score = MinionsIntercepted * wave.MinionScore,
+                Purge = MinionsIntercepted * wave.MinionPurge
+            };
+        }
+
         private int CalculateAmmoBonus(int ammo)
         {
             if (ammo <= 0) return 0;
 
-            return GameplayConsts.CalculateAmmoBonus(
-                wave.Multiplier,
-                ammo
-                );
+            return wave.AmmoUnitBonus * ammo;
         }
 
         private int CalculatePodsBonus(int lifepods)
         {
             if (lifepods <= 0) return 0;
 
-            return GameplayConsts.CalculateLifePodBonus(
-                wave.Multiplier,
-                lifepods
-                );
+            return wave.BaseUnitBonus * lifepods;
         }
 
         private bool AwardNewLifePod(int finalScore)

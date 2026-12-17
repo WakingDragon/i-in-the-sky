@@ -13,19 +13,22 @@ MonoBehaviour:
   m_Name: MasterAsset
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MasterAsset
   EnvironmentPrefab: {fileID: 1678836367427244497, guid: aae9b322c1092c44a99b323d96d21c6f, type: 3}
-  BaseManagerPrefab: {fileID: 9220237016937714137, guid: 90a93028960ebe14ea1d19cf679bfec5, type: 3}
-  PodPrefab: {fileID: 882831568445216413, guid: 391e5821717d8a1419ca600eb6cadcaf, type: 3}
-  PodLocations:
-  - {x: -26.7, y: 0, z: 0.1}
-  - {x: 27.7, y: 0, z: 0.9}
-  - {x: -7.1, y: 0, z: -5.1}
-  TowerPrefab: {fileID: -2535610405144480082, guid: f817f648046838f42a8d58d00223e550, type: 3}
-  TowerLocations:
-  - {x: 0.2, y: 0, z: 4.5}
-  EnemyPrefab: {fileID: 2384832256872224367, guid: 8bad6f9bf3559fd4dbaf38b29f2c9833, type: 3}
-  TickInterval: 0.5
-  SideMargin: 5
-  VerticalOffset: 0
-  GameAreaZPosition: 0
+  <BaseSettings>k__BackingField:
+    BaseManagerPrefab: {fileID: 9220237016937714137, guid: 90a93028960ebe14ea1d19cf679bfec5, type: 3}
+    PodPrefab: {fileID: 882831568445216413, guid: 391e5821717d8a1419ca600eb6cadcaf, type: 3}
+    PodLocations:
+    - {x: -26.7, y: 0, z: 0.1}
+    - {x: 27.7, y: 0, z: 0.9}
+    - {x: -7.1, y: 0, z: -5.1}
+    TowerPrefab: {fileID: -2535610405144480082, guid: f817f648046838f42a8d58d00223e550, type: 3}
+    TowerLocations:
+    - {x: 0.2, y: 0, z: 4.5}
   <BasesRegister>k__BackingField: {fileID: 11400000, guid: 69684c5fa2c2da5439b3a2cc514bc807, type: 2}
+  <EnemySettings>k__BackingField:
+    <EnemyPrefab>k__BackingField: {fileID: 2384832256872224367, guid: 8bad6f9bf3559fd4dbaf38b29f2c9833, type: 3}
+    <TickInterval>k__BackingField: 0.5
+  <LaunchZone>k__BackingField:
+    SideMargin: 5
+    VerticalOffset: 0
+    GameAreaZPosition: 0
   <LevelsList>k__BackingField: {fileID: 11400000, guid: 0f19948671ea55340a4f3fe54171910d, type: 2}

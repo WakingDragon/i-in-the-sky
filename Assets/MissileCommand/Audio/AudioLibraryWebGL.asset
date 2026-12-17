@@ -15,8 +15,8 @@ MonoBehaviour:
   clips:
   - key: {fileID: 11400000, guid: 92f4c41929ce5274dbc60638f30c9f2c, type: 2}
     value: {fileID: 8300000, guid: dbf57ac00137e9a43ad85833bd51da1f, type: 3}
-  - key: {fileID: 11400000, guid: 71018d96d21858f40b421070ef7430f6, type: 2}
-    value: {fileID: 8300000, guid: 6e988a8bf2919674cb521515e3b746da, type: 3}
+  - key: {fileID: 11400000, guid: ce69fb3534f34494c8c44fec867b4fb8, type: 2}
+    value: {fileID: 8300000, guid: 6bc9cd1d3f59655459585922dada2e27, type: 3}
   - key: {fileID: 11400000, guid: 732dd701305c4b84b9de52d6d0f713a5, type: 2}
     value: {fileID: 8300000, guid: 33f9fae0c01db2542bc4e4f189fe9e8c, type: 3}
   - key: {fileID: 11400000, guid: 6afb73e4192eb3d419647db16c720721, type: 2}
@@ -27,3 +27,7 @@ MonoBehaviour:
     value: {fileID: 8300000, guid: f3797ee03f6cc56439c07f3a6402c262, type: 3}
   - key: {fileID: 11400000, guid: 8a3f5fd491082924982c0900920aa2c5, type: 2}
     value: {fileID: 8300000, guid: e4d92cb1d1d282746a3f8272fa0abd2a, type: 3}
+  - key: {fileID: 11400000, guid: 45ff773babd6a0f46abd584e86fa9cd7, type: 2}
+    value: {fileID: 8300000, guid: 7bb89a391bf438548ac570ea19478865, type: 3}
+  - key: {fileID: 11400000, guid: 1a922bf22757696478b67d10717cdf8d, type: 2}
+    value: {fileID: 8300000, guid: 4cb5a6f92b136e341a424962aa02ab57, type: 3}

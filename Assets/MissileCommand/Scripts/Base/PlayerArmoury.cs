@@ -14,7 +14,7 @@ namespace BP.MissileCommand
         public void SetNewWave(WaveData newWave)
         {
             wave = newWave;
-            RemainingAmmo = wave.GetPlayerAmmo();
+            RemainingAmmo = wave.PlayerAmmo;
         }
 
         public void DecrementAmmo(int amt)

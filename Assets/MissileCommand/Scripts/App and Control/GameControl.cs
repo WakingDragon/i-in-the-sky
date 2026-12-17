@@ -9,7 +9,7 @@ namespace BP.MissileCommand
     public class GameControl : MonoBehaviour
     {
         private int currentWaveIndex = 0;
-        private Levels levels;
+        private WaveDataFactory waveFactory;
         public WaveData CurrentWave { get; private set; }
         private SceneryController scenery;
         private Enemy enemy;
@@ -28,7 +28,7 @@ namespace BP.MissileCommand
             MetaState.SetLevelState(LevelState.Dormant);
             masterAsset = master;
             uiManager = ui;
-            levels = masterAsset.LevelsList;
+            waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
             scenery = new();
         }
         #endregion
@@ -51,8 +51,7 @@ namespace BP.MissileCommand
 
             //pass in the level data for this level
             currentWaveIndex = 0;
-            levels.Initialise();
-            CurrentWave = levels.GetWave(currentWaveIndex);
+            CurrentWave = waveFactory.CreateWaveData(currentWaveIndex);
 
             //set starting stats
             GameStats.StartNewGame(CurrentWave);
@@ -67,8 +66,8 @@ namespace BP.MissileCommand
             yield return StartCoroutine(uiManager.CloseInterstitial());
 
             //base setup
-            CreateBase(masterAsset);
-            baseManager.PrepareNewBase(CurrentWave);
+            CreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
+            baseManager.PrepareNewBase();
 
             //enemy structures
             CreateEnemy(masterAsset);
@@ -83,19 +82,27 @@ namespace BP.MissileCommand
 
         }
 
-        private void CreateBase(MasterAsset master)
+        private void CreateBase(
+            BaseSettings newBaseSettings,
+            BaseTargetsRegister newBaseRegister)
         {
-            baseManager = Pooler.Acquire<BaseManager>(master.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
+            baseManager = Pooler.Acquire<BaseManager>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
             baseManager.gameObject.name = "Base";
-            baseManager.Initialise(master);
+            baseManager.Initialise(newBaseSettings, newBaseRegister);
         }
 
         private void CreateEnemy(MasterAsset master)
         {
-            enemy = Pooler.Acquire<Enemy>(master.EnemyPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
+            enemy = Pooler.Acquire<Enemy>(
+                master.EnemySettings.EnemyPrefab.gameObject, 
+                Vector3.zero, 
+                Quaternion.identity, 
+                null);
             enemy.gameObject.name = "Enemy";
-            enemy.Initialise(master);
-
+            enemy.Initialise(
+                master.LaunchZone,
+                master.BasesRegister,
+                master.LevelsList.AmmoStore);
         }
 
         private void ClearPreviousGame()
@@ -111,7 +118,7 @@ namespace BP.MissileCommand
             MetaState.SetLevelState(LevelState.SettingUp);
 
             currentWaveIndex++;
-            CurrentWave = levels.GetWave(currentWaveIndex);
+            CurrentWave = waveFactory.CreateWaveData(currentWaveIndex);
 
             GameStats.StartNewWave(CurrentWave);
 
@@ -122,6 +129,12 @@ namespace BP.MissileCommand
             enemy.PrepareWave(CurrentWave);
 
             //trigger gameplay start            
+            StartCoroutine(uiManager.OpenNextWave(currentWaveIndex,EnablePlay));
+        }
+
+        public void EnablePlay()
+        {
+            uiManager.ToggleReticule(true);
             MetaState.SetLevelState(LevelState.Playing);
             OnLevelStateChanged?.Invoke(LevelState.Playing);
             MetaState.SetHasLiveGame(true);
@@ -136,28 +149,13 @@ namespace BP.MissileCommand
             MetaState.SetLevelState(LevelState.Completing);
             OnLevelStateChanged?.Invoke(LevelState.Completing);
 
-            var result = GetWaveResult();
-            Debug.Log($"result:{result.ToString()}");
+            var result = WaveResultFactory.CreateWaveResult(
+                CurrentWave,
+                baseManager
+                );
+
             StartCoroutine(WaveCompleteSequence(result));
             
-        }
-
-        private WaveResult GetWaveResult()
-        {
-            WaveResult result = new WaveResult();
-
-            //wave data
-            result.WaveIndex = CurrentWave.WaveIndex;
-            result.Multiplier = CurrentWave.Multiplier;
-
-            //bases remaining
-            baseManager.CalculateLifePodsBonus(result);
-
-            //score, infection, ammo
-            GameStats.UpdateWaveResult(result);
-
-            Debug.Log($"{result.ToString()}");
-            return result;
         }
 
         private IEnumerator WaveCompleteSequence(WaveResult result)

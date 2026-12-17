@@ -7,10 +7,16 @@ namespace BP.MissileCommand
     /// </summary>
     public class EnemyArmoury
     {
+        private AmmoStore ammoStore;
         private WaveData waveData;
         private int missileCount;
         private int bombCount;
         public int RemainingAmmo => missileCount + bombCount;
+
+        public void Initialise(AmmoStore newAmmoStore)
+        {
+            ammoStore = newAmmoStore;
+        }
 
         public void PrepareWave(WaveData wave)
         {
@@ -63,26 +69,26 @@ namespace BP.MissileCommand
 
         private int GetMaxSalvoSizeByAmmoType(AmmoType ammo)
         {
-            if (ammo == AmmoType.Missile) return waveData.MaxMissileSalvo;
-            if (ammo == AmmoType.Bomb) return waveData.MaxBombSalvo;
+            if (ammo == AmmoType.Missile) return waveData.MaxSalvoSize;
+            if (ammo == AmmoType.Bomb) return 1;
             return 0;
         }
 
         private Salvo DefineSalvo(AmmoType ammoType, int salvoSize)
         {
-            ProjectileData data;
+            ProjectileData data = ammoStore.GetAmmoPrefab(ammoType, waveData);
             float speed;
 
             switch (ammoType)
             {
                 case AmmoType.Missile:
-                    data = waveData.MissileData;
                     speed = waveData.MissileSpeed;
                     break;
 
                 case AmmoType.Bomb:
-                    data = waveData.BombData;
-                    speed = waveData.BombSpeed;
+                    speed = RndBombSpeed(
+                        waveData.BaseBombSpeed,
+                        waveData.BombSpeedVariance);
                     break;
 
                 default:
@@ -99,6 +105,12 @@ namespace BP.MissileCommand
                 Speed = speed,
                 SalvoSize = salvoSize
             };
+        }
+
+        private float RndBombSpeed(float baseSpeed, float variance)
+        {
+            if (variance < 0.1f) return baseSpeed;
+            return baseSpeed + Random.Range(-variance, variance);
         }
 
         public void AmmoUsed(AmmoType ammo, int numberUsed)

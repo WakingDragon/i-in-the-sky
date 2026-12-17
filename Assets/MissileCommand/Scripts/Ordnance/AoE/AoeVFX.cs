@@ -13,14 +13,26 @@ namespace BP.MissileCommand
         [SerializeField]
         private Transform sphere;
 
-        public void Activate(float r)
+        private AoeData data;
+
+        public void SetData(AoeData newData)
         {
-            var r2 = 2 * r;
-            sphere.localScale = new Vector3(r2, r2, r2);
-            sphere.gameObject.SetActive(true);
+            data = newData;
         }
 
-        public void AdjustScale(float r)
+        public void Activate(float r)
+        {
+            AdjustSphereScale(r);
+            sphere.gameObject.SetActive(true);
+
+            var key = data.explosionSFX;
+            if(key != null) key.Play(transform.position);
+
+            var vfx = data.explosionVFX;
+            if (vfx != null) vfx.Play(transform.position);
+        }
+
+        public void AdjustSphereScale(float r)
         {
             var r2 = 2 * r;
             sphere.localScale = new Vector3(r2, r2, r2);

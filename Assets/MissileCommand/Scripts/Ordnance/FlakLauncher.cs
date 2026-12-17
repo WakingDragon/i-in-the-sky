@@ -9,7 +9,7 @@ namespace BP.MissileCommand
             Vector3 pos, 
             AoeData aoeData)
         {
-            var aoe = Pooler.Acquire<AoeImpact>(aoeData.Prefab, pos, Quaternion.identity, null);
+            var aoe = Pooler.Acquire<AreaEffect>(aoeData.Prefab, pos, Quaternion.identity, null);
             aoe.SetData(aoeData);
             aoe.Prepare();
             aoe.Deploy();

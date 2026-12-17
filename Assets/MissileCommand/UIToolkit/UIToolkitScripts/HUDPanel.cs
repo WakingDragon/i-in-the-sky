@@ -51,7 +51,6 @@ namespace BP.MissileCommand.UIToolkit
         private void UpdatePurge(float purgePercent)
         {
             purgePercent = Mathf.RoundToInt(purgePercent * 100f);
-            Debug.Log($"purge% received by hud:{purgePercent}");
             purgeBar.style.width = Length.Percent(purgePercent);
         }
     }
