@@ -25,7 +25,7 @@ namespace BP.MissileCommand
         //little factory
         public Projectile CreateProjectile(Vector3 position, Quaternion rotation)
         {
-            var thing = Pooler.Acquire<Projectile>(prefab, position, rotation, null);
+            var thing = Pooler.Acquire<Projectile>(prefab, position, rotation, ClearupPool.T);
             thing.SetData(this);
             return thing;
         }

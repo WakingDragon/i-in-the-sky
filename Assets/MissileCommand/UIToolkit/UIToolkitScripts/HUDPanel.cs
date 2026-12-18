@@ -5,6 +5,7 @@ namespace BP.MissileCommand.UIToolkit
 {
     public class HUDPanel : UIToolkitPanel
     {
+        public VisualElement Wrapper { get; private set; }
         private Button pauseBtn;
         private Label scoreText;
         private Label ammoText;
@@ -12,6 +13,8 @@ namespace BP.MissileCommand.UIToolkit
 
         protected override void BindElements() 
         {
+            Wrapper = Root.Q<VisualElement>("hudPanel");
+
             pauseBtn = Root.Q<Button>("hudPauseBtn");
 
             scoreText = Root.Q<Label>("scoreText");

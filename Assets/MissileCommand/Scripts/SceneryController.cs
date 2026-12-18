@@ -13,6 +13,7 @@ namespace BP.MissileCommand
 
             envInstance = Pooler.Acquire(prefab, Vector3.zero, Quaternion.identity, null);
             envInstance.name = "Scenery";
+            envInstance.SetActive(true);
         }
 
         public void ClearScenery()

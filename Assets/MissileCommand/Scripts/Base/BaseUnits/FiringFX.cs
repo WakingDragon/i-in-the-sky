@@ -8,6 +8,7 @@ namespace BP.MissileCommand
         [SerializeField] private ParticleSystem muzzleFlash;
         [SerializeField] private AudioKey muzzleBang;
         [SerializeField] private Transform launchpoint;
+        [SerializeField] private ScreenShakeSettings screenShake;
 
         private void Awake()
         {
@@ -19,6 +20,8 @@ namespace BP.MissileCommand
         {
             muzzleFlash.Emit(30);
             muzzleBang.Play(launchpoint.position);
+
+            GlobalFX.Shake(screenShake);
         }
     }
 }

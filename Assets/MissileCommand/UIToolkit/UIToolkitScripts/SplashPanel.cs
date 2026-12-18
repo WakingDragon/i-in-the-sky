@@ -8,12 +8,14 @@ namespace BP.MissileCommand.UIToolkit
     {
         [SerializeField] private float titleScale = 1.1f;
         private Label title;
+        public VisualElement Wrapper { get; private set; }
         private Tween titleTween;
 
         protected override void BindElements() 
         {
             titleTween?.Kill();
             title = Root.Q<Label>("splashText");
+            Wrapper = Root.Q<VisualElement>("splashBg");
         }
 
         protected override void OnShow()

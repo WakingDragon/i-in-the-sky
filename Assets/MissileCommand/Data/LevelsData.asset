@@ -15,7 +15,7 @@ MonoBehaviour:
   <AutoWaveGenerator>k__BackingField:
     useDebugWave: 0
     debugWaveIndex: 0
-    debugAmmo: {x: 1, y: 0, z: 0}
+    debugAmmo: {x: 2, y: 0, z: 0}
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7
@@ -42,7 +42,7 @@ MonoBehaviour:
     minMaxAmmoMod: {x: -3, y: 5}
     playerAmmoBaseSpeed: 35
     playerAmmoSpeedMulti: 6
-    ordnanceAttenuator: 14
+    ordnanceAttenuator: 11
     minMaxSalvoInterval: {x: 1, y: 7}
     salvoIntervalFalloff: 0.5
     maxSalvoSize: 4

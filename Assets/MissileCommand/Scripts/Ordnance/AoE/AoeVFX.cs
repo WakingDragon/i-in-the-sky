@@ -29,7 +29,7 @@ namespace BP.MissileCommand
             if(key != null) key.Play(transform.position);
 
             var vfx = data.explosionVFX;
-            if (vfx != null) vfx.Play(transform.position);
+            if (vfx != null) vfx.Play(transform.position, ClearupPool.T);
         }
 
         public void AdjustSphereScale(float r)

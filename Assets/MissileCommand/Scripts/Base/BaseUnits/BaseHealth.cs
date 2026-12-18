@@ -17,6 +17,9 @@ namespace BP.MissileCommand
         public void TakeDamage(Dmg dmg)
         {
             CalculateImpact(dmg.Amount);
+
+            GlobalFX.Shake(.7f, .4f, 30);
+
             CheckForDeath();
         }
         #endregion

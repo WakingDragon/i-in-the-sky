@@ -5,6 +5,9 @@ namespace BP.MissileCommand
 {
     public class ReticuleController : MonoBehaviour
     {
+        [SerializeField, Range(0f, 1f)]
+        private float blockedBottomFraction = 0.05f;
+        private float blockedYLimit;
         private ReticulePanel reticule;
 
         private Camera mainCamera;
@@ -21,6 +24,8 @@ namespace BP.MissileCommand
             MouseInput.PositionChanged += MoveReticule;
             MouseInput.LeftClicked += Fire;
             MouseInput.ModeChanged += ToggleReticuleAndCursor;
+
+            blockedYLimit = Screen.height * blockedBottomFraction;
         }
 
         private void OnDestroy()
@@ -53,8 +58,10 @@ namespace BP.MissileCommand
         {
             if (!isActive) return;
 
-            Ray ray = mainCamera.ScreenPointToRay(
-                MouseInput.Position);
+            Vector2 mousePos = MouseInput.Position;
+            if (mousePos.y < blockedYLimit) return;
+
+            Ray ray = mainCamera.ScreenPointToRay(mousePos);
 
             if (gameplayPlane.Raycast(ray, out float distance))
             {

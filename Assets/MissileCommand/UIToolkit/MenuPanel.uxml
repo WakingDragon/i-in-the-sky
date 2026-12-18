@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="722755129">
     <Style src="project://database/Assets/UI%20Toolkit/PlanetPurgeStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#PlanetPurgeStyles"/>
-    <ui:VisualElement name="menuBg" class="fullscreenPanel menuBgStyle">
+    <ui:VisualElement name="menuBg" class="fullscreenPanel menuBgStyle" style="z-index: 3;">
         <ui:Label text="i in the sky" name="menuTitle" class="splashFont pageTitle"/>
         <ui:VisualElement style="flex-grow: 1;">
             <ui:Label text="THE KUBIS NEED &quot;RARE ERFS&quot; TO RESTORE THIS DESOLATE PLANET.&#10;IT SEEMS THE ONLY SOURCE FOR RARE ERFS ARE THE AUTOMATED DEFENCE SYSTEMS CONTROLLED BY A ROGUE SENTIENT INTELLIGENCE.&#10;" name="menuSubtitle" picking-mode="Ignore" class="purgeText" style="margin-top: 35px; white-space: normal; width: 70%; align-self: center;"/>

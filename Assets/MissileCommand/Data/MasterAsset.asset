@@ -28,7 +28,8 @@ MonoBehaviour:
     <EnemyPrefab>k__BackingField: {fileID: 2384832256872224367, guid: 8bad6f9bf3559fd4dbaf38b29f2c9833, type: 3}
     <TickInterval>k__BackingField: 0.5
   <LaunchZone>k__BackingField:
-    SideMargin: 5
-    VerticalOffset: 0
+    MissileSideMargin: 3
+    OffScreenSpawnDistance: 3
     GameAreaZPosition: 0
+    ActionDistanceFromTop: 35
   <LevelsList>k__BackingField: {fileID: 11400000, guid: 0f19948671ea55340a4f3fe54171910d, type: 2}

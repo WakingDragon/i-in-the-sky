@@ -101,36 +101,6 @@ namespace BP.Core.InputSystem.MouseOnly
         }
         #endregion
 
-        //connect UI system
-        //public static void ConfigureUI(
-        //    InputSystemUIInputModule module)
-        //{
-        //    if (!IsInitialised)
-        //    {
-        //        Debug.LogWarning("MouseInput is not initialised.");
-        //        return;
-        //    }
-
-        //    module.actionsAsset = controls.asset;
-
-        //    module.point = InputActionReference.Create(
-        //        controls.UI.Point);
-
-        //    module.leftClick = InputActionReference.Create(
-        //        controls.UI.Click);
-
-        //    module.rightClick = InputActionReference.Create(
-        //        controls.UI.RightClick);
-
-        //    module.scrollWheel = InputActionReference.Create(
-        //        controls.UI.ScrollWheel);
-
-        //    module.middleClick = null;
-        //    module.move = null;
-        //    module.submit = null;
-        //    module.cancel = null;
-        //}
-
         // Support Unity's disabled domain reload
         [RuntimeInitializeOnLoadMethod(
             RuntimeInitializeLoadType.SubsystemRegistration)]

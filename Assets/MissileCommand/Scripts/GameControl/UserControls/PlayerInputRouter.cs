@@ -16,22 +16,23 @@ namespace BP.MissileCommand
         public static event Action NewGameClicked;
         public static event Action SettingsClicked;
         public static event Action SettingsDoneClicked;
-        //public static event Action ContinueGameClicked;
+        public static event Action ContinueGameClicked;
+
+        private static bool canFire = true;
+
+        //firing off is automatic but must be manually turned back on after continue or start new game
+        public static void EnableFiring() => canFire = true;
+        public static void DisableFiring() => canFire = false;
 
         public static void RequestFireCommand(Vector3 target)
         {
-            FireCommand?.Invoke(target);
+            if(canFire) FireCommand?.Invoke(target);
         }
 
         #region menu
         public static void RequestNewGame()
         {
             NewGameClicked?.Invoke();
-        }
-
-        public static void RequestContinue()
-        {
-            Debug.Log("continue game clicked");
         }
 
         public static void RequestSettings()
@@ -48,6 +49,11 @@ namespace BP.MissileCommand
         public static void RequestPause()
         {
             PauseClicked?.Invoke();
+        }
+
+        public static void RequestContinue()
+        {
+            ContinueGameClicked?.Invoke();
         }
     }
 }

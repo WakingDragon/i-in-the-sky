@@ -181,6 +181,10 @@ MonoBehaviour:
   muzzleFlash: {fileID: 8439841527892131800}
   muzzleBang: {fileID: 11400000, guid: ce69fb3534f34494c8c44fec867b4fb8, type: 2}
   launchpoint: {fileID: 7485786717995381060}
+  screenShake:
+    Strength: 0.5
+    Duration: 0.25
+    Vibrato: 30
 --- !u!1 &7814635459027215635
 GameObject:
   m_ObjectHideFlags: 0

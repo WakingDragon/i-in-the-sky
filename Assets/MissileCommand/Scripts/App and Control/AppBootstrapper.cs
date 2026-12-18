@@ -14,9 +14,6 @@ namespace BP.MissileCommand
         [SerializeField]
         private MasterAsset masterAsset;
 
-        [Header("Debugging")]
-        [SerializeField] private float splashInterval = 1f;
-
         [Header("Set in Hierarchy")]
         [field: SerializeField]
         private MissileCommandUIController ui;
@@ -31,10 +28,6 @@ namespace BP.MissileCommand
             yield return null;
 
             App.Initialise(gc, ui, masterAsset); // allow UI callbacks
-
-            yield return new WaitForSeconds(splashInterval);
-
-            App.Menu();
         }
 
         private void OnDestroy()

@@ -4,10 +4,10 @@ using UnityEngine;
 
 namespace BP.MissileCommand.UIToolkit
 {
-    public class InterstitialPanel : UIToolkitPanel, ICanSetUIText
+    public class InterstitialPanel : UIToolkitPanel
     {
         private Label title;
-        private VisualElement wrapper;
+        public VisualElement Wrapper { get; private set; }
 
         [field:SerializeField]
         public float FadeInTime { get; private set; } = 1f;
@@ -18,7 +18,7 @@ namespace BP.MissileCommand.UIToolkit
         protected override void BindElements() 
         {
             title = Root.Q<Label>("screenText");
-            wrapper = Root.Q<Label>("wrapper");
+            Wrapper = Root.Q<VisualElement>("wrapper");
         }
 
         public void SetText(string text)

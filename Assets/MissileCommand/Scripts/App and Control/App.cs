@@ -1,7 +1,5 @@
 using BP.Core.Foundation.Pooling;
 using BP.Core.InputSystem.MouseOnly;
-using Unity.VisualScripting;
-using UnityEngine;
 
 namespace BP.MissileCommand
 {
@@ -9,11 +7,7 @@ namespace BP.MissileCommand
     {
         public static GameControl Game { get; private set; }
         private static MissileCommandUIController UI;
-        private static PauseController pauseControl;
         private static MasterAsset assets;
-
-        public static bool GameInProgress { get; private set; } = false;
-        public static bool IsPaused => pauseControl.IsPaused;
 
         #region lifecycle
         public static void Initialise(
@@ -34,49 +28,23 @@ namespace BP.MissileCommand
 
             GameStats.Initialise(); //manages score, infection, player ammo
             Pooler.InitialisePool();
-
-            pauseControl = new PauseController();
             
             UI.Initialize(); //init after gamestats for reg observers            
             
             //Register listeners
-            PlayerInputRouter.PauseClicked += PauseClicked;
             PlayerInputRouter.NewGameClicked += NewGameClicked;
-            PlayerInputRouter.SettingsClicked += Settings;
-            PlayerInputRouter.SettingsDoneClicked += SettingsDone;
 
-            //set states
-            pauseControl.Unpause();
+            //start UI transition to menu
+            MetaState.SetAppState(AppState.Menu);
+            UI.FirstMenuTransition();
         }
         
         public static void Shutdown()
         {
+            Game.Shutdown();
             GameStats.Shutdown();
-
-            PlayerInputRouter.PauseClicked -= PauseClicked;
+            
             PlayerInputRouter.NewGameClicked -= NewGameClicked;
-            PlayerInputRouter.SettingsClicked -= Settings;
-            PlayerInputRouter.SettingsDoneClicked -= SettingsDone;
-        }
-        #endregion
-
-        #region menu and settings
-        public static void Menu()
-        {
-            MetaState.SetAppState(AppState.Menu);
-
-            pauseControl.Pause();
-            UI.ShowMenu();
-        }
-
-        private static void Settings()
-        {
-            UI.ShowSettings();
-        }
-
-        private static void SettingsDone()
-        {
-            UI.ShowMenu();
         }
         #endregion
 
@@ -87,27 +55,9 @@ namespace BP.MissileCommand
         private static void NewGameClicked()
         {
             MetaState.SetAppState(AppState.Loading);
-            pauseControl.Unpause();
             Game.NewGameTriggered();
-
-            //UI.LoadNewGame(MetaState.GetCtx());            
-            //Game.StartNewGame();
-        }
-
-        public static void EnableGameplayState()
-        {
-            MetaState.SetAppState(AppState.Gameplay);
-            MouseInput.SetInputMode(MouseInputMode.Gameplay);
         }
         #endregion
-
-        private static void PauseClicked()
-        {
-            Debug.Log("pause clicked");
-
-            if (MetaState.ApplicationState == AppState.Gameplay)
-                UI.ShowMenu();
-        }
 
         
     }

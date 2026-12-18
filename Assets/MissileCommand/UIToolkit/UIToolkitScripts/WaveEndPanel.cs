@@ -6,12 +6,14 @@ namespace BP.MissileCommand.UIToolkit
 {
     public class WaveEndPanel : UIToolkitPanel
     {
+        public VisualElement Wrapper { get; private set; }
         private Label title, score, purge;
         private TallyDisplay missileTally, bombTally, minionTally;
         private TallyDisplay ammoTally, baseTally;
 
         protected override void BindElements() 
         {
+            Wrapper = Root.Q<VisualElement>("wrapper");
             title = Root.Q<Label>("waveEndTitle");
             score = Root.Q<Label>("scoreTotal");
             purge = Root.Q<Label>("purgePercent");
@@ -97,8 +99,8 @@ namespace BP.MissileCommand.UIToolkit
 
         public Sequence ShowSequence()
         {
-            Debug.Log("ShowSequence requested");
             var s = DOTween.Sequence();
+            s.AppendCallback(() => Debug.Log("ShowSequence requested"));
             s.AppendInterval(3f);
             return s;
         }

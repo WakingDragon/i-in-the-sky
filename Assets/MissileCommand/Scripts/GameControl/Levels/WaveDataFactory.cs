@@ -54,9 +54,10 @@ namespace BP.MissileCommand
         [SerializeField] private float playerAmmoSpeedMulti = 6f;
 
         [Header("Enemy ammo mgmt")]
-        [SerializeField] private int ordnanceAttenuator = 14;
+        [SerializeField] private int ordnanceAttenuator = 10;
         [SerializeField] private Vector2 minMaxSalvoInterval = new Vector2(1f,7f);
         [SerializeField] private float salvoIntervalFalloff = 0.5f;
+        [SerializeField] private int maxMissilesPerSubSalvo = 2;
         [SerializeField] private int maxSalvoSize = 4;
 
 
@@ -103,7 +104,7 @@ namespace BP.MissileCommand
             w.MinionCount = MinionCount(multiplier);
             w.MaxMinionDepth = MaxMinionDepthPercent(multiplier);
             w.MinionSpeed = w.MissileSpeed; //lazy control
-            w.MinionMaxSalvos = maxSalvosPerMinion;
+            w.MaxMinionSalvos = maxSalvosPerMinion;
             w.MinionScore = Mathf.RoundToInt(w.MinionSpeed * minionScoreMulti);
             w.MinionPurge = minionPurge;
 
@@ -116,6 +117,7 @@ namespace BP.MissileCommand
             w.MaxLiveOrdnance = MaxLiveOrdnance((int)nMinus, index);
             w.SalvoInterval = SalvoInterval(index);
             w.MaxSalvoSize = maxSalvoSize;
+            w.MaxMissilesPerSubSalvo = maxMissilesPerSubSalvo;
 
             //survival bonuses
             w.BaseUnitBonus = (int)(rawBaseBonus * multiplier);
@@ -257,8 +259,9 @@ namespace BP.MissileCommand
         #region enemy ammo
         private int MaxLiveOrdnance(int nMinus, int index)
         {
+            //was set at 14 with this level and was pretty hard.default 10 looks better
             if (index < ordnanceAttenuator) return ordnanceAttenuator - nMinus;
-            
+
             return ordnanceAttenuator + (index - ordnanceAttenuator);
         }
 

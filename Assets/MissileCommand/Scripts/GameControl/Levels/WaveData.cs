@@ -24,7 +24,7 @@ namespace BP.MissileCommand
         public int MinionCount = 0;
         public float MaxMinionDepth = 0f;
         public float MinionSpeed = 5;
-        public int MinionMaxSalvos = 2;
+        public int MaxMinionSalvos = 2;
         public int MinionScore = 1;
         public int MinionPurge = 1;
         #endregion
@@ -38,6 +38,7 @@ namespace BP.MissileCommand
         public int MaxLiveOrdnance = 5;
         public float SalvoInterval = 1f;
         public int MaxSalvoSize = 4;
+        public int MaxMissilesPerSubSalvo = 2;
         #endregion
 
         #region bonuses
@@ -47,7 +48,7 @@ namespace BP.MissileCommand
 
         public override string ToString()
         {
-            return $"Wave{WaveIndex}/Lvl{WaveIndex+1}:Ammo={PlayerAmmo},MissileCount={MissileCount}";
+            return $"Wave{WaveIndex}/Lvl{WaveIndex+1}:MaxLiveOrdnance={MaxLiveOrdnance},MissileCount={MissileCount}";
         }
     }
 

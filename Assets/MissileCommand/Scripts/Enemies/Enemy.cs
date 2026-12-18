@@ -42,6 +42,7 @@ namespace BP.MissileCommand
             attackControl.PrepareWave(
                 waveData,
                 targets);
+            zone.PrepareWave(waveData.MaxMinionDepth);
 
             CheckReadiness();
         }

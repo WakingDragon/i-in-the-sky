@@ -11,6 +11,7 @@ namespace BP.MissileCommand
         private BaseTargetsRegister targets;
         private ProjectileLauncher launcher;
         private EnemyArmoury armoury;
+        private AttackPlanGenerator planner;
 
         //timing
         private float salvoInterval = 5f;
@@ -24,6 +25,8 @@ namespace BP.MissileCommand
             launcher = new ProjectileLauncher();
             armoury = new EnemyArmoury();
             armoury.Initialise(newAmmoStore);
+            planner = new AttackPlanGenerator();
+            //planner.Initialise(launchZone);
         }
 
         public void PrepareWave(
@@ -77,13 +80,21 @@ namespace BP.MissileCommand
 
                 //get launchpoint
                 Vector3 launchpoint;
-                if(ctx.Type == AmmoType.Bomb)
+                switch(ctx.Type)
                 {
-                    launchpoint = zone.GetLaunchpointAboveTarget(target.TargetSphere.Position);
-                }
-                else
-                {
-                    launchpoint = zone.GetRandomSpawnLocation();
+                    case AmmoType.Bomb:
+                        launchpoint = zone.GetBombLaunchpointAboveTarget(target.TargetSphere.Position);
+                        break;
+
+                    case AmmoType.SplitMissile:
+                        launchpoint = zone.GetRandomMissileSpawnLocation();
+                        Debug.Log($"Set split altitude here");
+                        break;
+
+                    default: //includes missiles
+                        launchpoint = zone.GetRandomMissileSpawnLocation();
+                        break;
+
                 }
 
                 //launch

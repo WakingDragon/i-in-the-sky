@@ -1,4 +1,5 @@
 using BP.Core.Foundation.Pooling;
+using BP.Core.InputSystem.MouseOnly;
 using DG.Tweening;
 using System;
 using System.Collections;
@@ -8,6 +9,8 @@ namespace BP.MissileCommand
 {
     public class GameControl : MonoBehaviour
     {
+        [SerializeField] private Transform runtimePool; //where all random shite goes that needs to be destroyed on new game
+
         private int currentWaveIndex = 0;
         private WaveDataFactory waveFactory;
         public WaveData CurrentWave { get; private set; }
@@ -17,7 +20,6 @@ namespace BP.MissileCommand
         public event Action<LevelState> OnLevelStateChanged;
         private MasterAsset masterAsset;
         private MissileCommandUIController uiManager;
-        private WaveCompleteUI waveCompleteUI;
 
         #region lifecycle
         public void Initialise(
@@ -26,10 +28,22 @@ namespace BP.MissileCommand
         )
         {
             MetaState.SetLevelState(LevelState.Dormant);
+            ClearupPool.InitialiseClearup(new GameObject("Clearup"), Vector3.zero);
             masterAsset = master;
             uiManager = ui;
             waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
             scenery = new();
+
+            PlayerInputRouter.PauseClicked += Pause;
+            PlayerInputRouter.ContinueGameClicked += Continue;
+
+            
+        }
+
+        public void Shutdown()
+        {
+            PlayerInputRouter.PauseClicked -= Pause;
+            PlayerInputRouter.ContinueGameClicked -= Continue;
         }
         #endregion
 
@@ -43,11 +57,19 @@ namespace BP.MissileCommand
 
         private IEnumerator NewGameSequence()
         {
-            yield return StartCoroutine(uiManager.OpenInterstitial(
-                "WE CAN REBUILD"
-                ));
+            if(MetaState.GameInProgress)
+            {
+                yield return BreakdownPreviousGame();
+            }
+            else
+            {
+                yield return StartCoroutine(
+                uiManager.OpenOverlayAlert("WE CAN REBUILD")
+                );
+            }
 
-            ClearPreviousGame();
+            uiManager.HideMenu();
+            uiManager.HideGameplayUI();
 
             //pass in the level data for this level
             currentWaveIndex = 0;
@@ -60,55 +82,127 @@ namespace BP.MissileCommand
             scenery.CreateScenery(masterAsset.EnvironmentPrefab);
 
             //tell App we are ready to reveal
-            App.EnableGameplayState();
-
-            //reveal
-            yield return StartCoroutine(uiManager.CloseInterstitial());
+            MetaState.SetAppState(AppState.Gameplay);
+            MouseInput.SetInputMode(MouseInputMode.Gameplay);
 
             //base setup
-            CreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
+            TryCreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
             baseManager.PrepareNewBase();
 
             //enemy structures
-            CreateEnemy(masterAsset);
+            TryCreateEnemy(masterAsset);
             enemy.PrepareWave(CurrentWave);
 
+            //activate hud
+            uiManager.ShowGameplayUI();
+
+            //reveal
+            yield return new WaitForSecondsRealtime(1f);
+            yield return StartCoroutine(uiManager.CloseInterstitial());
+            yield return new WaitForSecondsRealtime(0.5f);
+
             //trigger gameplay start
-            uiManager.ToggleReticule(true);
-            MetaState.SetLevelState(LevelState.Playing);
-            OnLevelStateChanged?.Invoke(LevelState.Playing);
-            MetaState.SetHasLiveGame(true);
-            enemy.Enable();
+            EnablePlay();
 
         }
 
-        private void CreateBase(
+        private IEnumerator BreakdownPreviousGame()
+        {
+            //tell App we are loading
+            MetaState.SetAppState(AppState.Loading);
+
+            PlayerInputRouter.DisableFiring();
+            enemy.Disable();
+
+            yield return StartCoroutine(
+                uiManager.OpenOverlayAlert("THIS TIME PERHAPS...")
+                );
+
+            MouseInput.SetInputMode(MouseInputMode.UI);
+            uiManager.HideMenu();
+            uiManager.HideGameplayUI();
+
+            //clear up all projectiles/fx/etc
+            ClearupPool.ClearUp();
+
+            //clear scenery
+            scenery.ClearScenery();
+
+            //base automatically cleans itself up
+
+        }
+
+        private void TryCreateBase(
             BaseSettings newBaseSettings,
             BaseTargetsRegister newBaseRegister)
         {
-            baseManager = Pooler.Acquire<BaseManager>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
-            baseManager.gameObject.name = "Base";
-            baseManager.Initialise(newBaseSettings, newBaseRegister);
+            if(baseManager == null)
+            {
+                baseManager = Pooler.Acquire<BaseManager>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
+                baseManager.gameObject.name = "Base";
+                baseManager.Initialise(newBaseSettings, newBaseRegister);
+            }            
         }
 
-        private void CreateEnemy(MasterAsset master)
+        private void TryCreateEnemy(MasterAsset master)
         {
-            enemy = Pooler.Acquire<Enemy>(
-                master.EnemySettings.EnemyPrefab.gameObject, 
-                Vector3.zero, 
-                Quaternion.identity, 
+            if(enemy == null)
+            {
+                enemy = Pooler.Acquire<Enemy>(
+                master.EnemySettings.EnemyPrefab.gameObject,
+                Vector3.zero,
+                Quaternion.identity,
                 null);
-            enemy.gameObject.name = "Enemy";
-            enemy.Initialise(
-                master.LaunchZone,
-                master.BasesRegister,
-                master.LevelsList.AmmoStore);
+                enemy.gameObject.name = "Enemy";
+                enemy.Initialise(
+                    master.LaunchZone,
+                    master.BasesRegister,
+                    master.LevelsList.AmmoStore);
+            }            
+        }
+        #endregion
+
+        #region play/stop/pause
+        public void EnablePlay()
+        {
+            Time.timeScale = 1f;
+            uiManager.ShowGameplayUI();
+            MetaState.SetLevelState(LevelState.Playing);
+            OnLevelStateChanged?.Invoke(LevelState.Playing);
+            MetaState.SetHasLiveGame(true);
+            MouseInput.SetInputMode(MouseInputMode.Gameplay);
+            PlayerInputRouter.EnableFiring();
+            enemy.Enable();
         }
 
-        private void ClearPreviousGame()
+        public void Pause()
         {
-            if(enemy != null) enemy.Disable();
-            scenery.ClearScenery();
+            PlayerInputRouter.DisableFiring();
+            MouseInput.SetInputMode(MouseInputMode.UI);
+            StartCoroutine(PauseSequence());            
+        }
+
+        private IEnumerator PauseSequence()
+        {
+            Time.timeScale = 0f;
+            uiManager.HideGameplayUI();
+            yield return new WaitForSecondsRealtime(0.2f);
+            uiManager.ShowMenu();
+        }
+
+        public void Continue()
+        {
+            StartCoroutine(ContinueSequence());
+        }
+
+        private IEnumerator ContinueSequence()
+        {
+            uiManager.ShowGameplayUI();
+            uiManager.HideMenu();
+            yield return new WaitForSecondsRealtime(0.2f);
+            MouseInput.SetInputMode(MouseInputMode.Gameplay);
+            PlayerInputRouter.EnableFiring();
+            Time.timeScale = 1f;
         }
         #endregion
 
@@ -128,23 +222,17 @@ namespace BP.MissileCommand
 
             enemy.PrepareWave(CurrentWave);
 
-            //trigger gameplay start            
+            //trigger gameplay start
             StartCoroutine(uiManager.OpenNextWave(currentWaveIndex,EnablePlay));
         }
 
-        public void EnablePlay()
-        {
-            uiManager.ToggleReticule(true);
-            MetaState.SetLevelState(LevelState.Playing);
-            OnLevelStateChanged?.Invoke(LevelState.Playing);
-            MetaState.SetHasLiveGame(true);
-            enemy.Enable();
-        }
+        
         #endregion
 
         #region wave completion
         public void OnWaveCompleted()
         {
+            PlayerInputRouter.DisableFiring();
             enemy.Disable();
             MetaState.SetLevelState(LevelState.Completing);
             OnLevelStateChanged?.Invoke(LevelState.Completing);
