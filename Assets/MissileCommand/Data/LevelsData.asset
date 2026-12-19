@@ -45,6 +45,7 @@ MonoBehaviour:
     ordnanceAttenuator: 11
     minMaxSalvoInterval: {x: 1, y: 7}
     salvoIntervalFalloff: 0.5
+    maxMissilesPerSubSalvo: 2
     maxSalvoSize: 4
     rawBaseBonus: 1000
     rawAmmoUnitBonus: 100

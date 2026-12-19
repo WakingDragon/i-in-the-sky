@@ -1,0 +1,105 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+namespace BP.MissileCommand
+{
+    public class AttackController
+    {
+        public bool IsReady { get; private set; } = false;
+
+        //planning
+        private WaveData waveData;
+        private EnemyLaunchZone zone;
+        private AttackPlanGenerator planner;
+        private Queue<SalvoPlan> plan;
+
+        //implmentation
+        private BaseTargetsRegister targets;
+        private EnemyArmoury armoury;
+
+        //timing
+        private float salvoInterval = 5f;
+        private float salvoCountdown = 1f;
+
+        public void Initialise(
+            EnemyLaunchZone launchZone,
+            AmmoStore newAmmoStore)
+        {
+            zone = launchZone;
+            armoury = new EnemyArmoury();
+            armoury.Initialise(newAmmoStore);
+            planner = new AttackPlanGenerator();
+        }
+
+        public void PrepareWave(
+            WaveData newData, 
+            BaseTargetsRegister newTargets)
+        {
+            waveData = newData;            
+            targets = newTargets;
+            salvoInterval = waveData.SalvoInterval;
+
+            var planAsList = planner.GenerateAttackPlan(zone, waveData);
+            plan = new Queue<SalvoPlan>(planAsList);
+
+            LiveEnemyOrdnanceRegister.InitialiseOrdnanceInPlay(waveData.MaxLiveOrdnance);
+
+            IsReady = true;
+        }
+
+        public void Tick(float dt)
+        {
+            if (!IsReady) return;
+
+            salvoCountdown -= dt;
+
+            if (salvoCountdown <= 0f)
+            {
+                Attack();
+                salvoCountdown = salvoInterval * Random.Range(0.75f,1.25f);
+            }            
+        }
+
+        private void Attack()
+        {
+            //is the wave finished
+            CheckIfWaveCompleted();
+
+            //is firing possible?
+            if (!LiveEnemyOrdnanceRegister.CanFire(out int headroom))
+                return;
+
+            //2nd check there are still things in the queue
+            if (plan.Count == 0) return;
+
+            //check if next salvo meets headroom
+            var nextSalvoSize = plan.Peek().SalvoSize;
+            if (nextSalvoSize > headroom) return;
+            var salvoPlan = plan.Dequeue();
+
+            //assign targets
+            var ammos = salvoPlan.SalvoAmmo;
+            foreach (var ammo in ammos)
+            {
+                if(ammo.RequiresITarget) //only the minion doesn't
+                {
+                    var t = targets.GetRandomTarget();
+                    ammo.SetITarget(t);
+                }
+            }
+
+            armoury.ExecuteSalvoPlan(salvoPlan);
+
+            return;
+
+        }
+
+        private void CheckIfWaveCompleted()
+        {
+            if (LiveEnemyOrdnanceRegister.Count == 0 && plan.Count == 0)
+            {
+                App.Game.OnWaveCompleted();
+            }
+        }
+    }
+}
