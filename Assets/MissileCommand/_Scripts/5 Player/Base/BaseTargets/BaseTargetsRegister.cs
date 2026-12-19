@@ -6,8 +6,7 @@ namespace BP.MissileCommand
     [CreateAssetMenu(fileName = "BaseTargetsRegister", menuName = "BP/MissileCommand/BaseTargetsRegister")]
     public class BaseTargetsRegister : ScriptableObject
     {
-        [field:SerializeField]
-        public int TargetCount { get; private set; } = 0;
+        public int TargetCount => targets?.Count ?? 0;
         private List<ITarget> targets = new List<ITarget>();
 
         public void AddTarget(ITarget target)
@@ -15,7 +14,6 @@ namespace BP.MissileCommand
             if (!targets.Contains(target))
             {
                 targets.Add(target);
-                TargetCount = targets.Count;
             }
         }
 
@@ -24,7 +22,6 @@ namespace BP.MissileCommand
             if (targets.Contains(target))
             {
                 targets.Remove(target);
-                TargetCount = targets.Count;
             }
         }
 

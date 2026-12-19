@@ -79,16 +79,25 @@ namespace BP.MissileCommand
 
             //assign targets
             var ammos = salvoPlan.SalvoAmmo;
+            bool abandon = false;
             foreach (var ammo in ammos)
             {
                 if(ammo.RequiresITarget) //only the minion doesn't
                 {
                     var t = targets.GetRandomTarget();
-                    ammo.SetITarget(t);
+                    if (t == null)
+                    {
+                        App.Game.GameOverLostCheck(out bool hasLost);
+                        abandon = hasLost;
+                    }
+                    else
+                    {
+                        ammo.SetITarget(t);
+                    }
                 }
             }
 
-            armoury.ExecuteSalvoPlan(salvoPlan);
+            if(!abandon) armoury.ExecuteSalvoPlan(salvoPlan);
 
             return;
 
@@ -98,7 +107,8 @@ namespace BP.MissileCommand
         {
             if (LiveEnemyOrdnanceRegister.Count == 0 && plan.Count == 0)
             {
-                App.Game.OnWaveCompleted();
+                App.Game.GameOverLostCheck(out bool hasLost);
+                if(!hasLost) App.Game.OnWaveCompleted();
             }
         }
     }

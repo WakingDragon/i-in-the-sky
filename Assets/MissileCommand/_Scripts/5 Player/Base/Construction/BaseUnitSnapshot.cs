@@ -1,0 +1,27 @@
+using UnityEngine;
+
+namespace BP.MissileCommand
+{
+    [System.Serializable]
+    public class BaseUnitSnapshot
+    {
+        public BaseType Type = BaseType.LifePod;
+        public Vector3 Position;
+        
+        public float Health;
+        public float Shield;
+
+        public BaseHealthState CurrentState()
+        {
+            if(Shield > 0f)
+            {
+                return BaseHealthState.Shielded;
+            }
+            else if(Health > 0f)
+            {
+                return BaseHealthState.Unshielded;
+            }
+            return BaseHealthState.Ruined;
+        }
+    }
+}

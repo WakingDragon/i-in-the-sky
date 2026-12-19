@@ -10,6 +10,8 @@ namespace BP.MissileCommand
 
         private ITargetReachedNotifier distanceChecker;
 
+        public float Altitude => rb.position.y;
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();

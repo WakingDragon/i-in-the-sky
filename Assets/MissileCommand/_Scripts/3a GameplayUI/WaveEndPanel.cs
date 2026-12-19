@@ -86,7 +86,7 @@ namespace BP.MissileCommand.UIToolkit
                 );
 
             //scores
-            purge.text = $"{FormatPurgeText(result.PurgePercentage)}%";
+            purge.text = $"{FormatPurgeText(result.RareErfs)}%";
             score.text = $"{result.FinalScore.ToString("N0")}";
         }
 

@@ -61,6 +61,21 @@ namespace BP.MissileCommand
                 return;
             }
 
+            if (ammo is SplitCard)
+            {
+                var p = (SplitCard)ammo;
+
+                var projectile = launcher.Launch(
+                    p.Launchpos,
+                    p.Target.TargetSphere,
+                    p.Data,
+                    p.Speed,
+                    p.Target);
+                projectile.InjectAmmoCard(ammo);
+
+                return;
+            }
+
             Debug.Log($"ammo type not implemented:{ammo.Type}");
         }
 

@@ -16,6 +16,7 @@ namespace BP.MissileCommand
 
         [Tooltip("x=Missiles, y=Bombs, z=Minions")]
         public Vector3Int debugAmmo = new Vector3Int(1, 0, 0);
+        public float debugAmmoSpeed = 30;
 
         [field:Header("Basic numbers")]
         [field:SerializeField] public int StartAtIndex { get; private set; } = 0;
@@ -134,6 +135,10 @@ namespace BP.MissileCommand
             wave.MissileCount = debugAmmo.x;
             wave.BombCount = debugAmmo.y;
             wave.MinionCount = debugAmmo.z;
+
+            wave.MissileSpeed = debugAmmoSpeed;
+            wave.BaseBombSpeed = debugAmmoSpeed;
+            wave.MinionSpeed = debugAmmoSpeed;
         }
         #endregion
 

@@ -165,7 +165,7 @@ namespace BP.MissileCommand
             yield return s.WaitForCompletion();
         }
 
-        public IEnumerator CloseInterstitial()
+        public IEnumerator CloseOverlayAlert()
         {
             var s = DOTween.Sequence().SetUpdate(true); //set update to use realtime as game is paused
             s.Append(UIToolkitHelpers.FadeElement(
@@ -181,9 +181,9 @@ namespace BP.MissileCommand
         #endregion
 
         #region next wave interstitial
-        public IEnumerator OpenNextWave(int waveNumber, Action onComplete)
+        public IEnumerator OpenNextWave(int waveIndex, Action onComplete)
         {
-            inGameAlert.SetText($"WAVE {waveNumber} STARTING");
+            inGameAlert.SetText($"WAVE {waveIndex+1} STARTING");
             inGameAlert.Toggle(true);
             yield return new WaitForSeconds(inGameAlert.FadeInTime);
             onComplete();

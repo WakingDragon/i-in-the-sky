@@ -8,6 +8,7 @@ namespace BP.MissileCommand
         Missile,
         SplitMissile,
         Bomb,
-        Minion
+        Minion,
+        AreaOfEffect
     }
 }

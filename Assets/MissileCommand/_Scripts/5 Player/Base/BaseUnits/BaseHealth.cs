@@ -1,33 +1,42 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
 
 namespace BP.MissileCommand
 {
-    public class BaseHealth : MonoBehaviour, IDamagable, IBaseHealthNotifier
+    public class BaseHealth : MonoBehaviour, IDamagable, IBaseHealthNotifier, IBaseSnapshotConsumer
     {
-        private float health = 100f;
-        private float shield = 200f;
+        private BaseUnitSnapshot snapshot;
+
+        private float health => snapshot.Health;
+        private float shield => snapshot.Shield;
 
         //IBaseHealthNotifier
-        public BaseHealthState HealthState { get; private set; }
-        public event Action<BaseHealthState> HealthChanged;
+        public BaseHealthState HealthState => snapshot.CurrentState();
+        public event Action<BaseHealthState> OnHealthChanged;
 
         #region IDamagable
         public void TakeDamage(Dmg dmg)
         {
             CalculateImpact(dmg.Amount);
 
-            GlobalFX.Shake(.7f, .4f, 30);
+            GlobalFX.Shake(.9f, .5f, 30);
 
             CheckForDeath();
         }
         #endregion
 
-        private void NotifyNewHealthState(BaseHealthState newState)
+        #region snapshot integration
+        public void SetHealth(float val) => snapshot.Health = val;
+        public void SetShield(float val) => snapshot.Shield = val;
+        public void SetBaseUnitSnapshot(BaseUnitSnapshot newSnapshot)
         {
-            HealthState = newState;
-            HealthChanged?.Invoke(HealthState);
+            if (snapshot != newSnapshot) snapshot = newSnapshot;
+        }
+        #endregion
+
+        private void NotifyNewHealthState()
+        {
+            OnHealthChanged?.Invoke(HealthState);
         }
 
         private void CalculateImpact(float amount)
@@ -35,7 +44,7 @@ namespace BP.MissileCommand
             //just shield dmg
             if(shield > amount)
             {
-                shield -= amount;
+                SetShield(shield-amount);
                 //notify some fx e.g. throbbing shield
                 return;
             }
@@ -43,8 +52,8 @@ namespace BP.MissileCommand
             //shield destroyed
             if(shield > 0f && shield <= amount)
             {
-                shield = 0f;
-                NotifyNewHealthState(BaseHealthState.Unshielded);
+                SetShield(0f);
+                NotifyNewHealthState();
                 //notify fx shield lost
                 return;
             }
@@ -52,7 +61,7 @@ namespace BP.MissileCommand
             //no shield so decrement health
             if(shield <= 0f)
             {
-                health -= amount;
+                SetHealth(health - amount);
                 //notify health fx
                 return;
             }
@@ -64,8 +73,8 @@ namespace BP.MissileCommand
         {
             if (health <= 0f)
             {
-                health = 0f;
-                NotifyNewHealthState(BaseHealthState.Ruined);
+                SetHealth(0f);
+                NotifyNewHealthState();
             }
         }
     }

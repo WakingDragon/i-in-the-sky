@@ -6,18 +6,15 @@ namespace BP.MissileCommand
 {
     public class BaseUnit : MonoBehaviour, ITarget
     {
-        [field:SerializeField]
-        public BaseType baseType { get; private set; }
-
         //ITarget
         [field: SerializeField]
         public HitSphere TargetSphere { get; private set; }
         public GameObject GameObject => gameObject;
         public event Action TargetDestroyed;
 
-        [SerializeField]
         private BaseTargetsRegister baseRegister;
-        private BaseManager baseManager;
+        public BaseUnitSnapshot Snapshot { get; private set; }
+        private IBaseSnapshotConsumer[] snapshotConsumers;
 
         private IBaseHealthNotifier healthStateNotifier;
         public BaseHealthState HealthState => healthStateNotifier?.HealthState ?? BaseHealthState.Ruined;
@@ -25,13 +22,20 @@ namespace BP.MissileCommand
         private void Awake()
         {
             healthStateNotifier = GetComponent<IBaseHealthNotifier>();
-            healthStateNotifier.HealthChanged += OnEnterHealthState;
+            healthStateNotifier.OnHealthChanged += OnEnterHealthState;
+
+            snapshotConsumers = GetComponents<IBaseSnapshotConsumer>();
         }
 
-        public void Initialise(BaseManager manager, BaseTargetsRegister register)
+        public void Initialise(
+            BaseBuilder builder, 
+            BaseTargetsRegister register,
+            BaseUnitSnapshot snapshot)
         {
-            baseManager = manager;
             baseRegister = register;
+
+            Snapshot = snapshot;
+            UpdateSnapshot(Snapshot);
 
             TargetSphere = new HitSphere(transform.position, TargetSphere.HitRadius);
 
@@ -41,6 +45,19 @@ namespace BP.MissileCommand
         public void Activate()
         {
             baseRegister.AddTarget(this);
+            UpdateSnapshot(Snapshot);
+        }
+
+        public void UpdateSnapshot(BaseUnitSnapshot newSnapshot)
+        {
+            //it is a class so consumers should have a reference to it
+            if(Snapshot != newSnapshot) Snapshot = newSnapshot;
+            if (Snapshot.CurrentState() != BaseHealthState.Ruined) baseRegister.AddTarget(this);
+
+            foreach(var consumer in snapshotConsumers)
+            {
+                if (consumer != null) consumer.SetBaseUnitSnapshot(Snapshot);
+            }
         }
 
         #region healthState

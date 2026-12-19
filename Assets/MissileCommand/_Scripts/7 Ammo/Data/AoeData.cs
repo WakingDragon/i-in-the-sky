@@ -11,6 +11,9 @@ namespace BP.MissileCommand
         public GameObject Prefab { get; private set; }
 
         [field: SerializeField]
+        public AoECard DefaultCard { get; private set; }
+
+        [field: SerializeField]
         public Dmg Damage { get; private set; }
 
         [field: SerializeField]

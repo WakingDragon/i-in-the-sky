@@ -3,18 +3,16 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class PlayerArmoury
+    public class PlayerAmmoCount
     {
         public int RemainingAmmo { get; private set; }
 
         public event Action<int> OnRemainingAmmoUpdated;
         public bool HasAmmo => RemainingAmmo > 0;
-        private WaveData wave;
 
-        public void SetNewWave(WaveData newWave)
+        public void SetNewWave(int newAmmo)
         {
-            wave = newWave;
-            RemainingAmmo = wave.PlayerAmmo;
+            RemainingAmmo = newAmmo;
         }
 
         public void DecrementAmmo(int amt)

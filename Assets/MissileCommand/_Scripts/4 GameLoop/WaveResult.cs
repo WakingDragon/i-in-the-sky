@@ -26,7 +26,7 @@ namespace BP.MissileCommand
         public Tally MinionTally;
 
         //purge
-        public float PurgePercentage = 0f; 
+        public float RareErfs = 0f; 
 
         //score after bonuses
         public int FinalScore = 0;

@@ -36,7 +36,7 @@ namespace BP.MissileCommand.UIToolkit
         {
             UpdateScore(0);
             UpdateAmmo(GameStats.PlayerAmmo.RemainingAmmo);
-            UpdatePurge(GameStats.Infection.PurgePercentage);
+            UpdatePurge(GameStats.Infection.RareErfsProgress);
         }
 
         private void UpdateScore(int change)

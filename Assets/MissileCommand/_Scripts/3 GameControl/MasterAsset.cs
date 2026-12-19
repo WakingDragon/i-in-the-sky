@@ -8,7 +8,7 @@ namespace BP.MissileCommand
         [Header("Environment")]
         public GameObject EnvironmentPrefab;
 
-        [field: Header("Base Settings")]
+        [field: Header("Player Settings")]
         [field: SerializeField]
         public BaseSettings BaseSettings { get; private set; }
 

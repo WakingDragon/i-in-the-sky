@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: EnemyAoe
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.AoeData
   <Prefab>k__BackingField: {fileID: 7842271681529085943, guid: 943d4959124d5a841bfbfbe5685f99f3, type: 3}
+  <DefaultCard>k__BackingField:
+    Launchpos: {x: 0, y: 0, z: 0}
+    Damage:
+      Type: 0
+      Amount: 100
   <Damage>k__BackingField:
     Type: 0
     Amount: 100

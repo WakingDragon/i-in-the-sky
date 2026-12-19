@@ -14,10 +14,10 @@ namespace BP.MissileCommand
         public WaveData CurrentWave { get; private set; }
         private SceneryController scenery;
         private Enemy enemy;
-        private BaseManager baseManager;
         public event Action<LevelState> OnLevelStateChanged;
         private MasterAsset masterAsset;
         private MissileCommandUIController uiManager;
+        private PlayerEntity player;
 
         #region lifecycle
         public void Initialise(
@@ -28,18 +28,24 @@ namespace BP.MissileCommand
             MetaState.SetLevelState(LevelState.Dormant);
             ClearupPool.InitialiseClearup(new GameObject("Clearup"), Vector3.zero);
             masterAsset = master;
+
+            player = new();
+            player.Initialise(
+                masterAsset.BaseSettings,
+                masterAsset.BasesRegister);
+
             uiManager = ui;
             waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
             scenery = new();
 
             PlayerInputRouter.PauseClicked += Pause;
-            PlayerInputRouter.ContinueGameClicked += Continue;
-
-            
+            PlayerInputRouter.ContinueGameClicked += Continue;            
         }
 
         public void Shutdown()
         {
+            player.Shutdown();
+            player = null;
             PlayerInputRouter.PauseClicked -= Pause;
             PlayerInputRouter.ContinueGameClicked -= Continue;
         }
@@ -83,9 +89,10 @@ namespace BP.MissileCommand
             MetaState.SetAppState(AppState.Gameplay);
             MouseInput.SetInputMode(MouseInputMode.Gameplay);
 
-            //base setup
-            TryCreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
-            baseManager.PrepareNewBase();
+            //player setup
+            player.NewGameStarted();
+            //TryCreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
+            //baseBuilder.PrepareNewBase();
 
             //enemy structures
             TryCreateEnemy(masterAsset);
@@ -96,12 +103,11 @@ namespace BP.MissileCommand
 
             //reveal
             yield return new WaitForSecondsRealtime(1f);
-            yield return StartCoroutine(uiManager.CloseInterstitial());
+            yield return StartCoroutine(uiManager.CloseOverlayAlert());
             yield return new WaitForSecondsRealtime(0.5f);
 
             //trigger gameplay start
             EnablePlay();
-
         }
 
         private IEnumerator BreakdownPreviousGame()
@@ -128,18 +134,6 @@ namespace BP.MissileCommand
 
             //base automatically cleans itself up
 
-        }
-
-        private void TryCreateBase(
-            BaseSettings newBaseSettings,
-            BaseTargetsRegister newBaseRegister)
-        {
-            if(baseManager == null)
-            {
-                baseManager = Pooler.Acquire<BaseManager>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
-                baseManager.gameObject.name = "Base";
-                baseManager.Initialise(newBaseSettings, newBaseRegister);
-            }            
         }
 
         private void TryCreateEnemy(MasterAsset master)
@@ -216,7 +210,7 @@ namespace BP.MissileCommand
 
             //scenery - make any changes to scenery?
 
-            //baseManager - animate in restored base if necessary
+            player.PrepareForNewWave(CurrentWave);
 
             enemy.PrepareWave(CurrentWave);
 
@@ -237,7 +231,7 @@ namespace BP.MissileCommand
 
             var result = WaveResultFactory.CreateWaveResult(
                 CurrentWave,
-                baseManager
+                player
                 );
 
             StartCoroutine(WaveCompleteSequence(result));
@@ -267,6 +261,47 @@ namespace BP.MissileCommand
             GameStats.WaveWrapUpCompleted(result);
 
             StartNewWave();
+        }
+        #endregion
+
+        #region win/lose
+        public void GameOverLostCheck(out bool hasLost)
+        {
+            hasLost = player.IsGameOverLost();
+            if (hasLost)
+            {
+                StartCoroutine(GameOverSequence());
+                
+            }
+
+        }
+
+        private IEnumerator GameOverSequence()
+        {
+            Time.timeScale = 0f;
+            PlayerInputRouter.DisableFiring();
+            enemy.Disable();
+
+            yield return StartCoroutine(
+                uiManager.OpenOverlayAlert("YOU DIED")
+                );
+
+            MetaState.SetHasLiveGame(false);
+            MetaState.SetAppState(AppState.Menu);
+            MetaState.SetHasLiveGame(false);
+
+            //clear up all projectiles/fx/etc
+            ClearupPool.ClearUp();
+
+            //clear scenery
+            scenery.ClearScenery();
+
+            MouseInput.SetInputMode(MouseInputMode.UI);
+            uiManager.ShowMenu();
+            uiManager.HideGameplayUI();
+
+            yield return new WaitForSecondsRealtime(1f);
+            yield return StartCoroutine(uiManager.CloseOverlayAlert());
         }
         #endregion
 

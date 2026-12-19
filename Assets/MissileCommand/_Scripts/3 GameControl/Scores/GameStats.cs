@@ -4,14 +4,14 @@ namespace BP.MissileCommand
 {
     public static class GameStats
     {
-        public static PlayerArmoury PlayerAmmo { get; private set; }
+        public static PlayerAmmoCount PlayerAmmo { get; private set; }
         public static InfectionManager Infection { get; private set; }
         public static ScoreManager Score { get; private set; }
 
         #region lifecycle
         public static void Initialise()
         {
-            PlayerAmmo = new PlayerArmoury();
+            PlayerAmmo = new PlayerAmmoCount();
             Infection = new InfectionManager();
             Score = new ScoreManager();
 
@@ -32,14 +32,14 @@ namespace BP.MissileCommand
 
         public static void StartNewGame(WaveData wave)
         {
-            PlayerAmmo.SetNewWave(wave);
+            PlayerAmmo.SetNewWave(wave.PlayerAmmo);
             Infection.StartNewGame(wave);
             Score.StartNewGame(wave);
         }
 
         public static void StartNewWave(WaveData wave)
         {
-            PlayerAmmo.SetNewWave(wave);
+            PlayerAmmo.SetNewWave(wave.PlayerAmmo);
             Infection.StartNewWave(wave);
             Score.StartNewWave(wave);
         }

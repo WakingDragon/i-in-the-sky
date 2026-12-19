@@ -1,14 +1,10 @@
 using System;
-using System.Collections;
-using System.Threading;
 using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class BaseTowerWeapon : MonoBehaviour, IFireNotifier
+    public class BaseTowerWeapon : MonoBehaviour, IFireNotifier, IBaseSnapshotConsumer
     {
-        public bool IsActive = true;
-
         [field: SerializeField]
         private ProjectileData ammoType;
 
@@ -19,7 +15,7 @@ namespace BP.MissileCommand
         [SerializeField] private Transform launchpoint;
 
         private ProjectileLauncher launcher;
-        private PlayerArmoury armoury;
+        private PlayerAmmoCount ammoCounter;
 
         //aiming and firing stuff
         private bool isAiming = false;
@@ -27,23 +23,60 @@ namespace BP.MissileCommand
         private Quaternion targetRotation;
         public event Action OnFire;
 
+        //health
+        private IBaseHealthNotifier health;
+        private bool stillAlive = true;
+
         #region lifecycle
         private void Awake()
         {
-            armoury = GameStats.PlayerAmmo;
+            ammoCounter = GameStats.PlayerAmmo;
             launcher = new ProjectileLauncher();
+            
+            //init health-related status
+            health = GetComponent<IBaseHealthNotifier>();
+            health.OnHealthChanged += OnBaseHealthChanged;
+        }
+
+        private void OnEnable()
+        {
             PlayerInputRouter.FireCommand += TryFire;
+        }
+
+        public void SetBaseUnitSnapshot(BaseUnitSnapshot snapshot)
+        {
+            OnBaseHealthChanged(snapshot.CurrentState());
+        }
+
+        private void OnDisable()
+        {
+            PlayerInputRouter.FireCommand -= TryFire;
         }
 
         private void OnDestroy()
         {
-            PlayerInputRouter.FireCommand -= TryFire;
+            if(health != null) health.OnHealthChanged -= OnBaseHealthChanged;    
         }
         #endregion
 
+        #region health
+        public void OnBaseHealthChanged(BaseHealthState state)
+        {
+            if(state == BaseHealthState.Ruined)
+            {
+                stillAlive = false;
+            }
+            else
+            {
+                stillAlive = true;
+            }
+        }
+        #endregion
+
+        #region firing
         private void TryFire(Vector3 target)
         {
-            if (!armoury.HasAmmo) return;
+            if (!ammoCounter.HasAmmo || !stillAlive) return;
 
             Vector3 direction = target - gunPivot.position;
             direction.z = 0f;
@@ -56,7 +89,7 @@ namespace BP.MissileCommand
             pendingTarget = target;
             isAiming = true;
         }
-
+        
         private void Update()
         {
             if (!isAiming) return;
@@ -83,8 +116,9 @@ namespace BP.MissileCommand
                 ammoType.Speed);
 
             isAiming = false;
-            armoury.DecrementAmmo(1);
+            ammoCounter.DecrementAmmo(1);
             OnFire?.Invoke();
         }
+        #endregion
     }
 }

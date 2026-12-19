@@ -7,7 +7,7 @@ namespace BP.MissileCommand
     {
         public static WaveResult CreateWaveResult(
             WaveData wave,
-            BaseManager baseManager
+            PlayerEntity player
             )
         {
             WaveResult result = new WaveResult();
@@ -16,7 +16,7 @@ namespace BP.MissileCommand
             result.WaveIndex = wave.WaveIndex;
 
             //bases remaining
-            baseManager.CalculateRemainingLifePods(result);
+            player.CalculateRemainingLifePods(result);
 
             //score, infection, ammo
             GameStats.UpdateWaveResult(result);

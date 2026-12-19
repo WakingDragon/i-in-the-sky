@@ -14,6 +14,9 @@ namespace BP.MissileCommand
         public ProjectileData MissileData { get; private set; }
 
         [field: SerializeField]
+        public ProjectileData SplitData { get; private set; }
+
+        [field: SerializeField]
         public ProjectileData BombData { get; private set; }
 
         public ProjectileData GetAmmoData(AmmoType type)
@@ -22,6 +25,9 @@ namespace BP.MissileCommand
             {
                 case AmmoType.Missile:
                     return MissileData;
+
+                case AmmoType.SplitMissile:
+                    return SplitData;
 
                 case AmmoType.Bomb:
                     return BombData;

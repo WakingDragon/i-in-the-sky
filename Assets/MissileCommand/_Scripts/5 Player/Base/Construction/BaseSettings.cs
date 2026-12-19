@@ -1,0 +1,75 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace BP.MissileCommand
+{
+    [System.Serializable]
+    public class BaseSettings
+    {
+        [field: SerializeField] public BaseBuilder BaseManagerPrefab;
+        [field: SerializeField] public BaseUnit PodPrefab;
+        [field: SerializeField] public BaseUnit TowerPrefab;
+
+        [field: SerializeField] private float StartHealth = 100f;
+        [field: SerializeField] private float StartShield = 200f;
+
+        
+        [field: SerializeField]
+        public Vector3[] PodLocations = new Vector3[]
+        {
+            new Vector3(-26.7f, 0f, 0.1f),
+            new Vector3(27.7f, 0f, 0.9f),
+            new Vector3(-7.1f, 0f, -5.1f)
+        };
+
+        [field: SerializeField]
+        public Vector3[] TowerLocations = new Vector3[]
+        {
+            new Vector3(0.2f, 0f, 4.5f)
+        };
+
+        public List<BaseUnitSnapshot> CreateStartBaseSnapshot()
+        {
+            var list = new List<BaseUnitSnapshot>();
+            
+            //towers
+            foreach(var t in TowerLocations)
+            {
+                var tower = new BaseUnitSnapshot()
+                {
+                    Type = BaseType.Tower,
+                    Position = t,
+                    Health = StartHealth,
+                    Shield = StartShield
+                };
+                list.Add(tower);
+            }
+
+            //lifepods
+            foreach (var p in PodLocations)
+            {
+                var pod = new BaseUnitSnapshot()
+                {
+                    Type = BaseType.LifePod,
+                    Position = p,
+                    Health = StartHealth,
+                    Shield = StartShield
+                };
+                list.Add(pod);
+            }
+
+            return list;
+        }
+
+        public BaseUnitSnapshot GetTowerParams()
+        {
+            return new BaseUnitSnapshot()
+            {
+                Type = BaseType.Tower,
+                Health = StartHealth,
+                Shield = StartShield
+            };
+        }
+    }
+}

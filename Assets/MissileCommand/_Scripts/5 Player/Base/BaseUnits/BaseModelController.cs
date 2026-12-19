@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class BaseModelController : MonoBehaviour
+    public class BaseModelController : MonoBehaviour, IBaseSnapshotConsumer
     {
         [SerializeField]
         private GameObject Shielded;
@@ -15,12 +15,19 @@ namespace BP.MissileCommand
 
         private IBaseHealthNotifier healthNotifier;
 
+        #region lifecycle
         private void Awake()
         {
             healthNotifier = GetComponent<IBaseHealthNotifier>();
             if (healthNotifier != null)
-                healthNotifier.HealthChanged += SwapModel;
+                healthNotifier.OnHealthChanged += SwapModel;
         }
+
+        public void SetBaseUnitSnapshot(BaseUnitSnapshot snapshot)
+        {
+            SwapModel(snapshot.CurrentState());
+        }
+        #endregion
 
         public void SwapModel(BaseHealthState state)
         {
@@ -50,5 +57,7 @@ namespace BP.MissileCommand
         {
             model.SetActive(setActive);
         }
+
+        
     }
 }

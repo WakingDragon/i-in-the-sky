@@ -5,9 +5,9 @@ namespace BP.MissileCommand
 {
     public class InfectionManager
     {
-        public int InfectionRemaining { get; private set; } = 0;
-        public int MaxInfection { get; private set; } = 750;
-        public float PurgePercentage { get; private set; } = 0f;
+        public int RareErfsCollected { get; private set; } = 0;
+        public int RareErfsTarget { get; private set; } = 750;
+        public float RareErfsProgress { get; private set; } = 0f;
 
         private WaveData wave;
 
@@ -27,7 +27,7 @@ namespace BP.MissileCommand
         public void StartNewGame(WaveData data)
         {
             wave = data;
-            InfectionRemaining = MaxInfection;
+            RareErfsCollected = 0;
             ChangeInfection(0);
         }
 
@@ -68,10 +68,11 @@ namespace BP.MissileCommand
 
         private void ChangeInfection(int change)
         {
-            InfectionRemaining -= change;
-            PurgePercentage = (float)InfectionRemaining / (float)MaxInfection;
+            RareErfsCollected += change;
+            RareErfsProgress = (float)RareErfsCollected / (float)RareErfsTarget;
             //Debug.Log($"{PurgePercentage}%");
-            OnPurgeChanged?.Invoke(PurgePercentage);
+            OnPurgeChanged?.Invoke(RareErfsProgress);
+            //Debug.Log($"collected={RareErfsCollected},progress={RareErfsProgress}");
         }
         #endregion
 
@@ -79,7 +80,7 @@ namespace BP.MissileCommand
         public void UpdateWaveResult(WaveResult result)
         {
             //amount of infection purged
-            result.PurgePercentage = PurgePercentage;
+            result.RareErfs = RareErfsProgress;
         }
         #endregion
     }

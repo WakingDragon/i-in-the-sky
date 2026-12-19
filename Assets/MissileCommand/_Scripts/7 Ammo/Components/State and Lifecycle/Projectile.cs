@@ -20,6 +20,7 @@ namespace BP.MissileCommand
 
         private ITerminationEffect[] terminationEffects;
         private IAmmoDataConsumer[] dataConsumers;
+        private ISalvoCardConsumer[] salvoConsumers;
         
         
 
@@ -46,6 +47,7 @@ namespace BP.MissileCommand
 
             terminationEffects = GetComponents<ITerminationEffect>();
             dataConsumers = GetComponents<IAmmoDataConsumer>();
+            salvoConsumers = GetComponents<ISalvoCardConsumer>();
 
             targetReachedNotifier = GetComponent<ITargetReachedNotifier>();
             if (targetReachedNotifier != null) targetReachedNotifier.TargetReached += TargetReached;
@@ -62,6 +64,14 @@ namespace BP.MissileCommand
             foreach(var c in dataConsumers)
             {
                 c.SetAmmoData(data);
+            }
+        }
+
+        public void InjectAmmoCard(ISalvoAmmo card)
+        {
+            foreach (var c in salvoConsumers)
+            {
+                c.InjectAmmoCard(card);
             }
         }
         #endregion
