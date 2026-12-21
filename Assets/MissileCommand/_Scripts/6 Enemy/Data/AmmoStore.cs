@@ -19,6 +19,10 @@ namespace BP.MissileCommand
         [field: SerializeField]
         public ProjectileData BombData { get; private set; }
 
+        [field: SerializeField]
+        public ProjectileData MinionData
+        { get; private set; }
+
         public ProjectileData GetAmmoData(AmmoType type)
         {
             switch (type)
@@ -31,6 +35,9 @@ namespace BP.MissileCommand
 
                 case AmmoType.Bomb:
                     return BombData;
+
+                case AmmoType.Minion:
+                    return MinionData;
 
                 default:
                     return null;

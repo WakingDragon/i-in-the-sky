@@ -29,6 +29,10 @@ namespace BP.MissileCommand
             ClearupPool.InitialiseClearup(new GameObject("Clearup"), Vector3.zero);
             masterAsset = master;
 
+            GlobalLauncher.Initialise(
+                masterAsset.BasesRegister, 
+                masterAsset.LevelsList.AmmoStore);
+
             player = new();
             player.Initialise(
                 masterAsset.BaseSettings,
@@ -48,6 +52,8 @@ namespace BP.MissileCommand
             player = null;
             PlayerInputRouter.PauseClicked -= Pause;
             PlayerInputRouter.ContinueGameClicked -= Continue;
+
+            GlobalLauncher.Shutdown();
         }
         #endregion
 

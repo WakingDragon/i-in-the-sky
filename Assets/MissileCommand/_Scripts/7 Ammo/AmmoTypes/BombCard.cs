@@ -7,11 +7,12 @@ namespace BP.MissileCommand
     {
         public float Speed;
         public float SpawnY;
-        public Vector3 Launchpos;
+        public Vector3 Launchpos { get; private set; }
 
         //ISalvoAmmo
         public AmmoType Type { get; } = AmmoType.Bomb;
         public ProjectileData Data { get; private set; }
+        public void SetLaunchpos(Vector3 pos) => Launchpos = pos;
         public void SetData(ProjectileData data) { Data = data; }
         public ITarget Target { get; private set; }
 

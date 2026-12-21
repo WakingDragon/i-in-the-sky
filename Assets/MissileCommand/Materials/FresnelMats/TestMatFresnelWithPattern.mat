@@ -101,14 +101,14 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _FresnelStrength: 5.22
+    - _FresnelStrength: 5.19
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _GlowStrength: 2.51
+    - _GlowStrength: 1
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _Opacity: 0.04
+    - _Opacity: 0.01
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0

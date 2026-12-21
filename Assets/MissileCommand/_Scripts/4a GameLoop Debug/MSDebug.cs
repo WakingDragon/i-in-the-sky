@@ -17,4 +17,20 @@ public static class MSDebug
 
         panel.Debug(msg, overwrite);
     }
+
+    //console logs
+    public static void LogConsole(string msg)
+    {
+        Debug.Log(msg);
+    }
+
+    public static void LogWarning(string msg)
+    {
+        Debug.LogWarning(msg);
+    }
+
+    public static void LogError(string msg)
+    {
+        Debug.LogError(msg);
+    }
 }

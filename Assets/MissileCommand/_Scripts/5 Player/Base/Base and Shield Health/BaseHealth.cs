@@ -27,7 +27,7 @@ namespace BP.MissileCommand
 
         #region snapshot integration
         public void SetHealth(float val) => snapshot.Health = val;
-        public void SetShield(float val) => snapshot.Shield = val;
+        public void SetShield(float val) => snapshot.SetShield(val);
         public void SetBaseUnitSnapshot(BaseUnitSnapshot newSnapshot)
         {
             if (snapshot != newSnapshot) snapshot = newSnapshot;

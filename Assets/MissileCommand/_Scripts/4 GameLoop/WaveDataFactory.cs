@@ -1,6 +1,4 @@
 using UnityEngine;
-using System;
-using Unity.VisualScripting;
 
 namespace BP.MissileCommand
 {
@@ -12,6 +10,7 @@ namespace BP.MissileCommand
     {
         [Header("Debug")]
         public bool useDebugWave = false;
+        public bool useDebugTypes = false;
         public int debugWaveIndex = 0;
 
         [Tooltip("x=Missiles, y=Bombs, z=Minions")]
@@ -79,8 +78,11 @@ namespace BP.MissileCommand
         public WaveData CreateWaveData(int index)
         {
             var w = new WaveData();
+            if (useDebugWave)
+            {
+                index = debugWaveIndex;
+            }
             w.WaveIndex = index;
-            if (useDebugWave) w.WaveIndex = debugWaveIndex;
 
             //basics
             int level = index + 1;
@@ -132,9 +134,12 @@ namespace BP.MissileCommand
         #region debug
         private void ApplyDebugWave(WaveData wave)
         {
-            wave.MissileCount = debugAmmo.x;
-            wave.BombCount = debugAmmo.y;
-            wave.MinionCount = debugAmmo.z;
+            if(useDebugTypes)
+            {
+                wave.MissileCount = debugAmmo.x;
+                wave.BombCount = debugAmmo.y;
+                wave.MinionCount = debugAmmo.z;
+            }            
 
             wave.MissileSpeed = debugAmmoSpeed;
             wave.BaseBombSpeed = debugAmmoSpeed;

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace BP.MissileCommand
@@ -9,7 +10,15 @@ namespace BP.MissileCommand
         public Vector3 Position;
         
         public float Health;
-        public float Shield;
+        public float Shield { get; private set; }
+
+        public event Action<float> OnShieldChanged;
+
+        public void SetShield(float val)
+        {
+            Shield = val;
+            OnShieldChanged?.Invoke(Shield);
+        }
 
         public BaseHealthState CurrentState()
         {

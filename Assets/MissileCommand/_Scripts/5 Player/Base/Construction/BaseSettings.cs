@@ -40,9 +40,9 @@ namespace BP.MissileCommand
                 {
                     Type = BaseType.Tower,
                     Position = t,
-                    Health = StartHealth,
-                    Shield = StartShield
+                    Health = StartHealth
                 };
+                tower.SetShield(StartShield);
                 list.Add(tower);
             }
 
@@ -53,9 +53,9 @@ namespace BP.MissileCommand
                 {
                     Type = BaseType.LifePod,
                     Position = p,
-                    Health = StartHealth,
-                    Shield = StartShield
+                    Health = StartHealth
                 };
+                pod.SetShield(StartShield);
                 list.Add(pod);
             }
 
@@ -64,12 +64,13 @@ namespace BP.MissileCommand
 
         public BaseUnitSnapshot GetTowerParams()
         {
-            return new BaseUnitSnapshot()
+            var bus = new BaseUnitSnapshot()
             {
                 Type = BaseType.Tower,
-                Health = StartHealth,
-                Shield = StartShield
+                Health = StartHealth
             };
+            bus.SetShield(StartShield);
+            return bus;
         }
     }
 }

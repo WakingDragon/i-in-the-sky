@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Levels
   <AutoWaveGenerator>k__BackingField:
     useDebugWave: 0
+    useDebugTypes: 0
     debugWaveIndex: 5
     debugAmmo: {x: 20, y: 0, z: 0}
-    debugAmmoSpeed: 10
+    debugAmmoSpeed: 6
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7
@@ -54,3 +55,4 @@ MonoBehaviour:
     <MissileData>k__BackingField: {fileID: 11400000, guid: b2dac1ac94420b443bad31ec18bab405, type: 2}
     <SplitData>k__BackingField: {fileID: 11400000, guid: 56f7695d756d0044d9e4706a831b78a7, type: 2}
     <BombData>k__BackingField: {fileID: 11400000, guid: 29b783857b6d9dd408bc99419582edfe, type: 2}
+    <MinionData>k__BackingField: {fileID: 11400000, guid: b624e748383088548823d758ee178fdc, type: 2}

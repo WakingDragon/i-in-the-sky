@@ -49,7 +49,7 @@ namespace BP.MissileCommand
 
             CreateArsenal(); //fills all the buckets
 
-            MSDebug.Log($"Arsenal:totalmissiles:{totalMissilesToCreate}, normalMissileList:{missiles.Count}, splitters={splits.Count},submissiles={subMissiles.Count}, minions={minions.Count}, bombs={bombs.Count}");
+            //MSDebug.LogConsole($"Arsenal:totalmissiles:{totalMissilesToCreate}, normalMissileList:{missiles.Count}, splitters={splits.Count},submissiles={subMissiles.Count}, minions={minions.Count}, bombs={bombs.Count}");
 
             GenerateSalvos();
         }
@@ -185,7 +185,7 @@ namespace BP.MissileCommand
             var card = new SplitCard();
 
             card.Speed = wave.MissileSpeed;
-            card.Launchpos = zone.GetRandomMissileSpawnLocation();
+            card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
 
             //payload
             int count = Mathf.Clamp(
@@ -224,7 +224,7 @@ namespace BP.MissileCommand
 
             card.Speed = wave.MissileSpeed;
             if(inclLaunchPos) 
-                card.Launchpos = zone.GetRandomMissileSpawnLocation();
+                card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
 
             remainingMissiles --;
             return card;

@@ -6,6 +6,7 @@ namespace BP.MissileCommand
     public class MinionCard : ISalvoAmmo
     {
         public Trajectory Route;
+        public Vector3 Launchpos => Route.Start;
         public float Speed;
         public int PayloadCount; //always standard missiles
         public int SalvoCount;
@@ -15,6 +16,7 @@ namespace BP.MissileCommand
         public AmmoType Type { get; } = AmmoType.Minion;
         public ProjectileData Data { get; private set; }
         public void SetData(ProjectileData data) { Data = data; }
+        public void SetLaunchpos(Vector3 pos) => Route.Start = pos;
         public ITarget Target { get; private set; }
         public bool RequiresITarget => false;
         public void SetITarget(ITarget target)

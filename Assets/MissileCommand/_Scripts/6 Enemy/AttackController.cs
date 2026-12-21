@@ -21,6 +21,7 @@ namespace BP.MissileCommand
         private float salvoInterval = 5f;
         private float salvoCountdown = 1f;
 
+        #region lifecycle
         public void Initialise(
             EnemyLaunchZone launchZone,
             AmmoStore newAmmoStore)
@@ -29,8 +30,12 @@ namespace BP.MissileCommand
             armoury = new EnemyArmoury();
             armoury.Initialise(newAmmoStore);
             planner = new AttackPlanGenerator();
-        }
 
+            GlobalLauncher.InjectEnemyAttackController(this);
+        }
+        #endregion
+
+        #region attack plan mgmt
         public void PrepareWave(
             WaveData newData, 
             BaseTargetsRegister newTargets)
@@ -47,6 +52,29 @@ namespace BP.MissileCommand
             IsReady = true;
         }
 
+        public void AddSalvoToQueue(SalvoPlan salvo, bool requireNewLaunchpos = false)
+        {
+            if (plan == null || salvo == null)
+            {
+                MSDebug.LogWarning($"Salvo or Salvo Plan does not exist! Attempt to add salvo failed");
+                return;
+            }
+
+            if (requireNewLaunchpos)
+            {
+                var salvoAmmo = salvo.SalvoAmmo;
+                foreach (var ammo in salvoAmmo)
+                {
+                    ammo.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
+                }
+            }
+
+            plan.Enqueue(salvo);
+            MSDebug.LogConsole($"Salvo Returned:{salvo.ToString()}");
+        }
+        #endregion
+
+        #region attacks
         public void Tick(float dt)
         {
             if (!IsReady) return;
@@ -111,5 +139,6 @@ namespace BP.MissileCommand
                 if(!hasLost) App.Game.OnWaveCompleted();
             }
         }
+        #endregion
     }
 }

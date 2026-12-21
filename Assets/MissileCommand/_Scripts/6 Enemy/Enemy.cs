@@ -39,10 +39,10 @@ namespace BP.MissileCommand
         public void PrepareWave(WaveData waveData)
         {
             currentWave = waveData;
+            zone.PrepareWave(waveData.MaxMinionDepth);
             attackControl.PrepareWave(
                 waveData,
                 targets);
-            zone.PrepareWave(waveData.MaxMinionDepth);
 
             CheckReadiness();
         }

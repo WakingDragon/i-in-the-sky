@@ -87,7 +87,6 @@ namespace BP.MissileCommand
 
         private void ClearAllBaseUnits()
         {
-            Debug.Log("clearning bases");
             if (pods != null)
             {
                 foreach (var unit in pods)
@@ -118,7 +117,7 @@ namespace BP.MissileCommand
             foreach (var tower in towers)
             {
                 tower.Snapshot.Health = towerSettings.Health;
-                tower.Snapshot.Shield = towerSettings.Shield;
+                tower.Snapshot.SetShield(towerSettings.Shield);
                 tower.UpdateSnapshot(tower.Snapshot);
             }
         }
