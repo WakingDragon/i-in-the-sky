@@ -7,10 +7,12 @@ namespace BP.MissileCommand
     {
         public Trajectory Route;
         public Vector3 Launchpos => Route.Start;
+        public Vector3 Destination => Route.Target;
         public float Speed;
         public int PayloadCount; //always standard missiles
         public int SalvoCount;
         public List<MissileCard> Payload;
+        public List<SalvoPlan> Salvos;
 
         //ISalvoAmmo
         public AmmoType Type { get; } = AmmoType.Minion;
@@ -31,7 +33,7 @@ namespace BP.MissileCommand
             //    ", SalvoCount:" + SalvoCount +
             //    ",list.count:" + Payload.Count +
             //    ",route:" + Route.ToString();
-            return $"MINION ({Payload.Count})";
+            return $"MINION";
         }
     }
 }

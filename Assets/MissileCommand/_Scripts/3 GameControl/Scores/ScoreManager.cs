@@ -95,6 +95,7 @@ namespace BP.MissileCommand
             switch (type)
             {
                 case AmmoType.Missile:
+                case AmmoType.SplitMissile:
                     MissilesIntercepted += increment;
                     break;
 

@@ -33,7 +33,7 @@ namespace BP.MissileCommand
 
             ProcessRunner();
 
-            MSDebug.Log($"salvosCount:{salvos.Count}");
+            //MSDebug.Log($"salvosCount:{salvos.Count}");
 
             return salvos;
         }
@@ -130,13 +130,45 @@ namespace BP.MissileCommand
             card.Speed = wave.MinionSpeed;            
             card.Route = zone.GetMinionTrajectory();
 
-            card.SalvoCount = CalculateMinionSalvos(out int count);
-            card.Payload = CreateMissiles(count, true);
-            subMissiles.AddRange(card.Payload);
+            card.Salvos = CalculateMinionSalvos();
 
             //MissileCards remove themselves from remaining count
 
             return card;
+        }
+
+        private List<SalvoPlan> CalculateMinionSalvos()
+        {
+            List<SalvoPlan> salvos = new();
+            int maxSalvos = Random.Range(0, wave.MaxMinionSalvos + 1);
+            int missileCount = 0;
+
+            if (maxSalvos > 0)
+            {
+                for (int i = 1; i < maxSalvos + 1; i++)
+                {
+                    var mCount = GetRndPayload(1, wave.MaxMissilesPerSubSalvo + 1, remainingMissiles - missileCount);
+
+                    if (mCount > 0)
+                    {
+                        var missiles = CreateMissiles(mCount, true);
+                        if(missiles.Count > 0)
+                        {
+                            var s = new SalvoPlan();
+                            foreach(var m in missiles)
+                            {
+                                s.SalvoAmmo.Add(m);
+                            }
+                            subMissiles.AddRange(missiles);
+                            missileCount += mCount;
+                            salvos.Add(s);
+                        }
+                        
+                    }
+                }
+            }
+
+            return salvos;
         }
 
         private int CalculateMinionSalvos(out int missileCount)
@@ -253,15 +285,15 @@ namespace BP.MissileCommand
                 {
                     var plan = CreateSalvo(salvoSize, unallocated);
                     salvos.Add(plan);
-                    MSDebug.Log(plan.ToString());
+                    //MSDebug.Log(plan.ToString());
                 }
 
                 hasAmmo = UnallocatedAmmo() > 0;
                 fuse--;
             }
 
-            MSDebug.Log("fuse:" + fuse.ToString() +
-                " / unallocated=" + UnallocatedAmmo());
+            //MSDebug.Log("fuse:" + fuse.ToString() +
+                //" / unallocated=" + UnallocatedAmmo());
             
         }
 
@@ -283,10 +315,10 @@ namespace BP.MissileCommand
             }
 
             //check for nulls
-            foreach(var item in list)
-            {
-                if (item == null) MSDebug.Log($"null item!");
-            }
+            //foreach(var item in list)
+            //{
+            //    if (item == null) MSDebug.Log($"null item!");
+            //}
 
             plan.CreateSalvoPlan(list);
             return plan;
@@ -340,7 +372,7 @@ namespace BP.MissileCommand
                 }
             }
 
-            MSDebug.Log($"roll={roll}");
+            //MSDebug.Log($"roll={roll}");
             return null;
         }
         #endregion

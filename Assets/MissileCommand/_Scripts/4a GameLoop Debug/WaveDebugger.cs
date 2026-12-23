@@ -27,14 +27,13 @@ public class WaveDebugger : MonoBehaviour
 
         for (int i = startIndex; i < upperWaveIndex; i++)
         {
-            MSDebug.Log($"Level {i + 1} (index={i})...");
-
+            //MSDebug.Log($"Level {i + 1} (index={i})...");
             var wave = levelsAsset.AutoWaveGenerator.CreateWaveData(i);
+            MSDebug.Log(wave.ToString());
             zone.PrepareWave(wave.MaxMinionDepth);
             planner.GenerateAttackPlan(zone, wave);
 
-            yield return new WaitForSeconds(1f);
-            MSDebug.Log($"...");
+            yield return new WaitForSeconds(.1f);
         }
     }
 }

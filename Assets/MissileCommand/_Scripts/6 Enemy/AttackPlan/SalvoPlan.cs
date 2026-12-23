@@ -25,6 +25,17 @@ namespace BP.MissileCommand
             }
         }
 
+        public void PopulateMissileSubSalvoWithPosition(Vector3 launchpos)
+        {
+            foreach (var item in SalvoAmmo)
+            {
+                if (item != null)
+                {
+                    item.SetLaunchpos(launchpos);
+                }
+            }
+        }
+
         public override string ToString()
         {
             string s = "SALVO /// " +

@@ -48,7 +48,8 @@ namespace BP.MissileCommand
 
         public override string ToString()
         {
-            return $"Wave{WaveIndex}/Lvl{WaveIndex+1}:MaxLiveOrdnance={MaxLiveOrdnance},MissileCount={MissileCount}";
+            //return $"Wave{WaveIndex}/Lvl{WaveIndex + 1}:MaxLiveOrdnance={MaxLiveOrdnance},PlayerAmmoSpd={PlayerAmmoSpeed},missiles={MissileSpeed},bombs={BaseBombSpeed},minions={MinionSpeed}";
+            return $"Wave{WaveIndex}missiles={MissileSpeed},bombs={BaseBombSpeed},minions={MinionSpeed}";
         }
     }
 

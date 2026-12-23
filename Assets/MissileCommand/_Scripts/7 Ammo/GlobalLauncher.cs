@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 namespace BP.MissileCommand
 {
@@ -71,8 +72,9 @@ namespace BP.MissileCommand
             }
         }
 
-        private static void ExecuteLaunchByType(ISalvoAmmo ammo)
+        public static void ExecuteLaunchByType(ISalvoAmmo ammo)
         {
+            MSDebug.LogConsole($"trying to launch:{ammo.Type}");
             if(ammo is MissileCard)
             {
                 if (launcher == null) launcher = new ProjectileLauncher();
@@ -97,8 +99,22 @@ namespace BP.MissileCommand
         public static void LaunchMinion(MinionCard minion)
         {
             MSDebug.LogWarning($"no implemented minion launch");
-            //get minion from pool
-            //set the data including the card (need an interface for this?)
+            
+            var projectile = minion.Data.CreateProjectile(
+                minion.Launchpos, 
+                Quaternion.identity);
+
+            var ctx = new FlightContext(
+                new HitSphere(minion.Destination,minion.Data.HitRadius),
+                new HitSphere(minion.Launchpos, minion.Data.HitRadius),
+                minion.Speed,
+                0f
+                );
+            projectile.InjectAmmoCard(minion);
+
+            projectile.PrepareForFlight(ctx);
+
+            projectile.Launch();
         }
         #endregion
 

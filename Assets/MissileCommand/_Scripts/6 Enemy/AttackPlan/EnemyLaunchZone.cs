@@ -56,7 +56,7 @@ namespace BP.MissileCommand
                 topOfScreen - 1f
                 );
 
-            MSDebug.Log($"minMaxMinionSpawnHeight:" + minMaxMinionSpawnHeight);
+            //MSDebug.Log($"minMaxMinionSpawnHeight:" + minMaxMinionSpawnHeight);
 
             minMaxSplitHeight = new Vector2(
                 topOfScreen - actionDistanceFromTop,

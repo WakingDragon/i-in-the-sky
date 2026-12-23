@@ -82,15 +82,7 @@ namespace BP.MissileCommand
             {
                 var p = (MinionCard)ammo;
 
-                //GlobalLauncher.
-
-                //var projectile = launcher.Launch(
-                //    p.Launchpos,
-                //    p.Target.TargetSphere,
-                //    p.Data,
-                //    p.Speed,
-                //    p.Target);
-                //projectile.InjectAmmoCard(ammo);
+                GlobalLauncher.ExecuteLaunchByType(p);
 
                 return;
             }
