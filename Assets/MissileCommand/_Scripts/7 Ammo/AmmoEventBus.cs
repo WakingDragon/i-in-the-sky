@@ -9,11 +9,11 @@ namespace BP.MissileCommand
     /// </summary>
     public static class AmmoEventBus
     {
-        public static event Action<TerminationContext> OnProjectileTerminated;
+        public static event Action<TerminationContext> OnAmmoTerminated;
 
-        public static void ReportProjectileTermination(TerminationContext ctx)
+        public static void ReportAmmoTermination(TerminationContext ctx)
         {
-            OnProjectileTerminated?.Invoke(ctx);
+            OnAmmoTerminated?.Invoke(ctx);
         }
     }
 }

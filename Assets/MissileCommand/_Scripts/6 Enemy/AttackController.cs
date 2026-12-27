@@ -70,7 +70,7 @@ namespace BP.MissileCommand
             }
 
             plan.Enqueue(salvo);
-            MSDebug.LogConsole($"Salvo Returned:{salvo.ToString()}");
+            //MSDebug.LogConsole($"Salvo Returned:{salvo.ToString()}");
         }
         #endregion
 

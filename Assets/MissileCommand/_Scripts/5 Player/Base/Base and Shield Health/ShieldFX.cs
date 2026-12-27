@@ -1,5 +1,4 @@
-using Sirenix.OdinInspector;
-using System;
+
 using UnityEngine;
 
 namespace BP.MissileCommand
@@ -9,6 +8,7 @@ namespace BP.MissileCommand
         [SerializeField] private Material fullShieldMat;
         [SerializeField] private Material damagedShieldMat;
         [SerializeField] private Renderer shieldRenderer;
+        [SerializeField] private ParticleSystem debrisParticles;
 
         private BaseUnitSnapshot snapshot;
 
@@ -36,6 +36,9 @@ namespace BP.MissileCommand
         {
             var shield = snapshot.Shield;
             SetShieldVisual(shield);
+
+            var health = snapshot.Health;
+            Debris(shield, health);
         }
 
         private void SetShieldVisual(float shield)
@@ -55,6 +58,13 @@ namespace BP.MissileCommand
                 shieldRenderer.sharedMaterial = fullShieldMat;
                 shieldRenderer.gameObject.SetActive(false);
             }
+        }
+
+        private void Debris(float shield, float health)
+        {
+            if (shield > 0f) return;
+
+            debrisParticles.Emit(20);
         }
     }
 }

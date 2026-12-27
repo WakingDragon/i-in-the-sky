@@ -56,6 +56,7 @@ namespace BP.MissileCommand
             if(elapsedTime >= Data.Lifespan)
             {
                 FinishCycle();
+                return;
             }
 
             Vector3 pos = t.position;

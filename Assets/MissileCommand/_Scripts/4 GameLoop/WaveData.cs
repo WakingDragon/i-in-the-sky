@@ -4,6 +4,11 @@ namespace BP.MissileCommand
     {
         public int WaveIndex;
 
+        #region multis
+        public float Multiplier;
+        public float Nminus;
+        #endregion
+
         #region missiles
         public int MissileCount = 12;
         public float MissileSpeed = 5;
@@ -49,7 +54,7 @@ namespace BP.MissileCommand
         public override string ToString()
         {
             //return $"Wave{WaveIndex}/Lvl{WaveIndex + 1}:MaxLiveOrdnance={MaxLiveOrdnance},PlayerAmmoSpd={PlayerAmmoSpeed},missiles={MissileSpeed},bombs={BaseBombSpeed},minions={MinionSpeed}";
-            return $"Wave{WaveIndex}missiles={MissileSpeed},bombs={BaseBombSpeed},minions={MinionSpeed}";
+            return $"[{WaveIndex}] maxOrd={MaxLiveOrdnance}, multi={Multiplier}, nminus={Nminus}, SalvoInterval={SalvoInterval},bombs={BombCount}";
         }
     }
 

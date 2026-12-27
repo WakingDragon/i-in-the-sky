@@ -16,12 +16,12 @@ namespace BP.MissileCommand
         #region lifecycle
         public void Initialise()
         {
-            AmmoEventBus.OnProjectileTerminated += OnProjectileIntercepted;
+            AmmoEventBus.OnAmmoTerminated += OnProjectileIntercepted;
         }
 
         public void Shutdown()
         {
-            AmmoEventBus.OnProjectileTerminated -= OnProjectileIntercepted;
+            AmmoEventBus.OnAmmoTerminated -= OnProjectileIntercepted;
         }
         #endregion
 

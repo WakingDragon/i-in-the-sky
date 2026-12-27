@@ -54,7 +54,7 @@ namespace BP.MissileCommand
                 return;
             }
 
-            MSDebug.LogWarning($"enemy attack controller not assigned to global launcher");
+            //MSDebug.LogWarning($"enemy attack controller not assigned to global launcher");
         }
         #endregion
 
@@ -74,7 +74,7 @@ namespace BP.MissileCommand
 
         public static void ExecuteLaunchByType(ISalvoAmmo ammo)
         {
-            MSDebug.LogConsole($"trying to launch:{ammo.Type}");
+            //MSDebug.LogConsole($"trying to launch:{ammo.Type}");
             if(ammo is MissileCard)
             {
                 if (launcher == null) launcher = new ProjectileLauncher();
@@ -97,9 +97,7 @@ namespace BP.MissileCommand
         }
 
         public static void LaunchMinion(MinionCard minion)
-        {
-            MSDebug.LogWarning($"no implemented minion launch");
-            
+        {            
             var projectile = minion.Data.CreateProjectile(
                 minion.Launchpos, 
                 Quaternion.identity);

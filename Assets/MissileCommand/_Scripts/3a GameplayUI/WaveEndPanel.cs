@@ -7,6 +7,7 @@ namespace BP.MissileCommand.UIToolkit
     public class WaveEndPanel : UIToolkitPanel
     {
         public VisualElement Wrapper { get; private set; }
+        private Button nextWaveBtn;
         private Label title, score, purge;
         private TallyDisplay missileTally, bombTally, minionTally;
         private TallyDisplay ammoTally, baseTally;
@@ -14,6 +15,10 @@ namespace BP.MissileCommand.UIToolkit
         protected override void BindElements() 
         {
             Wrapper = Root.Q<VisualElement>("wrapper");
+            nextWaveBtn = Root.Q<Button>("nextWaveBtn");
+
+            nextWaveBtn.clicked += () => PlayerInputRouter.RequestNextWave();
+
             title = Root.Q<Label>("waveEndTitle");
             score = Root.Q<Label>("scoreTotal");
             purge = Root.Q<Label>("purgePercent");

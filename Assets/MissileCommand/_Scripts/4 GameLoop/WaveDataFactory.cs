@@ -22,8 +22,9 @@ namespace BP.MissileCommand
         [SerializeField] private float multiplierIncrPower = 0.6f;
         [SerializeField] private int nMinusCap = 7;
 
+        
         [Header("Missiles")]
-        [SerializeField] private float missileIncrAttenuator =0.5f; //works for higher numbers
+        [SerializeField] private Vector2Int minMaxMissileCount = new Vector2Int(12,36);
         [SerializeField] private float missileMinSpeed = 5f;
         [SerializeField] private int missileSplitFirstLevel = 2;
         [SerializeField] private float missileSplitAttenuator = 0.3f;
@@ -33,9 +34,7 @@ namespace BP.MissileCommand
 
         [Header("Bombs")]
         [SerializeField] private int firstBombLevel = 2;
-        [SerializeField] private int lastBombIncrLevel = 14;
-        [SerializeField] private int steadyBombCount = 10;
-        [SerializeField] private Vector2Int randomBombRange = new Vector2Int(-2, 3);
+        [SerializeField] private Vector2Int minMaxBombCount = new Vector2Int(0, 10);
         [SerializeField] private Vector2 minMaxBombBaseSpeed = new Vector2(2f, 9f);
         [SerializeField] private float minBombSpeedForVariance = 7f;
         [SerializeField] private float maxBombSpeedVariance = 2f;
@@ -54,6 +53,7 @@ namespace BP.MissileCommand
         [SerializeField] private float playerAmmoSpeedMulti = 6f;
 
         [Header("Enemy ammo mgmt")]
+        [SerializeField] private Vector2Int minMaxMaxOrdnance = new Vector2Int(5,10);
         [SerializeField] private int ordnanceAttenuator = 10;
         [SerializeField] private Vector2 minMaxSalvoInterval = new Vector2(1f,7f);
         [SerializeField] private float salvoIntervalFalloff = 0.5f;
@@ -86,18 +86,22 @@ namespace BP.MissileCommand
 
             //basics
             int level = index + 1;
+
+            //multis
             float multiplier = Multi(level);
             float nMinus = Nminus(multiplier);
+            w.Multiplier = multiplier;
+            w.Nminus = nMinus;
 
             //missiles
-            w.MissileCount = MissileCount(nMinus, level);
+            w.MissileCount = MissileCount(minMaxMissileCount, index);
             w.MissileSpeed = MissileSpeed(multiplier, index);
             w.MissileSplitProbability = MissileSplit(multiplier,level);
             w.MissileScore = MissileScore(multiplier);
             w.MissilePurge = missilePurge;
 
             //bombs
-            w.BombCount = BombCount(level);
+            w.BombCount = BombCount(level, multiplier);
             w.BaseBombSpeed = BombSpeed(multiplier,index);
             w.BombSpeedVariance = BombSpeedVariance(w.BaseBombSpeed);
             w.BombScore = Mathf.RoundToInt(w.BaseBombSpeed * bombScoreMulti);
@@ -164,13 +168,9 @@ namespace BP.MissileCommand
         #endregion 
 
         #region missiles
-        private int MissileCount(float nminus, int level)
+        private int MissileCount(Vector2Int minMaxCount, int index)
         {
-            var x = 30 - (3 * nminus) +
-                ToPowerRoundUpAsInt(level, missileIncrAttenuator) / 2;
-            int y = Mathf.RoundToInt(x);
-            if (level > 16) y = y + (level - 16);
-            return y;
+            return Mathf.Clamp(minMaxCount.x + index,minMaxCount.x,minMaxCount.y+1);
         }
 
         private float MissileSpeed(float multiplier, int index)
@@ -194,28 +194,11 @@ namespace BP.MissileCommand
         #endregion
 
         #region bombs
-        private int BombCount(int level)
+        private int BombCount(int level, float multiplier)
         {
-            int count;
+            //int count;
             if (level < firstBombLevel) return 0;
-            if (level >= lastBombIncrLevel)
-            {
-                count = steadyBombCount;
-            }
-            else
-            {
-                count = level - firstBombLevel;
-            }
-            return count + RndExtraBombs(count);
-        }
-
-        private int RndExtraBombs(int count)
-        {
-            if (count < 4) return 0;
-
-            return UnityEngine.Random.Range(
-                randomBombRange.x, 
-                randomBombRange.y);
+            return (int)Mathf.Clamp(multiplier, minMaxBombCount.x, minMaxBombCount.y);
         }
 
         private float BombSpeed(float multiplier, int index)
@@ -267,10 +250,12 @@ namespace BP.MissileCommand
         #region enemy ammo
         private int MaxLiveOrdnance(int nMinus, int index)
         {
-            //was set at 14 with this level and was pretty hard.default 10 looks better
-            if (index < ordnanceAttenuator) return ordnanceAttenuator - nMinus;
+            int x;
+            if (index < ordnanceAttenuator) x = ordnanceAttenuator - nMinus;
 
-            return ordnanceAttenuator + (index - ordnanceAttenuator);
+            x = ordnanceAttenuator + (index - ordnanceAttenuator);
+
+            return Mathf.Clamp(x, minMaxMaxOrdnance.x, minMaxMaxOrdnance.y);
         }
 
         private float SalvoInterval(int index)

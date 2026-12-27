@@ -10,6 +10,7 @@ namespace BP.MissileCommand
     /// </summary>
     public class AoeSensor : MonoBehaviour, IRepackable
     {
+        [SerializeField, Min(0f)] private float hitBuffer = 0f;
         private List<IEnemyOrdnance> targets;
         private List<IEnemyOrdnance> contacts;
         private bool isActive = false;
@@ -39,13 +40,29 @@ namespace BP.MissileCommand
         {
             foreach (var target in targets)
             {
+                var sphere = target.Sphere;
+                Vector3 offset = sphere.Position - hitSphere.Position;
+                offset.z = 0f;
+                float reach = hitSphere.HitRadius + sphere.HitRadius + hitBuffer;
                 if (!contacts.Contains(target) && 
-                    DistanceCheck.HasHitTarget(hitSphere, target.Sphere))
+                    offset.sqrMagnitude <= reach * reach)
                 {
                     contacts.Add(target);
                 }
             }
         }
+
+        //private void CheckTargets(HitSphere hitSphere)
+        //{
+        //    foreach (var target in targets)
+        //    {
+        //        if (!contacts.Contains(target) &&
+        //            DistanceCheck.HasHitTarget(hitSphere, target.Sphere))
+        //        {
+        //            contacts.Add(target);
+        //        }
+        //    }
+        //}
 
         public void Repack()
         {

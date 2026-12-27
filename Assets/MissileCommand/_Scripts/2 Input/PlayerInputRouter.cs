@@ -17,6 +17,7 @@ namespace BP.MissileCommand
         public static event Action SettingsClicked;
         public static event Action SettingsDoneClicked;
         public static event Action ContinueGameClicked;
+        public static event Action NextWaveClicked;
 
         private static bool canFire = true;
 
@@ -54,6 +55,11 @@ namespace BP.MissileCommand
         public static void RequestContinue()
         {
             ContinueGameClicked?.Invoke();
+        }
+
+        public static void RequestNextWave()
+        {
+            NextWaveClicked?.Invoke();
         }
     }
 }

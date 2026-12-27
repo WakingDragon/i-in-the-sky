@@ -43,7 +43,8 @@ namespace BP.MissileCommand
             scenery = new();
 
             PlayerInputRouter.PauseClicked += Pause;
-            PlayerInputRouter.ContinueGameClicked += Continue;            
+            PlayerInputRouter.ContinueGameClicked += Continue;
+            PlayerInputRouter.NextWaveClicked += NextWaveButtonClicked;
         }
 
         public void Shutdown()
@@ -52,6 +53,7 @@ namespace BP.MissileCommand
             player = null;
             PlayerInputRouter.PauseClicked -= Pause;
             PlayerInputRouter.ContinueGameClicked -= Continue;
+            PlayerInputRouter.NextWaveClicked -= NextWaveButtonClicked;
 
             GlobalLauncher.Shutdown();
         }
@@ -241,30 +243,37 @@ namespace BP.MissileCommand
                 );
 
             StartCoroutine(WaveCompleteSequence(result));
-            
         }
 
         private IEnumerator WaveCompleteSequence(WaveResult result)
         {
+
+            MouseInput.SetInputMode(MouseInputMode.UI);
+
             //show and do wrap up
             var start = DOTween.Sequence();                
             start.Append(uiManager.GetEndWaveSequenceStart(result));
-            start.AppendInterval(2f);
+            start.AppendInterval(1f);
             yield return start.WaitForCompletion();
 
             //Debug.Log($"presented:{result.ToString()}");
+            GameStats.WaveWrapUpCompleted(result);
 
+        }
+
+
+        //close the panel and gets set for next wave
+        private void NextWaveButtonClicked()
+        {
+            StartCoroutine(TriggerNextWave());
+        }
+
+        private IEnumerator TriggerNextWave()
+        {
             //close wrap up
             var close = DOTween.Sequence();
             close.Append(uiManager.GetEndWaveSequenceFinish());
             yield return close.WaitForCompletion();
-
-            OnWaveWrapUpCompleted(result);
-        }
-
-        public void OnWaveWrapUpCompleted(WaveResult result)
-        {
-            GameStats.WaveWrapUpCompleted(result);
 
             StartNewWave();
         }

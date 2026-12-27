@@ -13,25 +13,23 @@ MonoBehaviour:
   m_Name: LevelsData
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Levels
   <AutoWaveGenerator>k__BackingField:
-    useDebugWave: 0
-    useDebugTypes: 0
+    useDebugWave: 1
+    useDebugTypes: 1
     debugWaveIndex: 5
-    debugAmmo: {x: 10, y: 0, z: 5}
-    debugAmmoSpeed: 6
+    debugAmmo: {x: 30, y: 0, z: 0}
+    debugAmmoSpeed: 10
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7
-    missileIncrAttenuator: 0.5
+    minMaxMissileCount: {x: 12, y: 36}
     missileMinSpeed: 5
     missileSplitFirstLevel: 2
     missileSplitAttenuator: 0.3
     missileScoreBase: 80
     missileScoreMulti: 20
     missilePurge: 2
-    firstBombLevel: 2
-    lastBombIncrLevel: 14
-    steadyBombCount: 10
-    randomBombRange: {x: -2, y: 3}
+    firstBombLevel: 3
+    minMaxBombCount: {x: 0, y: 10}
     minMaxBombBaseSpeed: {x: 2, y: 9}
     minBombSpeedForVariance: 7
     maxBombSpeedVariance: 2
@@ -44,6 +42,7 @@ MonoBehaviour:
     minMaxAmmoMod: {x: -3, y: 5}
     playerAmmoBaseSpeed: 35
     playerAmmoSpeedMulti: 6
+    minMaxMaxOrdnance: {x: 5, y: 10}
     ordnanceAttenuator: 11
     minMaxSalvoInterval: {x: 1, y: 7}
     salvoIntervalFalloff: 0.5

@@ -8,7 +8,7 @@ namespace BP.MissileCommand
 
         public void ApplyTerminationEffect(TerminationContext ctx)
         {
-            AmmoEventBus.ReportProjectileTermination(ctx);
+            AmmoEventBus.ReportAmmoTermination(ctx);
         }        
     }
 }
