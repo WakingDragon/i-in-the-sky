@@ -3,8 +3,6 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public enum VFXPhase { Initialise, Play, Repack }
-
     public class VFXInstance : MonoBehaviour
     {
         private bool autoRepool = true;

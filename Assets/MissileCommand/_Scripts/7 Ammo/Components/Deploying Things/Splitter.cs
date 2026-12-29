@@ -66,7 +66,8 @@ namespace BP.MissileCommand
             var pos = transform.position;
             var salvo = new SalvoPlan();
             salvo.PopulateMissileSubSalvoWithPosition(pending, pos);
-            GlobalLauncher.LaunchSalvo(salvo, true);
+            //GlobalLauncher.LaunchMissileSubSalvo(salvo, true);
+            GlobalLauncher.LaunchEnemySalvo(salvo);
         }
 
         public void ApplyTerminationEffect(TerminationContext ctx)

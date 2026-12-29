@@ -19,7 +19,7 @@ namespace BP.MissileCommand
         {
             CalculateImpact(dmg.Amount);
 
-            GlobalFX.Shake(.9f, .5f, 30);
+            GlobalFX.Shake(1.2f, .7f, 50);
 
             CheckForDeath();
         }

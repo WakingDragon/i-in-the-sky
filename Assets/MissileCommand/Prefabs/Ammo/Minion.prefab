@@ -17,10 +17,11 @@ GameObject:
   - component: {fileID: 1908035209082320150}
   - component: {fileID: 1702462627909674379}
   - component: {fileID: 1070463478922356996}
-  - component: {fileID: 7450340797089163144}
   - component: {fileID: 1210681090177875957}
   - component: {fileID: 3933451801523122890}
   - component: {fileID: 1296725476789839237}
+  - component: {fileID: 3505499892005574874}
+  - component: {fileID: 7725596358519189503}
   m_Layer: 9
   m_Name: Minion
   m_TagString: Untagged
@@ -167,19 +168,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9074b740ef1ca44598e841b93a32438, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.EnemyHealth
---- !u!114 &7450340797089163144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7842271681529085943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2278641c856be31478b0483bb92a5096, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.DropFlakOnInterception
-  flakData: {fileID: 11400000, guid: 14df3bdf6b24a6e4889a7cb7dfc7e6c8, type: 2}
 --- !u!114 &1210681090177875957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,6 +205,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.PayloadLauncher
   psFX: {fileID: 394496223943488131}
+--- !u!114 &3505499892005574874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7842271681529085943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79df9585597f45c4cafacfd3c279be9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.FlakDeployer
+  flakData: {fileID: 11400000, guid: 14df3bdf6b24a6e4889a7cb7dfc7e6c8, type: 2}
+  <TriggerReason>k__BackingField: 2
+--- !u!114 &7725596358519189503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7842271681529085943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d5ad6886f33a548a44a21ed65d206e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.AmmoFlightFX
+  movementSFX: {fileID: 11400000, guid: 1add4d75b53d08849a1a23f7181b05c6, type: 2}
 --- !u!1001 &3278505988118639010
 PrefabInstance:
   m_ObjectHideFlags: 0

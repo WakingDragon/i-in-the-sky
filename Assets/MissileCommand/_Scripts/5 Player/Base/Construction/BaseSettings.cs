@@ -13,8 +13,9 @@ namespace BP.MissileCommand
 
         [field: SerializeField] private float StartHealth = 100f;
         [field: SerializeField] private float StartShield = 200f;
+        [field: SerializeField] private float StartRegenPerSec = 5f;
 
-        
+
         [field: SerializeField]
         public Vector3[] PodLocations = new Vector3[]
         {
@@ -40,7 +41,8 @@ namespace BP.MissileCommand
                 {
                     Type = BaseType.Tower,
                     Position = t,
-                    Health = StartHealth
+                    Health = StartHealth,
+                    RegenPerSec = StartRegenPerSec
                 };
                 tower.SetShield(StartShield);
                 list.Add(tower);
@@ -53,7 +55,8 @@ namespace BP.MissileCommand
                 {
                     Type = BaseType.LifePod,
                     Position = p,
-                    Health = StartHealth
+                    Health = StartHealth,
+                    RegenPerSec = StartRegenPerSec
                 };
                 pod.SetShield(StartShield);
                 list.Add(pod);

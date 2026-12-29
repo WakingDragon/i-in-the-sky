@@ -5,15 +5,15 @@ namespace BP.MissileCommand
 {
     public class SceneryController
     {
-        private GameObject envInstance;
+        private GameObject worldInstance;
 
         public void CreateScenery(GameObject prefab)
         {
             RemoveEnvironmentInstance();
 
-            envInstance = Pooler.Acquire(prefab, Vector3.zero, Quaternion.identity, null);
-            envInstance.name = "Scenery";
-            envInstance.SetActive(true);
+            worldInstance = Pooler.Acquire(prefab, Vector3.zero, Quaternion.identity, null);
+            worldInstance.name = "Scenery";
+            worldInstance.SetActive(true);
         }
 
         public void ClearScenery()
@@ -23,8 +23,8 @@ namespace BP.MissileCommand
 
         private void RemoveEnvironmentInstance()
         {
-            if(envInstance != null) Pooler.Release(envInstance);
-            envInstance = null;
+            if(worldInstance != null) Pooler.Release(worldInstance);
+            worldInstance = null;
         }
     }
 }

@@ -11,6 +11,7 @@ namespace BP.MissileCommand.UIToolkit
         private Label title, score, purge;
         private TallyDisplay missileTally, bombTally, minionTally;
         private TallyDisplay ammoTally, baseTally;
+        private UIAudioStuff audioStuff;
 
         protected override void BindElements() 
         {
@@ -64,6 +65,12 @@ namespace BP.MissileCommand.UIToolkit
                 "baseTitle",
                 "basesAmt",
                 "basesBonus");
+        }
+
+        public void InjectUIAudioStuff(UIAudioStuff stuff)
+        {
+            audioStuff = stuff;
+            audioStuff.RegisterBtn(nextWaveBtn);
         }
 
         //OnShow and OnHide suppressed in favour of using animated sequence providers below.

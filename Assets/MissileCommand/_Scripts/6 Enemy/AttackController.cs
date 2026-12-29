@@ -12,10 +12,10 @@ namespace BP.MissileCommand
         private EnemyLaunchZone zone;
         private AttackPlanGenerator planner;
         private Queue<SalvoPlan> plan;
+        private AmmoStore store;
 
         //implmentation
         private BaseTargetsRegister targets;
-        private EnemyArmoury armoury;
 
         //timing
         private float salvoInterval = 5f;
@@ -26,9 +26,8 @@ namespace BP.MissileCommand
             EnemyLaunchZone launchZone,
             AmmoStore newAmmoStore)
         {
+            store = newAmmoStore;
             zone = launchZone;
-            armoury = new EnemyArmoury();
-            armoury.Initialise(newAmmoStore);
             planner = new AttackPlanGenerator();
 
             GlobalLauncher.InjectEnemyAttackController(this);
@@ -44,7 +43,7 @@ namespace BP.MissileCommand
             targets = newTargets;
             salvoInterval = waveData.SalvoInterval;
 
-            var planAsList = planner.GenerateAttackPlan(zone, waveData);
+            var planAsList = planner.GenerateAttackPlan(store, zone, waveData);
             plan = new Queue<SalvoPlan>(planAsList);
 
             LiveEnemyOrdnanceRegister.InitialiseOrdnanceInPlay(waveData.MaxLiveOrdnance);
@@ -65,7 +64,8 @@ namespace BP.MissileCommand
                 var salvoAmmo = salvo.SalvoAmmo;
                 foreach (var ammo in salvoAmmo)
                 {
-                    ammo.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
+                    ammo.SetLaunchSphere(zone.GetRandomMissileLaunchSphere(ammo.Data.HitRadius));
+                    //ammo.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
                 }
             }
 
@@ -105,31 +105,36 @@ namespace BP.MissileCommand
             if (nextSalvoSize > headroom) return;
             var salvoPlan = plan.Dequeue();
 
-            //assign targets
-            var ammos = salvoPlan.SalvoAmmo;
-            bool abandon = false;
-            foreach (var ammo in ammos)
-            {
-                if(ammo.RequiresITarget) //only the minion doesn't
-                {
-                    var t = targets.GetRandomTarget();
-                    if (t == null)
-                    {
-                        App.Game.GameOverLostCheck(out bool hasLost);
-                        abandon = hasLost;
-                    }
-                    else
-                    {
-                        ammo.SetITarget(t);
-                    }
-                }
-            }
 
-            if(!abandon) armoury.ExecuteSalvoPlan(salvoPlan);
+            GlobalLauncher.LaunchEnemySalvo(salvoPlan);
+
+            //assign targets
+            //var ammos = salvoPlan.SalvoAmmo;
+            //bool abandon = false;
+            //foreach (var ammo in ammos)
+            //{
+            //    if(ammo.RequiresITarget) //only the minion doesn't
+            //    {
+            //        var t = targets.GetRandomTarget();
+            //        if (t == null)
+            //        {
+            //            App.Game.GameOverLostCheck(out bool hasLost);
+            //            abandon = hasLost;
+            //        }
+            //        else
+            //        {
+            //            ammo.SetITarget(t);
+            //        }
+            //    }
+            //}
+
+            ////if(!abandon) armoury.ExecuteSalvoPlan(salvoPlan);
 
             return;
 
         }
+
+        
 
         private void CheckIfWaveCompleted()
         {

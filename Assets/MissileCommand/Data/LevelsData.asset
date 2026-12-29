@@ -15,9 +15,9 @@ MonoBehaviour:
   <AutoWaveGenerator>k__BackingField:
     useDebugWave: 1
     useDebugTypes: 1
-    debugWaveIndex: 5
-    debugAmmo: {x: 30, y: 0, z: 0}
-    debugAmmoSpeed: 10
+    debugWaveIndex: 1
+    debugAmmo: {x: 20, y: 0, z: 0}
+    debugAmmoSpeed: 7
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7

@@ -8,7 +8,7 @@ namespace BP.MissileCommand
         [SerializeField] private Material fullShieldMat;
         [SerializeField] private Material damagedShieldMat;
         [SerializeField] private Renderer shieldRenderer;
-        [SerializeField] private ParticleSystem debrisParticles;
+        [SerializeField] private VFXData destroyedVFX;
 
         private BaseUnitSnapshot snapshot;
 
@@ -22,7 +22,6 @@ namespace BP.MissileCommand
             var shield = snapshot.Shield;
             SetShieldVisual(shield);
             this.snapshot.OnShieldChanged += SetShieldVisual;
-            //MSDebug.LogConsole($"base:{snapshot.Shield}");
         }
 
         private void Awake()
@@ -38,7 +37,8 @@ namespace BP.MissileCommand
             SetShieldVisual(shield);
 
             var health = snapshot.Health;
-            Debris(shield, health);
+
+            if (health <= 0) destroyedVFX.Play(transform.position, ClearupPool.T);
         }
 
         private void SetShieldVisual(float shield)
@@ -58,13 +58,6 @@ namespace BP.MissileCommand
                 shieldRenderer.sharedMaterial = fullShieldMat;
                 shieldRenderer.gameObject.SetActive(false);
             }
-        }
-
-        private void Debris(float shield, float health)
-        {
-            if (shield > 0f) return;
-
-            debrisParticles.Emit(20);
         }
     }
 }

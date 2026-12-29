@@ -15,12 +15,14 @@ namespace BP.MissileCommand
 
         public void PopulateMissileSubSalvoWithPosition(List<MissileCard> cards, Vector3 launchpos)
         {
-            foreach(var card in cards)
+            
+            foreach (var card in cards)
             {
                 if(card != null)
                 {
+                    var sphere = new HitSphere(launchpos, card.Data.HitRadius);
                     SalvoAmmo.Add(card);
-                    card.SetLaunchpos(launchpos);
+                    card.SetLaunchSphere(sphere);
                 }
             }
         }
@@ -31,7 +33,8 @@ namespace BP.MissileCommand
             {
                 if (item != null)
                 {
-                    item.SetLaunchpos(launchpos);
+                    float r = item.Data.HitRadius;
+                    item.SetLaunchSphere(new HitSphere(launchpos,r));
                 }
             }
         }

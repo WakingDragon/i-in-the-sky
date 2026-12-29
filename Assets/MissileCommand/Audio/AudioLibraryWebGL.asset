@@ -13,21 +13,31 @@ MonoBehaviour:
   m_Name: AudioLibraryWebGL
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.WebGL.WebGLAudioLibrary
   clips:
-  - key: {fileID: 11400000, guid: 92f4c41929ce5274dbc60638f30c9f2c, type: 2}
-    value: {fileID: 8300000, guid: dbf57ac00137e9a43ad85833bd51da1f, type: 3}
   - key: {fileID: 11400000, guid: ce69fb3534f34494c8c44fec867b4fb8, type: 2}
-    value: {fileID: 8300000, guid: 6bc9cd1d3f59655459585922dada2e27, type: 3}
+    value:
+    - {fileID: 8300000, guid: 9ea93d65268775448a6d14060d4ee099, type: 3}
   - key: {fileID: 11400000, guid: 732dd701305c4b84b9de52d6d0f713a5, type: 2}
-    value: {fileID: 8300000, guid: 33f9fae0c01db2542bc4e4f189fe9e8c, type: 3}
+    value:
+    - {fileID: 8300000, guid: 33f9fae0c01db2542bc4e4f189fe9e8c, type: 3}
   - key: {fileID: 11400000, guid: 6afb73e4192eb3d419647db16c720721, type: 2}
-    value: {fileID: 8300000, guid: 41e929ccd23d6d146b5bace95e1bc696, type: 3}
+    value:
+    - {fileID: 8300000, guid: 41e929ccd23d6d146b5bace95e1bc696, type: 3}
   - key: {fileID: 11400000, guid: 9548fbafa01cb0c40a10347e188d0a47, type: 2}
-    value: {fileID: 8300000, guid: 74fa6ade8c8b8e04f9525531e1178144, type: 3}
+    value:
+    - {fileID: 8300000, guid: 74fa6ade8c8b8e04f9525531e1178144, type: 3}
   - key: {fileID: 11400000, guid: 6e51ce50368253649b59d6f97e356ca8, type: 2}
-    value: {fileID: 8300000, guid: f3797ee03f6cc56439c07f3a6402c262, type: 3}
-  - key: {fileID: 11400000, guid: 8a3f5fd491082924982c0900920aa2c5, type: 2}
-    value: {fileID: 8300000, guid: e4d92cb1d1d282746a3f8272fa0abd2a, type: 3}
+    value:
+    - {fileID: 8300000, guid: 60d4e200ce4a23a48bf97c6d5526025f, type: 3}
   - key: {fileID: 11400000, guid: 45ff773babd6a0f46abd584e86fa9cd7, type: 2}
-    value: {fileID: 8300000, guid: 7bb89a391bf438548ac570ea19478865, type: 3}
+    value:
+    - {fileID: 8300000, guid: 81f74ce8fa43ac842a81911844d17277, type: 3}
   - key: {fileID: 11400000, guid: 1a922bf22757696478b67d10717cdf8d, type: 2}
-    value: {fileID: 8300000, guid: 4cb5a6f92b136e341a424962aa02ab57, type: 3}
+    value:
+    - {fileID: 8300000, guid: 18f1ca545ce48ae41987ade2cec01ea9, type: 3}
+  - key: {fileID: 11400000, guid: 1add4d75b53d08849a1a23f7181b05c6, type: 2}
+    value:
+    - {fileID: 8300000, guid: 97687cba1eb834c4c95467bcf20115ff, type: 3}
+    - {fileID: 8300000, guid: 03b608918ab5d694ba630610deb28c60, type: 3}
+    - {fileID: 8300000, guid: e8e20022276b4da499899c65b6b84c38, type: 3}
+    - {fileID: 8300000, guid: bd87bac5a63ac6a488e19e57b94530f7, type: 3}
+    - {fileID: 8300000, guid: ca79d44a21a5352488e61b173ff23fd8, type: 3}

@@ -9,7 +9,7 @@ namespace BP.MissileCommand.UIToolkit
         private Button pauseBtn;
         private Label scoreText;
         private Label ammoText;
-        private VisualElement purgeBar;
+        private VisualElement regenBar;
 
         protected override void BindElements() 
         {
@@ -21,7 +21,7 @@ namespace BP.MissileCommand.UIToolkit
 
             ammoText = Root.Q<Label>("ammoText");
 
-            purgeBar = Root.Q<VisualElement>("purgeBar");
+            regenBar = Root.Q<VisualElement>("purgeBar");
         }
 
         public override void Initialise()
@@ -29,14 +29,14 @@ namespace BP.MissileCommand.UIToolkit
             pauseBtn.clicked += () => PlayerInputRouter.RequestPause();
             GameStats.Score.OnScoreChanged += UpdateScore;
             GameStats.PlayerAmmo.OnRemainingAmmoUpdated += UpdateAmmo;
-            GameStats.Infection.OnPurgeChanged += UpdatePurge;
+            GameStats.Regen.OnRegenProgressChanged += UpdateRegen;
         }
 
         protected override void OnShow()
         {
             UpdateScore(0);
             UpdateAmmo(GameStats.PlayerAmmo.RemainingAmmo);
-            UpdatePurge(GameStats.Infection.RareErfsProgress);
+            UpdateRegen(GameStats.Regen.RegenProgress);
         }
 
         private void UpdateScore(int change)
@@ -51,10 +51,10 @@ namespace BP.MissileCommand.UIToolkit
             ammoText.text = display;
         }
 
-        private void UpdatePurge(float purgePercent)
+        private void UpdateRegen(float regenProgress01)
         {
-            purgePercent = Mathf.RoundToInt(purgePercent * 100f);
-            purgeBar.style.width = Length.Percent(purgePercent);
+            var regenPercent = Mathf.Round(regenProgress01 * 100f);
+            regenBar.style.width = Length.Percent(regenPercent);
         }
     }
 }

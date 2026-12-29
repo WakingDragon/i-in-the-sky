@@ -10,6 +10,7 @@ namespace BP.MissileCommand
     /// </summary>
     public class AttackPlanGenerator
     {
+        private AmmoStore store;
         private EnemyLaunchZone zone;
         private WaveData wave;
 
@@ -24,10 +25,12 @@ namespace BP.MissileCommand
         private List<SalvoPlan> salvos;
 
         public List<SalvoPlan> GenerateAttackPlan(
+            AmmoStore store,
             EnemyLaunchZone zone,
             WaveData wave
             )
         {
+            this.store = store;
             this.wave = wave;
             this.zone = zone;
 
@@ -75,12 +78,13 @@ namespace BP.MissileCommand
         private List<BombCard> CreateBombs()
         {
             bombs = new List<BombCard>();
+            var data = store.GetAmmoData(AmmoType.Bomb);
 
             if (wave.BombCount > 0)
             {
                 for (int i = 0; i < wave.BombCount; i++)
                 {
-                    var card = CreateBombCard();
+                    var card = CreateBombCard(data);
                     bombs.Add(card);
                     //MSDebug.Log(card.ToString());
                 }
@@ -89,14 +93,15 @@ namespace BP.MissileCommand
             return bombs;
         }
 
-        private BombCard CreateBombCard()
+        private BombCard CreateBombCard(ProjectileData data)
         {
             var card = new BombCard();
+            card.SetData(data);
 
             //speed
             var s = wave.BaseBombSpeed;
             var v = wave.BombSpeedVariance;
-            card.Speed = s + Random.Range(s-v,s+v);
+            card.Speed = Random.Range(s-v,s+v);
 
             //height to drop from
             card.SpawnY = zone.SpawnY;
@@ -109,12 +114,13 @@ namespace BP.MissileCommand
         private List<MinionCard> CreateMinions()
         {
             minions = new List<MinionCard>();
+            var data = store.GetAmmoData(AmmoType.Minion);
 
             if (wave.MinionCount > 0)
             {
                 for (int m = 0; m < wave.MinionCount; m++)
                 {
-                    var card = CreateMinionCard();
+                    var card = CreateMinionCard(data);
                     minions.Add(card);
                     //MSDebug.Log(card.ToString());
                 }
@@ -123,12 +129,14 @@ namespace BP.MissileCommand
             return minions;
         }
 
-        private MinionCard CreateMinionCard()
+        private MinionCard CreateMinionCard(ProjectileData data)
         {
             var card = new MinionCard();
 
-            card.Speed = wave.MinionSpeed;            
-            card.Route = zone.GetMinionTrajectory();
+            card.SetData(data);
+            card.Speed = wave.MinionSpeed;
+            card.SetFlightPath(zone.GetMinionFlightPath(data.HitRadius));
+            //card.Route = zone.GetMinionTrajectory();
 
             card.Salvos = CalculateMinionSalvos();
 
@@ -141,13 +149,12 @@ namespace BP.MissileCommand
         {
             List<SalvoPlan> salvos = new();
             int maxSalvos = Random.Range(0, wave.MaxMinionSalvos + 1);
-            int missileCount = 0;
 
             if (maxSalvos > 0)
             {
                 for (int i = 1; i < maxSalvos + 1; i++)
                 {
-                    var mCount = GetRndPayload(1, wave.MaxMissilesPerSubSalvo + 1, remainingMissiles - missileCount);
+                    var mCount = GetRndPayload(1, wave.MaxMissilesPerSubSalvo + 1, remainingMissiles);
 
                     if (mCount > 0)
                     {
@@ -160,7 +167,6 @@ namespace BP.MissileCommand
                                 s.SalvoAmmo.Add(m);
                             }
                             subMissiles.AddRange(missiles);
-                            missileCount += mCount;
                             salvos.Add(s);
                         }
                         
@@ -171,28 +177,6 @@ namespace BP.MissileCommand
             return salvos;
         }
 
-        private int CalculateMinionSalvos(out int missileCount)
-        {
-            int maxSalvos = Random.Range(0, wave.MaxMinionSalvos + 1);
-            int salvoCount = 0;
-            missileCount = 0;
-
-            if(maxSalvos > 0)
-            {
-                for(int i = 1; i < maxSalvos+1; i++)
-                {
-                    var mCount = GetRndPayload(1,wave.MaxMissilesPerSubSalvo+1,remainingMissiles-missileCount);
-                    
-                    if(mCount > 0)
-                    {
-                        salvoCount++;
-                        missileCount+= mCount;
-                    }
-                }
-            }
-
-            return salvoCount;
-        }
         #endregion
 
         #region create splits
@@ -201,10 +185,12 @@ namespace BP.MissileCommand
             splits = new List<SplitCard>();
             int splitsCount = Mathf.RoundToInt(wave.MissileSplitProbability * remainingMissiles);
 
+            var data = store.GetAmmoData(AmmoType.SplitMissile);
+
             for (int i = 0; i < splitsCount; i++)
             {
                 if (remainingMissiles < 1) continue;
-                var card = CreateSplitCard();
+                var card = CreateSplitCard(data);
                 splits.Add(card);
                 //MSDebug.Log(card.ToString());
             }
@@ -212,23 +198,25 @@ namespace BP.MissileCommand
             return splits;
         }
 
-        private SplitCard CreateSplitCard()
+        private SplitCard CreateSplitCard(ProjectileData data)
         {
             var card = new SplitCard();
+            card.SetData(data);
 
             card.Speed = wave.MissileSpeed;
-            card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
+            card.SetLaunchSphere(zone.GetRandomMissileLaunchSphere(data.HitRadius));
+            //card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
 
             //payload
             int count = Mathf.Clamp(
                 GetRndPayload(0, wave.MaxMissilesPerSubSalvo + 1, remainingMissiles),
                 0, remainingMissiles);
             card.PayloadCount = count;
+            remainingMissiles--; // split counts towards total, do before try create
             card.Payload = CreateMissiles(count, true);
             subMissiles.AddRange(card.Payload);
             if (count > 0) card.DeployAltitude = zone.GetRandomMissileSplitAltitude();
 
-            remainingMissiles --; // split counts towards total
             return card;
         }
 
@@ -239,10 +227,11 @@ namespace BP.MissileCommand
         private List<MissileCard> CreateMissiles(int num, bool areSubMissiles)
         {
             var list = new List<MissileCard>();
+            var data = store.GetAmmoData(AmmoType.Missile);
 
             for (int i = 0; i < num; i++)
             {
-                var card = CreateMissileCard(!areSubMissiles);
+                var card = CreateMissileCard(data,!areSubMissiles);
                 list.Add(card);
                 //if(inclLaunchPos) MSDebug.Log(card.ToString());
             }
@@ -250,13 +239,17 @@ namespace BP.MissileCommand
             return list;
         }
 
-        private MissileCard CreateMissileCard(bool inclLaunchPos)
+        private MissileCard CreateMissileCard(ProjectileData data, bool inclLaunchPos)
         {
             var card = new MissileCard();
+            card.SetData(data);
 
             card.Speed = wave.MissileSpeed;
-            if(inclLaunchPos) 
-                card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
+            if (inclLaunchPos)
+            {
+                //card.SetLaunchpos(zone.GetRandomMissileSpawnLocation());
+                card.SetLaunchSphere(zone.GetRandomMissileLaunchSphere(data.HitRadius));
+            }
 
             remainingMissiles --;
             return card;

@@ -1,3 +1,4 @@
+using BP.Core.Foundation.Audio;
 using BP.MissileCommand.UIToolkit;
 using DG.Tweening;
 using System;
@@ -16,6 +17,11 @@ namespace BP.MissileCommand
     /// </summary>
     public class MissileCommandUIController : MonoBehaviour
     {
+        [Header("Audio stuff")]
+        [SerializeField] private AudioKey soundtrack;
+        private IAudioInstance audioInstance;
+        [SerializeField] private UIAudioStuff audioStuff;
+
         [Header("Design Settings")]
         [SerializeField] private Gradient defaultBgGradient;
         [SerializeField] private float defaultFadeIn = 1f;
@@ -46,10 +52,12 @@ namespace BP.MissileCommand
             RegisterPanel(splashPanel);
             RegisterPanel(blockingAlert);
             RegisterPanel(menuPanel);
+            menuPanel.InjectUIAudioStuff(audioStuff);
             RegisterPanel(settingsPanel);
             RegisterPanel(reticulePanel);
             RegisterPanel(hudPanel);
             RegisterPanel(waveEndPanel);
+            waveEndPanel.InjectUIAudioStuff(audioStuff);
             RegisterPanel(inGameAlert);
 
             yield return null;
@@ -90,6 +98,13 @@ namespace BP.MissileCommand
         }
         #endregion
 
+        #region music - needs to belong somewhere else
+        private void KickOffMusic()
+        {
+            audioInstance = soundtrack.Play();
+         }
+        #endregion
+
         #region AppUI: Splash, Menu + Settings
         public void FirstMenuTransition() => StartCoroutine(SplashToMenuTransition());
 
@@ -97,6 +112,7 @@ namespace BP.MissileCommand
         {
             yield return new WaitForSecondsRealtime(1.5f);
             menuPanel.Toggle(true);
+            KickOffMusic();
 
             var s = DOTween.Sequence().SetUpdate(true); //set update to use realtime as game is paused
             s.Append(UIToolkitHelpers.FadeElement(

@@ -11,6 +11,8 @@ namespace BP.MissileCommand
         
         public float Health;
         public float Shield { get; private set; }
+        public float RegenPerSec;
+        public bool IsRegenerating => Health > 0f;
 
         public event Action<float> OnShieldChanged;
 
@@ -32,5 +34,6 @@ namespace BP.MissileCommand
             }
             return BaseHealthState.Ruined;
         }
+
     }
 }

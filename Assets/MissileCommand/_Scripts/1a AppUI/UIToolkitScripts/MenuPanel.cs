@@ -7,6 +7,7 @@ namespace BP.MissileCommand.UIToolkit
         private Button continueBtn;
         private Button newGameBtn;
         private Button settingsBtn;
+        private UIAudioStuff audioStuff;
 
         protected override void BindElements() 
         {
@@ -17,6 +18,14 @@ namespace BP.MissileCommand.UIToolkit
             continueBtn.clicked += () => PlayerInputRouter.RequestContinue();
             newGameBtn.clicked += () => PlayerInputRouter.RequestNewGame();
             settingsBtn.clicked += () => PlayerInputRouter.RequestSettings();
+        }
+
+        public void InjectUIAudioStuff(UIAudioStuff stuff)
+        {
+            audioStuff = stuff;
+            audioStuff.RegisterBtn(continueBtn);
+            audioStuff.RegisterBtn(newGameBtn);
+            audioStuff.RegisterBtn(settingsBtn);
         }
 
         protected override void OnShow()

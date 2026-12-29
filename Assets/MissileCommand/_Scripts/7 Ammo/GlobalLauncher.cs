@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -10,7 +9,6 @@ namespace BP.MissileCommand
     /// </summary>
     public static class GlobalLauncher
     {
-        private static ProjectileLauncher launcher;
         private static BaseTargetsRegister baseTargets;
         private static AmmoStore store;
         private static AttackController enemyAttackController;
@@ -22,7 +20,6 @@ namespace BP.MissileCommand
             BaseTargetsRegister register,
             AmmoStore ammoStore)
         {
-            launcher = new ProjectileLauncher();
             baseTargets = register;
             store = ammoStore;
 
@@ -37,7 +34,6 @@ namespace BP.MissileCommand
         public static void Shutdown()
         {
             enemyAttackController = null;
-            launcher = null;
             store = null;
             baseTargets = null;
 
@@ -53,69 +49,49 @@ namespace BP.MissileCommand
                 enemyAttackController.AddSalvoToQueue(salvo, requireNewLaunchpos);
                 return;
             }
-
-            //MSDebug.LogWarning($"enemy attack controller not assigned to global launcher");
         }
         #endregion
 
         #region firing
-        public static void LaunchSalvo(SalvoPlan salvo, bool findBasetargets = false)
+        public static void LaunchEnemySalvo(SalvoPlan salvo)
         {
-            foreach(var item in salvo.SalvoAmmo)
+            //assign targets
+            var ammos = salvo.SalvoAmmo;
+            bool abandon = false;
+            foreach (var ammo in ammos)
             {
-                if (findBasetargets)
+                if (ammo.RequiresITarget) //only the minion doesn't
                 {
                     var t = baseTargets.GetRandomTarget();
-                    item.SetITarget(t);
+                    if (t == null)
+                    {
+                        App.Game.GameOverLostCheck(out bool hasLost);
+                        abandon = hasLost;
+                    }
+                    else
+                    {
+                        ammo.SetITarget(t);
+                    }
                 }
-                ExecuteLaunchByType(item);
-            }
+                if (!abandon) Launch(ammo); //ExecuteLaunchByType(ammo);
+            }            
         }
 
-        public static void ExecuteLaunchByType(ISalvoAmmo ammo)
+        public static Projectile Launch(IProjectileCard card)
         {
-            //MSDebug.LogConsole($"trying to launch:{ammo.Type}");
-            if(ammo is MissileCard)
-            {
-                if (launcher == null) launcher = new ProjectileLauncher();
-
-                var m = (MissileCard)ammo;
-                launcher.Launch(
-                    m.Launchpos,
-                    m.Target.TargetSphere,
-                    store.GetAmmoData(m.Type),
-                    m.Speed,
-                    m.Target
-                    );
-            }
-
-            if(ammo is MinionCard)
-            {
-                var m = (MinionCard)ammo;
-                LaunchMinion(m);
-            }
-        }
-
-        public static void LaunchMinion(MinionCard minion)
-        {            
-            var projectile = minion.Data.CreateProjectile(
-                minion.Launchpos, 
-                Quaternion.identity);
+            var projectile = card.Data.CreateProjectile(
+                card.LaunchSphere.Position, Quaternion.identity);
 
             var ctx = new FlightContext(
-                new HitSphere(minion.Destination,minion.Data.HitRadius),
-                new HitSphere(minion.Launchpos, minion.Data.HitRadius),
-                minion.Speed,
-                0f
-                );
-            projectile.InjectAmmoCard(minion);
+                card.TargetSphere, card.LaunchSphere, card.Speed, 0f);
 
-            projectile.PrepareForFlight(ctx);
+            if (card is ISalvoAmmo ammo)
+                projectile.InjectAmmoCard(ammo);
 
+            projectile.PrepareForFlight(ctx, card.Target);
             projectile.Launch();
+            return projectile;
         }
         #endregion
-
-
     }
 }

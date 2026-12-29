@@ -43,8 +43,8 @@ namespace BP.MissileCommand
             
             salvos.AddRange(minionCard.Salvos);
             CalculateLaunchTimes(
-                minionCard.Launchpos,
-                minionCard.Destination,
+                minionCard.LaunchSphere.Position,
+                minionCard.TargetSphere.Position,
                 minionCard.Speed,
                 salvos.Count);
 
@@ -100,7 +100,8 @@ namespace BP.MissileCommand
 
             var pos = transform.position;
             salvo.PopulateMissileSubSalvoWithPosition(pos);
-            GlobalLauncher.LaunchSalvo(salvo, true);
+            //GlobalLauncher.LaunchMissileSubSalvo(salvo, true);
+            GlobalLauncher.LaunchEnemySalvo(salvo);
         }
 
         public void ApplyTerminationEffect(TerminationContext ctx)

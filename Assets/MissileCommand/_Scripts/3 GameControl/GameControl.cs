@@ -18,6 +18,7 @@ namespace BP.MissileCommand
         private MasterAsset masterAsset;
         private MissileCommandUIController uiManager;
         private PlayerEntity player;
+        private bool isPaused = false; //only for gameplay
 
         #region lifecycle
         public void Initialise(
@@ -45,6 +46,13 @@ namespace BP.MissileCommand
             PlayerInputRouter.PauseClicked += Pause;
             PlayerInputRouter.ContinueGameClicked += Continue;
             PlayerInputRouter.NextWaveClicked += NextWaveButtonClicked;
+        }
+
+        private void Update()
+        {
+            //tick the regen manager
+            if (!MetaState.GameInProgress || isPaused || MetaState.LevelState != LevelState.Playing) return;
+            GameStats.Regen.Tick(Time.deltaTime);
         }
 
         public void Shutdown()
@@ -173,12 +181,14 @@ namespace BP.MissileCommand
             MouseInput.SetInputMode(MouseInputMode.Gameplay);
             PlayerInputRouter.EnableFiring();
             enemy.Enable();
+            isPaused = false;
         }
 
         public void Pause()
         {
             PlayerInputRouter.DisableFiring();
             MouseInput.SetInputMode(MouseInputMode.UI);
+            isPaused = true;
             StartCoroutine(PauseSequence());            
         }
 
@@ -203,6 +213,7 @@ namespace BP.MissileCommand
             MouseInput.SetInputMode(MouseInputMode.Gameplay);
             PlayerInputRouter.EnableFiring();
             Time.timeScale = 1f;
+            isPaused = false;
         }
         #endregion
 
@@ -285,20 +296,29 @@ namespace BP.MissileCommand
             hasLost = player.IsGameOverLost();
             if (hasLost)
             {
-                StartCoroutine(GameOverSequence());
+                StartCoroutine(GameOverSequence("YOU DIED"));
                 
             }
 
         }
 
-        private IEnumerator GameOverSequence()
+        public void GameOverWonCheck(out bool hasWon)
+        {
+            hasWon = GameStats.Regen.RegenComplete;
+            if (hasWon)
+            {
+                StartCoroutine(GameOverSequence("YOU WON"));
+            }
+        }
+
+        private IEnumerator GameOverSequence(string msg)
         {
             Time.timeScale = 0f;
             PlayerInputRouter.DisableFiring();
             enemy.Disable();
 
             yield return StartCoroutine(
-                uiManager.OpenOverlayAlert("YOU DIED")
+                uiManager.OpenOverlayAlert(msg)
                 );
 
             MetaState.SetHasLiveGame(false);

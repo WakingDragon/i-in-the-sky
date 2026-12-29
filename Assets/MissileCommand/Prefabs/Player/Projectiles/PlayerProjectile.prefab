@@ -228,6 +228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.FlakDeployer
   flakData: {fileID: 11400000, guid: 0d414f7fd4e769f4eb6edae865565de9, type: 2}
+  <TriggerReason>k__BackingField: 1
 --- !u!114 &5513568118356289214
 MonoBehaviour:
   m_ObjectHideFlags: 0

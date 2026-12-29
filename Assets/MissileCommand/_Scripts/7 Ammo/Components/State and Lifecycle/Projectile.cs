@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class Projectile : MonoBehaviour, ILaunchNotifier, IHitTargetNotifier
+    public class Projectile : MonoBehaviour, ILaunchNotifier, IAmmoStateNotifier
     {
         public ProjectileData MissileData { get; private set; }
         
@@ -15,7 +15,6 @@ namespace BP.MissileCommand
         private IProjectileMover mover;
         private ITargetReachedNotifier targetReachedNotifier;
         private IDestroyedNotifier destroyedNotifier;
-        private IDetonator detonator;
         private EnemyOrdnanceRegistrar registrar;
 
         private ITerminationEffect[] terminationEffects;
@@ -28,12 +27,8 @@ namespace BP.MissileCommand
         public FlightControl Flight { get; private set; }
         private Repacker repacker;
 
-        //IProjectileDataProvider
-        //public event Action<ProjectileData> OnMissileDataProvided;
-
-        //Lifecycle events: ILaunchNotifier, IHitTargetNotifier
         public event Action Launched;
-        public event Action<Vector3> HitPosition;
+        public event Action<ProjectileState> OnEnterAmmoState;
 
 
         #region initialisation
@@ -41,7 +36,6 @@ namespace BP.MissileCommand
         {
             Flight = GetComponent<FlightControl>();
             mover = GetComponent<IProjectileMover>();
-            detonator = GetComponent<IDetonator>();
             registrar = GetComponent<EnemyOrdnanceRegistrar>();
             repacker = new Repacker(transform);
 
@@ -80,20 +74,8 @@ namespace BP.MissileCommand
         private void UpdateState(ProjectileState newState)
         {
             State = newState;
-            switch (State)
-            {
-                case ProjectileState.Launched:
-                    Launched?.Invoke();
-                    break;
-
-                case ProjectileState.HitTarget: //will both become Terminate
-                    HitPosition?.Invoke(Flight.Ctx.TargetSphere.Position); //e.g. fx
-                    break;
-
-                case ProjectileState.Repacking:
-                    Repack();
-                    break;
-            }
+            OnEnterAmmoState?.Invoke(State);
+            if (State == ProjectileState.Launched) Launched?.Invoke();
         }
         #endregion
 
@@ -118,7 +100,7 @@ namespace BP.MissileCommand
             gameObject.SetActive(true);
             mover.StartMoving();
             UpdateState(ProjectileState.Launched);
-            
+
         }
         #endregion
 
@@ -144,15 +126,14 @@ namespace BP.MissileCommand
 
         private void TargetReached()
         {
-            detonator.Detonate(MissileData.Damage, Flight.Ctx.TargetSphere.Position, Flight.TargetInstance);
             UpdateState(ProjectileState.HitTarget);
+            RunTerminationEffects(TerminationReason.TargetHit);
             Repack();
         }
 
         private void OnDestroyed()
         {
             if (State == ProjectileState.Destroyed) return;
-
             UpdateState(ProjectileState.Destroyed);
             if (registrar != null) registrar.RemoveOrdnance();
             RunTerminationEffects(TerminationReason.Intercepted);
@@ -165,7 +146,7 @@ namespace BP.MissileCommand
         private void Repack()
         {
             repacker.Repack();
-            State = ProjectileState.Packed;
+            UpdateState(ProjectileState.Packed);
         }
         #endregion
 

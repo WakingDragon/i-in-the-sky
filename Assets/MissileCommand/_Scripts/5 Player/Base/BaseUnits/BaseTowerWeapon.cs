@@ -13,8 +13,6 @@ namespace BP.MissileCommand
 
         [SerializeField] private Transform gunPivot;
         [SerializeField] private Transform launchpoint;
-
-        private ProjectileLauncher launcher;
         private PlayerAmmoCount ammoCounter;
 
         //aiming and firing stuff
@@ -31,7 +29,6 @@ namespace BP.MissileCommand
         private void Awake()
         {
             ammoCounter = GameStats.PlayerAmmo;
-            launcher = new ProjectileLauncher();
             
             //init health-related status
             health = GetComponent<IBaseHealthNotifier>();
@@ -109,11 +106,7 @@ namespace BP.MissileCommand
 
         private void Fire(Vector3 target)
         {
-            launcher.Launch(
-                launchpoint.position,
-                new HitSphere(target, 0f),
-                ammoType,
-                ammoType.Speed);
+            GlobalLauncher.Launch(new PlayerMissileCard(ammoType, launchpoint.position, target));
 
             isAiming = false;
             ammoCounter.DecrementAmmo(1);

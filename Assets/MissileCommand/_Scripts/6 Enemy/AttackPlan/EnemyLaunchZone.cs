@@ -88,6 +88,14 @@ namespace BP.MissileCommand
             return new Vector3(targetPos.x, SpawnY, gameAreaZPosition);
         }
 
+        public HitSphere GetRandomMissileLaunchSphere(float radius)
+        {
+            return new HitSphere(
+                GetRandomMissileSpawnLocation(),
+                radius
+                );
+        }
+
         public Vector3 GetRandomMissileSpawnLocation()
         {
             float randomX = Random.Range(minX, maxX);
@@ -100,7 +108,9 @@ namespace BP.MissileCommand
             return Random.Range(minMaxSplitHeight.x, minMaxSplitHeight.y);
         }
 
-        public Trajectory GetMinionTrajectory()
+        
+
+        public AmmoFlightPath GetMinionFlightPath(float radius)
         {
             //choose left or right with random 01
             var sideRoll = Random.Range(0f, 1f);
@@ -110,17 +120,18 @@ namespace BP.MissileCommand
             var leftX = minMaxScreenXPos.x - 2f;
             var rightX = minMaxScreenXPos.y + 2f;
 
-            var left = new Vector3(leftX, startRoll, gameAreaZPosition);
-            var right = new Vector3(rightX, endRoll, gameAreaZPosition);
+            var left = new HitSphere(new Vector3(leftX, startRoll, gameAreaZPosition), radius);
+            var right = new HitSphere(new Vector3(rightX, endRoll, gameAreaZPosition), radius);
 
-            var t = new Trajectory();
-            t.Distance = Vector3.Distance(left, right); //direction not important
+            var t = new AmmoFlightPath();
+            t.Distance = Vector3.Distance(left.Position, right.Position); //direction not important
+
 
             if (sideRoll < 0.5f)
             {
                 t.Start = left;
                 t.Target = right;
-                
+
             }
             else
             {
@@ -129,8 +140,8 @@ namespace BP.MissileCommand
             }
 
             return t;
-            
+
         }
-        
+
     }
 }
