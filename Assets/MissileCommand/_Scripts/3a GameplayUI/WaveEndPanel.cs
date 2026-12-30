@@ -18,7 +18,7 @@ namespace BP.MissileCommand.UIToolkit
             Wrapper = Root.Q<VisualElement>("wrapper");
             waveContinueBtn = Root.Q<Button>("waveContinueBtn");
 
-            waveContinueBtn.clicked += () => PlayerInputRouter.GoToUpgradesBtnClicked();
+            waveContinueBtn.clicked += () => GameControl.Instance.Input.GoToUpgradesBtnClicked();
 
             title = Root.Q<Label>("waveEndTitle");
             score = Root.Q<Label>("scoreTotal");

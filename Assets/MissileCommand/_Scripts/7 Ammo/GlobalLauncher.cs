@@ -65,7 +65,7 @@ namespace BP.MissileCommand
                     var t = baseTargets.GetRandomTarget();
                     if (t == null)
                     {
-                        App.Game.GameOverLostCheck(out bool hasLost);
+                        GameControl.Instance.GameOverLostCheck(out bool hasLost);
                         abandon = hasLost;
                     }
                     else

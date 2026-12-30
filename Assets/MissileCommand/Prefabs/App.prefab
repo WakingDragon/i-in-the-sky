@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 468897077891267272}
   - component: {fileID: 2877649769164597568}
+  - component: {fileID: 3694542743612141131}
   m_Layer: 0
   m_Name: App
   m_TagString: Untagged
@@ -44,5 +45,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bf8e6c10287ec04497b4b4e6fc3124e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MissileCommandGM
-  masterAsset: {fileID: 11400000, guid: 94f38540d00905b47aa193f911241954, type: 2}
-  ui: {fileID: 0}
+  game: {fileID: 0}
+  appUI: {fileID: 3694542743612141131}
+--- !u!114 &3694542743612141131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779142304273252640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b87b78a10ba3e649809a0bae6f40795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.AppUI
+  audioStuff:
+    btnClickSFX: {fileID: 11400000, guid: 732dd701305c4b84b9de52d6d0f713a5, type: 2}
+    btnHoverSFX: {fileID: 11400000, guid: 6afb73e4192eb3d419647db16c720721, type: 2}
+  splashPanel: {fileID: 0}
+  menuPanel: {fileID: 0}
+  settingsPanel: {fileID: 0}
+  splashDelay: 1.5
+  fadeOutTime: 0.5

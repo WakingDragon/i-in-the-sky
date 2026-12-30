@@ -13,7 +13,7 @@ namespace BP.MissileCommand
             audio = GetComponent<SettingsPanelAudio>();
 
             doneBtn = Root.Q<Button>("settingsDoneBtn");
-            doneBtn.clicked += () => PlayerInputRouter.RequestSettingsDone();
+            doneBtn.clicked += () => App.Input.MenuSettingsDoneClicked();
         }
 
         protected override void OnShow()

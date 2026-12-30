@@ -45,8 +45,8 @@ namespace BP.MissileCommand.UIToolkit
             regenScore2 = Root.Q<Label>("regenScore2");
             bonus2 = Root.Q<Label>("bonus2");
 
-            option1Btn.clicked += () => PlayerInputRouter.UpgradeOptionSelected(choice1);
-            option2Btn.clicked += () => PlayerInputRouter.UpgradeOptionSelected(choice2);
+            option1Btn.clicked += () => GameControl.Instance.Input.UpgradeOptionSelected(choice1);
+            option2Btn.clicked += () => GameControl.Instance.Input.UpgradeOptionSelected(choice2);
         }
 
         public void InjectUIAudioStuff(UIAudioStuff stuff)

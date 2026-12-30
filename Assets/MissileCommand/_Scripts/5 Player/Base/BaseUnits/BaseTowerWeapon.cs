@@ -37,7 +37,7 @@ namespace BP.MissileCommand
 
         private void OnEnable()
         {
-            PlayerInputRouter.FireCommand += TryFire;
+            GameControl.Instance.Input.FireCommand += TryFire;
         }
 
         public void SetBaseUnitSnapshot(BaseUnitSnapshot snapshot)
@@ -47,7 +47,7 @@ namespace BP.MissileCommand
 
         private void OnDisable()
         {
-            PlayerInputRouter.FireCommand -= TryFire;
+            GameControl.Instance.Input.FireCommand -= TryFire;
         }
 
         private void OnDestroy()

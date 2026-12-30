@@ -140,8 +140,8 @@ namespace BP.MissileCommand
         {
             if (LiveEnemyOrdnanceRegister.Count == 0 && plan.Count == 0)
             {
-                App.Game.GameOverLostCheck(out bool hasLost);
-                if(!hasLost) App.Game.OnWaveCompleted();
+                GameControl.Instance.GameOverLostCheck(out bool hasLost);
+                if(!hasLost) GameControl.Instance.OnWaveCompleted();
             }
         }
         #endregion

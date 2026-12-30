@@ -172,7 +172,7 @@ namespace BP.MissileCommand
 
             if (TotalRegen >= regenTarget)
             {
-                App.Game.GameOverWonCheck(out bool hasWon);
+                GameControl.Instance.GameOverWonCheck(out bool hasWon);
             }            
         }
 

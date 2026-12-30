@@ -26,7 +26,7 @@ namespace BP.MissileCommand.UIToolkit
 
         public override void Initialise()
         {
-            pauseBtn.clicked += () => PlayerInputRouter.RequestPause();
+            pauseBtn.clicked += () => App.Input.PauseButtonClicked();
             GameStats.Score.OnScoreChanged += UpdateScore;
             GameStats.PlayerAmmo.OnRemainingAmmoUpdated += UpdateAmmo;
             GameStats.Regen.OnRegenProgressChanged += UpdateRegen;

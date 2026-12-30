@@ -68,7 +68,7 @@ namespace BP.MissileCommand
                 Vector3 target = ray.GetPoint(distance);
                 target.z = 0f;
 
-                PlayerInputRouter.RequestFireCommand(target);
+                GameControl.Instance.Input.RequestFireCommand(target);
             }
         }
     }

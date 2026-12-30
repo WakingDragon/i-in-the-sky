@@ -15,9 +15,9 @@ namespace BP.MissileCommand.UIToolkit
             newGameBtn = Root.Q<Button>("menuNewGameBtn");
             settingsBtn = Root.Q<Button>("menuSettingsBtn");
 
-            continueBtn.clicked += () => PlayerInputRouter.RequestContinue();
-            newGameBtn.clicked += () => PlayerInputRouter.RequestNewGame();
-            settingsBtn.clicked += () => PlayerInputRouter.RequestSettings();
+            continueBtn.clicked += () => App.Input.MenuContinueGameClicked();
+            newGameBtn.clicked += () => App.Input.MenuNewGameClicked();
+            settingsBtn.clicked += () => App.Input.SettingsBtnClicked();
         }
 
         public void InjectUIAudioStuff(UIAudioStuff stuff)

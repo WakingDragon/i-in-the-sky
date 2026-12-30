@@ -10,12 +10,7 @@ namespace BP.MissileCommand
 {
     public enum AlertType { Block, InGame } //chooses the overlay type
 
-    /// <summary>
-    /// This is the orchestrator. It knows what different subsidiary modules do.
-    /// It also knows the capabilities of the children e.g. WaveEndSequence
-    /// And it understands the data structures for the game like LevelState and WaveData
-    /// </summary>
-    public class MissileCommandUIController : MonoBehaviour
+    public class GameUI : MonoBehaviour
     {
         [Header("Audio stuff")]
         [SerializeField] private AudioKey soundtrack;
@@ -28,10 +23,7 @@ namespace BP.MissileCommand
         [SerializeField] private float defaultFadeOut = 1f;
 
         [Header("UIToolkit Panels")]
-        [SerializeField] private SplashPanel splashPanel;
-        [SerializeField] private MenuPanel menuPanel;
         [SerializeField] private ReticulePanel reticulePanel;
-        [SerializeField] private SettingsPanel settingsPanel;
         [SerializeField] private WaveEndPanel waveEndPanel;
         [SerializeField] private HUDPanel hudPanel;
         [SerializeField] private InterstitialPanel blockingAlert; //just text on dark background
@@ -50,11 +42,7 @@ namespace BP.MissileCommand
         private IEnumerator InitialisePanels()
         {
             //init
-            RegisterPanel(splashPanel);
             RegisterPanel(blockingAlert);
-            RegisterPanel(menuPanel);
-            menuPanel.InjectUIAudioStuff(audioStuff);
-            RegisterPanel(settingsPanel);
             RegisterPanel(reticulePanel);
             RegisterPanel(hudPanel);
             RegisterPanel(waveEndPanel);
@@ -67,17 +55,11 @@ namespace BP.MissileCommand
 
             //close all except spash
             blockingAlert.Toggle(false);
-            menuPanel.Toggle(false);
-            settingsPanel.Toggle(false);
             reticulePanel.Toggle(false);
             hudPanel.Toggle(false);
             waveEndPanel.Toggle(false);
             inGameAlert.Toggle(false);
             upgrades.Toggle(false);
-
-            //register for settings clicks
-            PlayerInputRouter.SettingsClicked += ShowSettings;
-            PlayerInputRouter.SettingsDoneClicked += ShowMenu;
         }
 
         private void RegisterPanel(UIToolkitPanel panel)
@@ -101,47 +83,13 @@ namespace BP.MissileCommand
          }
         #endregion
 
-        #region AppUI: Splash, Menu + Settings
-        public void FirstMenuTransition() => StartCoroutine(SplashToMenuTransition());
-
-        private IEnumerator SplashToMenuTransition()
-        {
-            yield return new WaitForSecondsRealtime(1.5f);
-            menuPanel.Toggle(true);
-            KickOffMusic();
-
-            var s = DOTween.Sequence().SetUpdate(true); //set update to use realtime as game is paused
-            s.Append(UIToolkitHelpers.FadeElement(
-                splashPanel.Wrapper,
-                1f,
-                0f,
-                defaultFadeOut,
-                Ease.Linear
-                ));
-            yield return s.WaitForCompletion();
-
-            splashPanel.Toggle(false);
-        }
-
         public void ShowMenu()
         {
-            if (splashPanel.IsVisible) splashPanel.Toggle(false);
-            if (settingsPanel.IsVisible) settingsPanel.Toggle(false);
+            //if (splashPanel.IsVisible) splashPanel.Toggle(false);
+            //if (settingsPanel.IsVisible) settingsPanel.Toggle(false);
             if (MetaState.GameInProgress) HideGameplayUI();
-            menuPanel.Toggle(true);
+            //menuPanel.Toggle(true);
         }
-
-        public void HideMenu()
-        {
-            if (menuPanel.IsVisible) menuPanel.Toggle(false);
-        }
-
-        public void ShowSettings()
-        {
-            menuPanel.Toggle(false);
-            settingsPanel.Toggle(true);
-        }
-        #endregion
 
         #region GameUI: HUD
         public void ShowGameplayUI()
@@ -157,7 +105,7 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        #region AppUI: Overlay Alert / Loading Screen
+        #region AppUI: Overlay Alert / Loading Screen ?? Game or App??
         public IEnumerator OpenOverlayAlert(string text)
         {
             blockingAlert.SetText(text);

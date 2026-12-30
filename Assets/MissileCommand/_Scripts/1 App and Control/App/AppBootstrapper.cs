@@ -11,23 +11,20 @@ namespace BP.MissileCommand
     /// </summary>
     public class AppBootstrapper : MonoBehaviour
     {
-        [SerializeField]
-        private MasterAsset masterAsset;
-
         [Header("Set in Hierarchy")]
-        [field: SerializeField]
-        private MissileCommandUIController ui;
-
-        private GameControl gc;
+        [SerializeField] private AppGameWrapper game;
 
         private IEnumerator Start()
         {
-            gc = GetComponent<GameControl>();
-            if (ui == null) Debug.LogError($"No UI set in AppBootstrapper!");
+            var appUI = GetComponent<AppUI>();
+
+            yield return null; //allow UI to reg callbacks
+
+            App.Initialise(appUI, game);
 
             yield return null;
 
-            App.Initialise(gc, ui, masterAsset); // allow UI callbacks
+            App.Activate();
         }
 
         private void OnDestroy()

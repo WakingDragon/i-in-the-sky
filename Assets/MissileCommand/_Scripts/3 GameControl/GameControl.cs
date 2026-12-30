@@ -7,20 +7,31 @@ using UnityEngine;
 
 namespace BP.MissileCommand
 {
-    public class GameControl : MonoBehaviour
+    public class GameControl : AppGameWrapper
     {
         public static GameControl Instance { get; private set; }
+
+        [Header("Assets")]
+        [SerializeField] private MasterAsset masterAsset;
+        private GameUI gameUI;
+        public GameInputRouter Input { get; private set; }
+
+        private GameplayState state;
+        private bool GameInProgress => App.GameInProgress;
+        public void SetGameInProgress(bool isTrue) => App.GameInProgress = isTrue;
+        private bool isPaused => App.IsPaused; 
+        public event Action<GameplayState> OnLevelStateChanged;
+
+        //other stuff
         private int currentWaveIndex = 0;
         private WaveDataFactory waveFactory;
         public WaveData CurrentWave { get; private set; }
         private SceneryController scenery;
         private Enemy enemy;
-        public event Action<LevelState> OnLevelStateChanged;
-        private MasterAsset masterAsset;
-        private MissileCommandUIController uiManager;
+        //private MissileCommandUIController appUI;
         private PlayerEntity player;
         private Upgrader upgrader;
-        private bool isPaused = false; //only for gameplay
+        
 
         #region lifecycle
         private void Awake()
@@ -34,19 +45,19 @@ namespace BP.MissileCommand
             {
                 Instance = this;
             }
+
+            gameUI = GetComponent<GameUI>();
         }
 
-        public void Initialise(
-            MasterAsset master,
-            MissileCommandUIController ui
-        )
+        public override void Initialise() 
         {
-            MetaState.SetLevelState(LevelState.Dormant);
+            state = GameplayState.Dormant;
+            Input = new GameInputRouter();
             ClearupPool.InitialiseClearup(new GameObject("Clearup"), Vector3.zero);
-            masterAsset = master;
 
+            GameStats.Initialise(masterAsset.RegenFloatTextGradient); //manages score, infection, player ammo
             GlobalLauncher.Initialise(
-                masterAsset.BasesRegister, 
+                masterAsset.BasesRegister,
                 masterAsset.LevelsList.AmmoStore);
 
             player = new();
@@ -54,60 +65,67 @@ namespace BP.MissileCommand
                 masterAsset.BaseSettings,
                 masterAsset.BasesRegister);
 
-            uiManager = ui;
+            gameUI.Initialize();
+
             waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
+            upgrader = GetComponent<Upgrader>();
+
             scenery = new();
 
-            PlayerInputRouter.PauseClicked += Pause;
-            PlayerInputRouter.ContinueGameClicked += Continue;
-            PlayerInputRouter.EndWaveContinueBtnClicked += EndWaveContinueBtnClicked;
-
-            upgrader = GetComponent<Upgrader>();
-            GameStats.Initialise(masterAsset.RegenFloatTextGradient); //manages score, infection, player ammo
+            App.Input.PauseClicked += PauseGame;
+            App.Input.ContinueGameClicked += ContinueGame;
+            Input.EndWaveContinueBtnClicked += EndWaveContinueBtnClicked;
         }
 
         private void Update()
         {
             //tick the regen manager
-            if (!MetaState.GameInProgress || isPaused || MetaState.LevelState != LevelState.Playing) return;
+            if (state != GameplayState.Playing || App.IsPaused) return;
+
             GameStats.Regen.Tick(Time.deltaTime);
         }
 
-        public void Shutdown()
+        public override void Shutdown()
         {
             player.Shutdown();
             player = null;
-            PlayerInputRouter.PauseClicked -= Pause;
-            PlayerInputRouter.ContinueGameClicked -= Continue;
-            PlayerInputRouter.EndWaveContinueBtnClicked -= EndWaveContinueBtnClicked;
+
+            if (App.Input != null)
+            {
+                App.Input.PauseClicked -= PauseGame;
+                App.Input.ContinueGameClicked -= ContinueGame;
+            }
+
+            Input.EndWaveContinueBtnClicked -= EndWaveContinueBtnClicked;
+
+            GameStats.Shutdown();
 
             GlobalLauncher.Shutdown();
         }
         #endregion
 
         #region new game
-        ///when newgame is triggered, app hands off to gamecontrol
-        ///gc will then ask UI for timings on the interstitial tween and any other tweens needed (e.g. hud start up)
-        public void NewGameTriggered() //handover from App (state=loading)
+        public override void StartNewGame(Action onReadyToCloseAppMenu) 
         {
-            StartCoroutine(NewGameSequence());
+            state = GameplayState.SettingUp;
+            StartCoroutine(NewGameSequence(onReadyToCloseAppMenu));
         }
 
-        private IEnumerator NewGameSequence()
+        private IEnumerator NewGameSequence(Action onReadyToCloseAppMenu)
         {
-            if(MetaState.GameInProgress)
+            SetUIInputMode(); 
+            yield return OpenOverlay("FOR A BETTER WORLD!");
+            onReadyToCloseAppMenu.Invoke();
+
+            if(GameInProgress) //breakdown previous game
             {
-                yield return BreakdownPreviousGame();
-            }
-            else
-            {
-                yield return StartCoroutine(
-                uiManager.OpenOverlayAlert("WE CAN REBUILD")
-                );
+                enemy.Disable();
+                ClearupPool.ClearUp();
+                scenery.ClearScenery();
+                //are there other things that need explicit resetting?
             }
 
-            uiManager.HideMenu();
-            uiManager.HideGameplayUI();
+            gameUI.HideGameplayUI();
 
             //pass in the level data for this level
             currentWaveIndex = 0;
@@ -116,58 +134,34 @@ namespace BP.MissileCommand
             //set starting stats
             GameStats.StartNewGame(CurrentWave);
 
-            //deploy stuff controllers - first level only
             scenery.CreateScenery(masterAsset.EnvironmentPrefab);
-
-            //tell App we are ready to reveal
-            MetaState.SetAppState(AppState.Gameplay);
-            MouseInput.SetInputMode(MouseInputMode.Gameplay);
-
-            //player setup
             player.NewGameStarted();
-            //TryCreateBase(masterAsset.BaseSettings, masterAsset.BasesRegister);
-            //baseBuilder.PrepareNewBase();
 
             //enemy structures
             TryCreateEnemy(masterAsset);
             enemy.PrepareWave(CurrentWave);
 
             //activate hud
-            uiManager.ShowGameplayUI();
-
+            gameUI.ShowGameplayUI();
+            
             //reveal
             yield return new WaitForSecondsRealtime(1f);
-            yield return StartCoroutine(uiManager.CloseOverlayAlert());
+            yield return CloseOverlay();
             yield return new WaitForSecondsRealtime(0.5f);
 
             //trigger gameplay start
-            EnablePlay();
+            EnablePlay(); //includes gameplay input
         }
 
-        private IEnumerator BreakdownPreviousGame()
+        private Coroutine OpenOverlay(string text)
         {
-            //tell App we are loading
-            MetaState.SetAppState(AppState.Loading);
+            return StartCoroutine(
+                gameUI.OpenOverlayAlert(text));
+        }
 
-            PlayerInputRouter.DisableFiring();
-            enemy.Disable();
-
-            yield return StartCoroutine(
-                uiManager.OpenOverlayAlert("THIS TIME PERHAPS...")
-                );
-
-            MouseInput.SetInputMode(MouseInputMode.UI);
-            uiManager.HideMenu();
-            uiManager.HideGameplayUI();
-
-            //clear up all projectiles/fx/etc
-            ClearupPool.ClearUp();
-
-            //clear scenery
-            scenery.ClearScenery();
-
-            //base automatically cleans itself up
-
+        private Coroutine CloseOverlay()
+        {
+            return StartCoroutine(gameUI.CloseOverlayAlert());
         }
 
         private void TryCreateEnemy(MasterAsset master)
@@ -189,56 +183,59 @@ namespace BP.MissileCommand
         #endregion
 
         #region play/stop/pause
-        public void EnablePlay()
+        private void SetUIInputMode()
         {
-            Time.timeScale = 1f;
-            uiManager.ShowGameplayUI();
-            MetaState.SetLevelState(LevelState.Playing);
-            OnLevelStateChanged?.Invoke(LevelState.Playing);
-            MetaState.SetHasLiveGame(true);
-            MouseInput.SetInputMode(MouseInputMode.Gameplay);
-            PlayerInputRouter.EnableFiring();
-            enemy.Enable();
-            isPaused = false;
+            Input.DisableFiring();
+            App.Input.SetUIMode();
         }
 
-        public void Pause()
+        private void SetGameplayInputMode()
         {
-            PlayerInputRouter.DisableFiring();
-            MouseInput.SetInputMode(MouseInputMode.UI);
-            isPaused = true;
-            StartCoroutine(PauseSequence());            
+            App.Input.SetGameplayMode();
+            Input.EnableFiring();
         }
+
+        public void EnablePlay()
+        {
+            App.UnpauseSystem();
+            gameUI.ShowGameplayUI();
+            state = GameplayState.Playing;
+            OnLevelStateChanged?.Invoke(state);
+            SetGameInProgress(true);
+            SetGameplayInputMode();
+            enemy.Enable();
+        }
+
+        public override void PauseGame() => StartCoroutine(PauseSequence());
 
         private IEnumerator PauseSequence()
         {
-            Time.timeScale = 0f;
-            uiManager.HideGameplayUI();
+            enemy.Disable();
+            App.PauseSystem();
+            App.ShowPauseMenu();
+            SetUIInputMode();
+            gameUI.HideGameplayUI();
             yield return new WaitForSecondsRealtime(0.2f);
-            uiManager.ShowMenu();
+            App.appUI.ShowMenu();
         }
 
-        public void Continue()
-        {
-            StartCoroutine(ContinueSequence());
-        }
-
+        public override void ContinueGame() => StartCoroutine(ContinueSequence());
+        
         private IEnumerator ContinueSequence()
         {
-            uiManager.ShowGameplayUI();
-            uiManager.HideMenu();
+            gameUI.ShowGameplayUI();
+            App.CloseMenuForGameplay();
             yield return new WaitForSecondsRealtime(0.2f);
-            MouseInput.SetInputMode(MouseInputMode.Gameplay);
-            PlayerInputRouter.EnableFiring();
-            Time.timeScale = 1f;
-            isPaused = false;
+            App.UnpauseSystem();
+            SetGameplayInputMode();
+            enemy.Enable();
         }
         #endregion
 
         #region new wave
         public void StartNewWave()
         {
-            MetaState.SetLevelState(LevelState.SettingUp);
+            MetaState.SetLevelState(GameplayState.SettingUp);
 
             currentWaveIndex++;
             CurrentWave = waveFactory.CreateWaveData(currentWaveIndex);
@@ -252,7 +249,7 @@ namespace BP.MissileCommand
             enemy.PrepareWave(CurrentWave);
 
             //trigger gameplay start
-            StartCoroutine(uiManager.OpenNextWave(currentWaveIndex,EnablePlay));
+            StartCoroutine(gameUI.OpenNextWave(currentWaveIndex,EnablePlay));
         }
 
         
@@ -261,10 +258,10 @@ namespace BP.MissileCommand
         #region wave completion
         public void OnWaveCompleted()
         {
-            PlayerInputRouter.DisableFiring();
+            Input.DisableFiring();
             enemy.Disable();
-            MetaState.SetLevelState(LevelState.Completing);
-            OnLevelStateChanged?.Invoke(LevelState.Completing);
+            MetaState.SetLevelState(GameplayState.Completing);
+            OnLevelStateChanged?.Invoke(GameplayState.Completing);
 
             var result = WaveResultFactory.CreateWaveResult(
                 CurrentWave,
@@ -277,11 +274,11 @@ namespace BP.MissileCommand
         private IEnumerator WaveCompleteSequence(WaveResult result)
         {
 
-            MouseInput.SetInputMode(MouseInputMode.UI);
+            App.Input.SetInputMode(MouseInputMode.UI);
 
             //show and do wrap up
             var start = DOTween.Sequence();                
-            start.Append(uiManager.GetEndWaveSequenceStart(result));
+            start.Append(gameUI.GetEndWaveSequenceStart(result));
             start.AppendInterval(1f);
             yield return start.WaitForCompletion();
 
@@ -301,7 +298,7 @@ namespace BP.MissileCommand
         {
             //close wrap up
             var close = DOTween.Sequence();
-            close.Append(uiManager.GetEndWaveSequenceFinish());
+            close.Append(gameUI.GetEndWaveSequenceFinish());
             yield return close.WaitForCompletion();
 
             //prepare upgrade offer
@@ -310,7 +307,7 @@ namespace BP.MissileCommand
 
             //show upgrader
             var start = DOTween.Sequence();
-            start.Append(uiManager.GetUpgradeSequenceStart(offer));
+            start.Append(gameUI.GetUpgradeSequenceStart(offer));
             start.AppendInterval(1f);
             yield return start.WaitForCompletion();
 
@@ -355,11 +352,11 @@ namespace BP.MissileCommand
         private IEnumerator GameOverSequence(string msg)
         {
             Time.timeScale = 0f;
-            PlayerInputRouter.DisableFiring();
+            Input.DisableFiring();
             enemy.Disable();
 
             yield return StartCoroutine(
-                uiManager.OpenOverlayAlert(msg)
+                gameUI.OpenOverlayAlert(msg)
                 );
 
             MetaState.SetHasLiveGame(false);
@@ -372,12 +369,12 @@ namespace BP.MissileCommand
             //clear scenery
             scenery.ClearScenery();
 
-            MouseInput.SetInputMode(MouseInputMode.UI);
-            uiManager.ShowMenu();
-            uiManager.HideGameplayUI();
+            App.Input.SetInputMode(MouseInputMode.UI);
+            App.appUI.ShowMenu();
+            gameUI.HideGameplayUI();
 
             yield return new WaitForSecondsRealtime(1f);
-            yield return StartCoroutine(uiManager.CloseOverlayAlert());
+            yield return StartCoroutine(gameUI.CloseOverlayAlert());
         }
         #endregion
 

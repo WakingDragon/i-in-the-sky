@@ -7,7 +7,7 @@ namespace BP.MissileCommand
     /// Playing = game is active. stays on Playing during Pause
     /// Completing = amass scores, calculate infection changes, etc. Win/Lose are special cases of this phase.
     /// </summary>
-    public enum LevelState
+    public enum GameplayState
     {
         Dormant,
         SettingUp,
