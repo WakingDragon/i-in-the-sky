@@ -17,7 +17,8 @@ namespace BP.MissileCommand
         public static event Action SettingsClicked;
         public static event Action SettingsDoneClicked;
         public static event Action ContinueGameClicked;
-        public static event Action NextWaveClicked;
+        public static event Action EndWaveContinueBtnClicked;
+        public static event Action<UpgradeData> UpgradeSelected;
 
         private static bool canFire = true;
 
@@ -57,9 +58,15 @@ namespace BP.MissileCommand
             ContinueGameClicked?.Invoke();
         }
 
-        public static void RequestNextWave()
+        public static void GoToUpgradesBtnClicked()
         {
-            NextWaveClicked?.Invoke();
+            EndWaveContinueBtnClicked?.Invoke();
+        }
+
+        public static void UpgradeOptionSelected(UpgradeData choice)
+        {
+            MSDebug.LogConsole($"Selected upgrade:{choice.Name}");
+            //UpgradeSelected?.Invoke(choice);
         }
     }
 }

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 468897077891267272}
   - component: {fileID: 2877649769164597568}
-  - component: {fileID: 338435897973436009}
   m_Layer: 0
   m_Name: App
   m_TagString: Untagged
@@ -47,15 +46,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MissileCommandGM
   masterAsset: {fileID: 11400000, guid: 94f38540d00905b47aa193f911241954, type: 2}
   ui: {fileID: 0}
---- !u!114 &338435897973436009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779142304273252640}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a79ed4b3dfc75804a9c11aa425e7810b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.GameControl

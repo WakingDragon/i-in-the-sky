@@ -15,12 +15,14 @@ namespace BP.Juice.FloatingTextVFX
         private RectTransform rect;
         private Tween tween;
         private Vector2 startPos;
+        private Gradient gradient;
 
         #region lifecycle
         public void Initialise(FloatingText parent, FloatingTextSettings settings)
         {
             this.parent = parent;
             this.settings = settings;
+            gradient = settings.ColOverLifetime;
             rect = GetComponent<RectTransform>();
             gameObject.SetActive(false);
         }
@@ -35,8 +37,14 @@ namespace BP.Juice.FloatingTextVFX
         #region prepare methods
         public void Prepare(string text, Vector2 startPos)
         {
+            Prepare(text, startPos, settings.ColOverLifetime);
+        }
+
+        public void Prepare(string text, Vector2 startPos, Gradient col)
+        {
             tmpText.text = text;
             this.startPos = startPos;
+            gradient = col;
             rect.anchoredPosition = startPos;
             gameObject.SetActive(false);
         }
@@ -49,7 +57,7 @@ namespace BP.Juice.FloatingTextVFX
 
             void ApplyFrame(float t)
             {
-                tmpText.color = settings.ColOverLifetime.Evaluate(t);
+                tmpText.color = gradient.Evaluate(t);
                 rect.localScale = Vector3.one * 
                     (settings.StartSize * settings.SizeOverLifetime.Evaluate(t));
 
@@ -73,7 +81,19 @@ namespace BP.Juice.FloatingTextVFX
 
         private float GetDirection(Vector2 pos)
         {
-            return pos.x > settings.ScreenWidth * 0.5f ? -1f : 1f;
+            //return pos.x > settings.ScreenWidth * 0.5f ? -1f : 1f;
+            switch (settings.FloatDir)
+            {
+                case FloatDirection.Left:
+                    return -1f;
+
+                case FloatDirection.Right:
+                    return 1f;
+
+                default:
+                    return pos.x > 0f ? -1f : 1f;
+            }
+            
         }
         #endregion
 

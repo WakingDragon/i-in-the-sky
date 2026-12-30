@@ -6,7 +6,7 @@
             <ui:Label text="TALLY" name="tallyTitle" class="purgeText" style="margin-top: 20px;"/>
             <ui:VisualElement name="tallieWrapper" picking-mode="Ignore" style="flex-grow: 1; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; flex-direction: row;">
                 <ui:VisualElement name="missileTallyBox" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-                    <ui:Image source="project://database/Assets/MissileCommand/Textures/missile.png?fileID=21300000&amp;guid=4c05c7f933fba48408b5575b3595c161&amp;type=3#missile" name="missileIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/HUD/missile.png?fileID=21300000&amp;guid=4c05c7f933fba48408b5575b3595c161&amp;type=3#missile" name="missileIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
                     <ui:VisualElement picking-mode="Ignore" name="tallyTextBox" class="tallyTextWrapper">
                         <ui:Label text="## / ##" name="missilesIntercepted" picking-mode="Ignore" class="purgeText tallyText1"/>
                         <ui:Label text="####### PTS" name="missileScore" picking-mode="Ignore" class="purgeText tallyText1"/>
@@ -14,7 +14,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="bombTallyBox" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-                    <ui:Image source="project://database/Assets/MissileCommand/Textures/bomb.png?fileID=21300000&amp;guid=ed7bcecf741f7db43a2035c7b93922d0&amp;type=3#bomb" name="bombIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/HUD/bomb.png?fileID=21300000&amp;guid=ed7bcecf741f7db43a2035c7b93922d0&amp;type=3#bomb" name="bombIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
                     <ui:VisualElement picking-mode="Ignore" name="tallyTextBox" class="tallyTextWrapper">
                         <ui:Label text="## / ##" name="bombsIntercepted" picking-mode="Ignore" class="purgeText tallyText1"/>
                         <ui:Label text="####### PTS" name="bombScore" picking-mode="Ignore" class="purgeText tallyText1"/>
@@ -22,7 +22,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="minionTallyBox" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-                    <ui:Image source="project://database/Assets/MissileCommand/Textures/satellite.png?fileID=21300000&amp;guid=d08c1b7572844ef418c3e19e25baeb79&amp;type=3#satellite" name="minionIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/HUD/satellite.png?fileID=21300000&amp;guid=d08c1b7572844ef418c3e19e25baeb79&amp;type=3#satellite" name="minionIcon" tint-color="rgb(255, 0, 0)" class="tallyIocn"/>
                     <ui:VisualElement picking-mode="Ignore" name="tallyTextBox" class="tallyTextWrapper">
                         <ui:Label text="## / ##" name="minionsIntercepted" picking-mode="Ignore" class="purgeText tallyText1"/>
                         <ui:Label text="####### PTS" name="minionScore" picking-mode="Ignore" class="purgeText tallyText1"/>
@@ -33,7 +33,7 @@
             <ui:Label text="DEFENSIVE BONUSES" name="bonusTitle" class="purgeText" style="margin-top: 4px; border-top-color: rgb(93, 44, 92); border-top-width: 2px; padding-left: 2px; margin-right: 2px; padding-top: 20px; width: 60%; align-self: center;"/>
             <ui:VisualElement name="bonusWrapper" picking-mode="Ignore" style="flex-grow: 1; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; flex-direction: row;">
                 <ui:VisualElement name="ammoBonusBox" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-                    <ui:Image source="project://database/Assets/MissileCommand/Textures/ammo.png?fileID=21300000&amp;guid=34516be9929736f4e9ae3216226047f9&amp;type=3#ammo" name="ammoIcon" tint-color="rgb(0, 255, 255)" class="tallyIocn"/>
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/HUD/ammo.png?fileID=21300000&amp;guid=34516be9929736f4e9ae3216226047f9&amp;type=3#ammo" name="ammoIcon" tint-color="rgb(0, 255, 255)" class="tallyIocn"/>
                     <ui:VisualElement picking-mode="Ignore" name="tallyTextBox" class="tallyTextWrapper">
                         <ui:Label text="REMAINING AMMO" name="ammoTitle" picking-mode="Ignore" class="purgeText tallyText1"/>
                         <ui:Label text="X ##" name="ammoAmt" picking-mode="Ignore" class="purgeText tallyText1"/>
@@ -41,7 +41,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="baseBonusBox" picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-                    <ui:Image source="project://database/Assets/MissileCommand/Textures/lifepod.png?fileID=21300000&amp;guid=323cb6e834f13af43a981242546f89a7&amp;type=3#lifepod" name="baseIcon" tint-color="rgb(0, 255, 255)" class="tallyIocn"/>
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/HUD/lifepod.png?fileID=21300000&amp;guid=323cb6e834f13af43a981242546f89a7&amp;type=3#lifepod" name="baseIcon" tint-color="rgb(0, 255, 255)" class="tallyIocn"/>
                     <ui:VisualElement picking-mode="Ignore" name="tallyTextBox" class="tallyTextWrapper">
                         <ui:Label text="INTACT LIFE PODS" name="baseTitle" picking-mode="Ignore" class="purgeText tallyText1"/>
                         <ui:Label text="X ##" name="basesAmt" picking-mode="Ignore" class="purgeText tallyText1"/>
@@ -59,8 +59,8 @@
                     <ui:Label text="88888888" name="scoreTotal" class="purgeText" style="margin-left: 30px; font-size: 64px; color: rgb(255, 255, 0);"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="nextWaveBtnWrapper" picking-mode="Ignore" style="flex-grow: 1; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; flex-direction: row; width: 90%; align-content: flex-start; align-items: center; justify-content: center; align-self: center; margin-top: 30px;">
-                <ui:Button text="NEXT WAVE" name="nextWaveBtn" class="brightMenuBtn menuBtn" style="align-self: center; flex-grow: 1;"/>
+            <ui:VisualElement name="waveContinueBtnWrapper" picking-mode="Ignore" style="flex-grow: 1; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; flex-direction: row; width: 90%; align-content: flex-start; align-items: center; justify-content: center; align-self: center; margin-top: 30px;">
+                <ui:Button text="CONTINUE" name="waveContinueBtn" class="brightMenuBtn menuBtn" style="align-self: center; flex-grow: 1;"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

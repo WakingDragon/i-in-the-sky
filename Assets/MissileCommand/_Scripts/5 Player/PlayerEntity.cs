@@ -9,7 +9,7 @@ namespace BP.MissileCommand
     /// </summary>
     public class PlayerEntity
     {
-        public BaseBuilder builder { get; private set; }
+        public BaseBuilder Builder { get; private set; }
         private BaseTargetsRegister register;
         private BaseSettings baseSettings;
         private PlayerAmmoCount ammoCount;
@@ -31,11 +31,11 @@ namespace BP.MissileCommand
             BaseSettings newBaseSettings,
             BaseTargetsRegister newBasesRegister)
         {
-            if(builder == null)
+            if(Builder == null)
             {
-                builder = Pooler.Acquire<BaseBuilder>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
-                builder.gameObject.name = "Base";
-                builder.Initialise(newBaseSettings, newBasesRegister);
+                Builder = Pooler.Acquire<BaseBuilder>(newBaseSettings.BaseManagerPrefab.gameObject, Vector3.zero, Quaternion.identity, null);
+                Builder.gameObject.name = "Base";
+                Builder.Initialise(newBaseSettings, newBasesRegister);
             }
         }
 
@@ -48,7 +48,7 @@ namespace BP.MissileCommand
         #region base creation
         public void NewGameStarted()
         {
-            liveBasesList = builder.PrepareNewBase();
+            liveBasesList = Builder.PrepareNewBase();
         }
 
         #endregion
@@ -56,7 +56,7 @@ namespace BP.MissileCommand
         public void PrepareForNewWave(WaveData newWave)
         {
             
-            builder.RebuildTowersForNextWave();
+            Builder.RebuildTowersForNextWave();
         }
 
 
@@ -82,7 +82,7 @@ namespace BP.MissileCommand
 
         public void CalculateRemainingLifePods(WaveResult result)
         {
-            var podsLeft = builder.CalculateRemainingLifePods();
+            var podsLeft = Builder.CalculateRemainingLifePods();
             result.RemainingLifePods = podsLeft;
         }
         #endregion

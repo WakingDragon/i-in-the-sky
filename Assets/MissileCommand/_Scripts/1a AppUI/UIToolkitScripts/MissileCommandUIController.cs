@@ -36,6 +36,7 @@ namespace BP.MissileCommand
         [SerializeField] private HUDPanel hudPanel;
         [SerializeField] private InterstitialPanel blockingAlert; //just text on dark background
         [SerializeField] private InterstitialPanel inGameAlert; //text on transparent background
+        [SerializeField] private UpgradePanel upgrades; 
 
         private List<UIToolkitPanel> panels = new();
 
@@ -59,6 +60,8 @@ namespace BP.MissileCommand
             RegisterPanel(waveEndPanel);
             waveEndPanel.InjectUIAudioStuff(audioStuff);
             RegisterPanel(inGameAlert);
+            RegisterPanel(upgrades);
+            upgrades.InjectUIAudioStuff(audioStuff);
 
             yield return null;
 
@@ -70,6 +73,7 @@ namespace BP.MissileCommand
             hudPanel.Toggle(false);
             waveEndPanel.Toggle(false);
             inGameAlert.Toggle(false);
+            upgrades.Toggle(false);
 
             //register for settings clicks
             PlayerInputRouter.SettingsClicked += ShowSettings;
@@ -87,14 +91,6 @@ namespace BP.MissileCommand
             panel.gameObject.SetActive(true);
             panels.Add(panel);
             panel.Initialise();
-        }
-
-        private void ToggleAllPanels(UIToolkitPanel onPanel = null)
-        {
-            foreach (var panel in panels)
-            {
-                panel.Toggle(panel == onPanel);
-            }
         }
         #endregion
 
@@ -231,6 +227,17 @@ namespace BP.MissileCommand
             var s = DOTween.Sequence();
             s.Append(waveEndPanel.HideSequence());
             s.AppendCallback(() => waveEndPanel.Toggle(false));
+            return s;
+        }
+
+        public Sequence GetUpgradeSequenceStart(UpgradeOffer offer)
+        {
+            upgrades.InjectUpgradeOffer(offer);
+            upgrades.Toggle(true);
+            HideGameplayUI();
+
+            var s = DOTween.Sequence();
+            //s.Append(upgrades.ShowSequence());
             return s;
         }
         #endregion

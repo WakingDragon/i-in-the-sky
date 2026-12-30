@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace BP.Juice
 {
+    public enum FloatDirection { Left, Right, Center }
+
     /// <summary>
     /// General settings for floating text function
     /// Can be set by any external thing.
@@ -24,6 +26,9 @@ namespace BP.Juice
         public Gradient ColOverLifetime { get; private set; }
 
         [field: Header("x movement")]
+        [field: SerializeField]
+        public FloatDirection FloatDir { get; private set; } = FloatDirection.Center;
+
         [field: SerializeField]
         public float Drift { get; private set; } = 18f;
 

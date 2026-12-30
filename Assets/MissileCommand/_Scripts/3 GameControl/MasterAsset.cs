@@ -24,5 +24,9 @@ namespace BP.MissileCommand
 
         [field: SerializeField]
         public Levels LevelsList { get; private set; }
+
+        [field: Header("Misc anim stuff")]
+        [field: SerializeField]
+        public Gradient RegenFloatTextGradient { get; private set; }
     }
 }

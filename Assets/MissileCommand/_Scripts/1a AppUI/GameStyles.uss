@@ -10,13 +10,13 @@
 
 .splashFont {
     color: rgb(255, 255, 255);
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
     font-size: 180px;
     -unity-text-align: middle-center;
 }
 
 .purgeText {
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
     color: rgb(148, 191, 197);
     font-size: 32px;
     -unity-paragraph-spacing: 50px;
@@ -27,7 +27,7 @@
 
 .brightMenuBtn {
     height: 100px;
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
     font-size: 64px;
     background-color: rgb(0, 255, 255);
     border-left-color: rgb(255, 0, 255);
@@ -53,7 +53,7 @@
 
 .menuBtn {
     height: 100px;
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
     font-size: 64px;
     border-left-color: rgb(0, 145, 145);
     border-right-color: rgb(0, 145, 145);
@@ -113,7 +113,7 @@
     -unity-text-outline-color: rgb(255, 255, 255);
     -unity-text-outline-width: 0;
     text-shadow: 0 0 30px rgb(192, 0, 192);
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/AGENCYR%20SDF.asset?fileID=11400000&guid=a9b67fd8322ebc84886750ce8f49e8cf&type=2#AGENCYR SDF");
     align-self: center;
 }
 
@@ -160,7 +160,7 @@
     font-size: 46px;
     padding-top: 0;
     margin-top: 0;
-    -unity-font-definition: url("project://database/Assets/MissileCommand/UIToolkit/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
+    -unity-font-definition: url("project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/GIL_____%20SDF.asset?fileID=11400000&guid=20d5411d860da1f49bae5312a6bab719&type=2#GIL_____ SDF");
     color: rgb(255, 255, 255);
 }
 
@@ -188,4 +188,74 @@
     margin-right: 20px;
     margin-bottom: 20px;
     margin-left: 20px;
+}
+
+.window-border {
+    border-left-color: rgb(0, 145, 145);
+    border-right-color: rgb(0, 145, 145);
+    border-top-color: rgb(0, 145, 145);
+    border-bottom-color: rgb(0, 145, 145);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.upgrade-btn {
+    background-color: rgba(0, 0, 0, 0);
+    flex-direction: column;
+    box-shadow: 0 0 15.8px 0 rgb(0, 116, 255);
+    width: auto;
+    margin-top: 0%;
+    margin-right: 2.5%;
+    margin-bottom: 0%;
+    margin-left: 2.5%;
+    padding-top: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px;
+    padding-left: 30px;
+    min-width: 30%;
+    max-width: 40%;
+}
+
+.upgrade-btn:hover {
+    background-color: rgba(255, 0, 255, 255);
+    color: rgb(0, 0, 0);
+    box-shadow: 0 0 15.8px 0 rgb(255, 0, 255);
+}
+
+.upgrade-btn:active {
+    background-color: rgba(0, 0, 0, 0);
+    box-shadow: 0 0 15.8px 0 rgb(255, 0, 255);
+}
+
+.upgrade-icon {
+    aspect-ratio: 1;
+    width: auto;
+    align-self: center;
+    min-width: 30%;
+    min-height: 30%;
+    max-height: 50%;
+}
+
+.upgrade-btn-description-text {
+    white-space: normal;
+    font-size: 26px;
+}
+
+.upgrade-btn-bonus-text {
+    color: rgb(0, 255, 0);
+}
+
+.upgrade-btn-bonus-text {
+    display: flex;
+    color: rgb(215, 215, 177);
+}
+
+.upgrade-btn-regen-text {
+    color: rgb(0, 255, 35);
 }

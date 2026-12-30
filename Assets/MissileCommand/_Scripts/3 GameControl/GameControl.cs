@@ -9,6 +9,7 @@ namespace BP.MissileCommand
 {
     public class GameControl : MonoBehaviour
     {
+        public static GameControl Instance { get; private set; }
         private int currentWaveIndex = 0;
         private WaveDataFactory waveFactory;
         public WaveData CurrentWave { get; private set; }
@@ -18,9 +19,23 @@ namespace BP.MissileCommand
         private MasterAsset masterAsset;
         private MissileCommandUIController uiManager;
         private PlayerEntity player;
+        private Upgrader upgrader;
         private bool isPaused = false; //only for gameplay
 
         #region lifecycle
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            else
+            {
+                Instance = this;
+            }
+        }
+
         public void Initialise(
             MasterAsset master,
             MissileCommandUIController ui
@@ -45,7 +60,10 @@ namespace BP.MissileCommand
 
             PlayerInputRouter.PauseClicked += Pause;
             PlayerInputRouter.ContinueGameClicked += Continue;
-            PlayerInputRouter.NextWaveClicked += NextWaveButtonClicked;
+            PlayerInputRouter.EndWaveContinueBtnClicked += EndWaveContinueBtnClicked;
+
+            upgrader = GetComponent<Upgrader>();
+            GameStats.Initialise(masterAsset.RegenFloatTextGradient); //manages score, infection, player ammo
         }
 
         private void Update()
@@ -61,7 +79,7 @@ namespace BP.MissileCommand
             player = null;
             PlayerInputRouter.PauseClicked -= Pause;
             PlayerInputRouter.ContinueGameClicked -= Continue;
-            PlayerInputRouter.NextWaveClicked -= NextWaveButtonClicked;
+            PlayerInputRouter.EndWaveContinueBtnClicked -= EndWaveContinueBtnClicked;
 
             GlobalLauncher.Shutdown();
         }
@@ -273,18 +291,41 @@ namespace BP.MissileCommand
         }
 
 
-        //close the panel and gets set for next wave
-        private void NextWaveButtonClicked()
+        //close the panel and gets set for upgrades
+        private void EndWaveContinueBtnClicked()
         {
-            StartCoroutine(TriggerNextWave());
+            StartCoroutine(TriggerUpgrades());
         }
 
-        private IEnumerator TriggerNextWave()
+        private IEnumerator TriggerUpgrades()
         {
             //close wrap up
             var close = DOTween.Sequence();
             close.Append(uiManager.GetEndWaveSequenceFinish());
             yield return close.WaitForCompletion();
+
+            //prepare upgrade offer
+            var inclBaseRepair = player.Builder.DoAnyPodsNeedRepair();
+            var offer = upgrader.PrepareOffer(currentWaveIndex, inclBaseRepair);
+
+            //show upgrader
+            var start = DOTween.Sequence();
+            start.Append(uiManager.GetUpgradeSequenceStart(offer));
+            start.AppendInterval(1f);
+            yield return start.WaitForCompletion();
+
+        }
+
+        private void UpgradeSelected()
+        {
+            StartCoroutine(ImplementUpgradesAndTriggerNewWave());
+        }
+
+        private IEnumerator ImplementUpgradesAndTriggerNewWave()
+        {
+            //close menus, await anims
+            
+            yield return null;
 
             StartNewWave();
         }

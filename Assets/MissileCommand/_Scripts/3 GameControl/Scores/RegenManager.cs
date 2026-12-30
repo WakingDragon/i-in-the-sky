@@ -11,8 +11,11 @@ namespace BP.MissileCommand
     /// </summary>
     public class RegenManager
     {
+        private float regenTarget = 1000f;
+        private Gradient floatTextGradient;
+
         //tick
-        private readonly float tickInterval = 1f; //interval redoing the calcs ~5f is right during gameplay
+        private readonly float tickInterval = 5f; //interval redoing the calcs ~5f is right during gameplay
         private float tickTimer = 0f;
 
         //regenerators
@@ -21,7 +24,6 @@ namespace BP.MissileCommand
         public event Action<float> OnRegenPerSecChanged;
 
         //regen progress
-        private float regenTarget = 1000f;
         public float TotalRegen { get; private set; } = 0f;
         public float RegenProgress => TotalRegen / regenTarget;
         public bool RegenComplete => RegenProgress >= 1f;
@@ -38,10 +40,11 @@ namespace BP.MissileCommand
         public event Action<float> OnPurgeChanged; //transmits the percentage of purge accomplished
 
         #region lifecycle
-        public void Initialise()
+        public void Initialise(Gradient gradient)
         {
             AmmoEventBus.OnAmmoTerminated += OnProjectileIntercepted;
             tickTimer = tickInterval;
+            floatTextGradient = gradient;
         }
 
         public void Shutdown()
@@ -76,8 +79,9 @@ namespace BP.MissileCommand
 
             tickTimer = tickInterval;
 
-            var regenThisInterval = totalRegenPerSec * tickInterval;
-            ProcessRegenIncrement(regenThisInterval);            
+            TickRegenerators();
+            //var regenThisInterval = totalRegenPerSec * tickInterval;
+            //ProcessRegenIncrement(regenThisInterval);            
         }
         #endregion
 
@@ -114,6 +118,24 @@ namespace BP.MissileCommand
         #endregion
 
         #region regen logging
+        private void TickRegenerators()
+        {
+            float regenThisCycle = 0f;
+
+            foreach (var regen in regenerators)
+            {
+                if (regen != null && regen.IsRegenerating)
+                {
+                    var contribution = regen.RegenPerSec * tickInterval;
+                    regenThisCycle += contribution;
+                    Vector3 pos = regen.Position + Vector3.up * 5f;
+                    DoFloatingText(contribution, pos);
+                }
+            }
+
+            ProcessRegenIncrement(regenThisCycle);
+        }
+
         private void OnProjectileIntercepted(TerminationContext ctx)
         {
             
@@ -145,11 +167,8 @@ namespace BP.MissileCommand
 
         private void ProcessRegenIncrement(float regenIncr)
         {
-            MSDebug.LogConsole($"+{regenIncr} regen ");
-
             TotalRegen += regenIncr;
             OnRegenProgressChanged?.Invoke(Mathf.Clamp01(RegenProgress));
-
 
             if (TotalRegen >= regenTarget)
             {
@@ -163,7 +182,10 @@ namespace BP.MissileCommand
 
             //juice
             if (FloatingText.Instance != null)
-                FloatingText.Instance.Play($"+{regenIncr}", pos);
+                FloatingText.Instance.Play(
+                    $"+{regenIncr}", 
+                    pos, 
+                    floatTextGradient);
         }
 
         private void SetPurgeProgress(int change)

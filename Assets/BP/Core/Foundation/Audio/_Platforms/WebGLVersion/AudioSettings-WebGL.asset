@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BP.Core.Foundation.Audio.WebGLInitialiser
   <Platform>k__BackingField: 0
   <MaxAudioSources>k__BackingField: 32
+  <DefaultSoundtrackLevel>k__BackingField: 0.5
   <Mixer>k__BackingField: {fileID: 24100000, guid: ed32f00921de3974ca419805c8289931, type: 2}
   <ChannelSettings>k__BackingField:
   - key: 0

@@ -13,6 +13,7 @@ namespace BP.MissileCommand
         public float Shield { get; private set; }
         public float RegenPerSec;
         public bool IsRegenerating => Health > 0f;
+        public bool NeedsRepair => RepairRequired();
 
         public event Action<float> OnShieldChanged;
 
@@ -33,6 +34,13 @@ namespace BP.MissileCommand
                 return BaseHealthState.Unshielded;
             }
             return BaseHealthState.Ruined;
+        }
+
+        private bool RepairRequired()
+        {
+            if (Type != BaseType.LifePod) return false;
+            if (Shield < 200f) return true;
+            return false;
         }
 
     }

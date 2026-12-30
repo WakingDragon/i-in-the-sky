@@ -26,7 +26,7 @@ namespace BP.MissileCommand
             MouseInput.Initialise();
             MouseInput.SetInputMode(MouseInputMode.UI);
 
-            GameStats.Initialise(); //manages score, infection, player ammo
+            //GameStats.Initialise(); //manages score, infection, player ammo
             Pooler.InitialisePool();
             
             UI.Initialize(); //init after gamestats for reg observers            

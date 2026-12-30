@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace BP.MissileCommand
 {
@@ -9,13 +10,13 @@ namespace BP.MissileCommand
         public static ScoreManager Score { get; private set; }
 
         #region lifecycle
-        public static void Initialise()
+        public static void Initialise(Gradient regenFloatTextCol)
         {
             PlayerAmmo = new PlayerAmmoCount();
             Regen = new RegenManager();
             Score = new ScoreManager();
 
-            Regen.Initialise();
+            Regen.Initialise(regenFloatTextCol);
             Score.Initialise();
         }
 

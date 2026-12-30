@@ -1,0 +1,28 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False" authoring-id="722755129">
+    <Style src="project://database/Assets/MissileCommand/_Scripts/1a%20AppUI/GameStyles.uss?fileID=7433441132597879392&amp;guid=36dc30d3a5b12d141845d80718e824f7&amp;type=3#GameStyles"/>
+    <ui:VisualElement picking-mode="Ignore" name="wrapper" class="fullscreenPanel" style="flex-grow: 1; justify-content: center; background-color: rgba(0, 0, 0, 0.306); z-index: 2;">
+        <ui:VisualElement picking-mode="Ignore" name="upgradeContainer" class="menuBgStyle" style="flex-grow: 0; width: auto; height: auto; border-left-color: rgb(0, 145, 145); border-right-color: rgb(0, 145, 145); border-top-color: rgb(0, 145, 145); border-bottom-color: rgb(0, 145, 145); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; border-bottom-left-radius: 20px; background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.784), rgba(30, 6, 29, 0.784)); margin-bottom: 50px; min-height: 40%; max-height: 70%; min-width: 60%; max-width: 80%;">
+            <ui:Label text="select an upgrade" name="title" picking-mode="Ignore" class="splashFont pageTitle"/>
+            <ui:VisualElement name="btnWrapper" picking-mode="Ignore" style="flex-grow: 1; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; flex-direction: row; justify-content: center; align-content: center;">
+                <ui:Button name="option1Btn" class="window-border upgrade-btn">
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/Naturals/shroom.png?fileID=21300000&amp;guid=2e3988957a1e5d8499668c4f5b181855&amp;type=3#shroom" name="icon1" tint-color="rgb(0, 255, 20)" picking-mode="Ignore" class="upgrade-icon"/>
+                    <ui:VisualElement picking-mode="Ignore" name="" style="width: 100%;">
+                        <ui:Label text="MUSHROOM" name="title1" picking-mode="Ignore" class="purgeText"/>
+                        <ui:Label text="POWERFUL ECOSYSTEM ENGINEERS" name="descrip1" picking-mode="Ignore" class="purgeText upgrade-btn-description-text"/>
+                        <ui:Label text="+ ### per sec" name="regenScore1" picking-mode="Ignore" class="purgeText upgrade-btn-regen-text"/>
+                        <ui:Label text="BONUS +0.2/s IF ALL PODS ARE ACTIVE" name="bonus1" picking-mode="Ignore" class="purgeText upgrade-btn-description-text upgrade-btn-bonus-text"/>
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="option2Btn" class="window-border upgrade-btn">
+                    <ui:Image source="project://database/Assets/MissileCommand/Textures/Naturals/shroom.png?fileID=21300000&amp;guid=2e3988957a1e5d8499668c4f5b181855&amp;type=3#shroom" name="icon2" tint-color="rgb(0, 255, 20)" picking-mode="Ignore" class="upgrade-icon"/>
+                    <ui:VisualElement picking-mode="Ignore" name="" style="width: 100%;">
+                        <ui:Label text="MUSHROOM" name="title2" picking-mode="Ignore" class="purgeText"/>
+                        <ui:Label text="POWERFUL ECOSYSTEM ENGINEERS" name="descrip2" picking-mode="Ignore" class="purgeText upgrade-btn-description-text"/>
+                        <ui:Label text="+ ### per sec" name="regenScore2" picking-mode="Ignore" class="purgeText upgrade-btn-regen-text"/>
+                        <ui:Label text="BONUS +0.2/s IF ALL PODS ARE ACTIVE" name="bonus2" picking-mode="Ignore" class="purgeText upgrade-btn-description-text upgrade-btn-bonus-text"/>
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

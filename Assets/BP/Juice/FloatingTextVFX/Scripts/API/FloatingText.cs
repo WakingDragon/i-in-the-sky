@@ -36,12 +36,17 @@ namespace BP.Juice
             }
 
             rect = GetComponent<RectTransform>();
-            cam = Camera.main;
+            SetGlobalValues();
         }
 
         public void InjectSettings(FloatingTextSettings settings)
         {
             this.settings = settings;
+            SetGlobalValues();
+        }
+
+        private void SetGlobalValues()
+        {
             settings.SetScreenWidth(Screen.width);
             if (cam == null) cam = Camera.main;
         }
@@ -50,13 +55,15 @@ namespace BP.Juice
         #region callers
         public void Play(string text, Vector3 worldStartPos)
         {
+            Play(text, worldStartPos, settings.ColOverLifetime);
+        }
+
+        public void Play(string text, Vector3 worldStartPos, Gradient colOverLife)
+        {
             var fti = Acquire();
-            MSDebug.LogConsole($"worldPos:{worldStartPos}");
-            fti.Prepare(text, WorldToCameraPos(worldStartPos));
+            fti.Prepare(text, WorldToCameraPos(worldStartPos), colOverLife);
             fti.Play();
         }
-        #endregion
-
         private Vector2 WorldToCameraPos(Vector3 worldStartPos)
         {
             Vector2 screenPoint = cam.WorldToScreenPoint(worldStartPos);
@@ -64,6 +71,8 @@ namespace BP.Juice
                 rect, screenPoint, null, out Vector2 localPoint);
             return localPoint;
         }
+        #endregion
+
 
         #region instances and pool
         private FloatingTextItem Acquire()

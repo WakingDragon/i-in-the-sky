@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace BP.MissileCommand
 {
@@ -6,6 +7,8 @@ namespace BP.MissileCommand
     {
         bool IsRegenerating { get; }
         float RegenPerSec { get; }
+
+        Vector3 Position { get; }
     }
 }
 

@@ -12,6 +12,7 @@ namespace BP.MissileCommand
 
         public bool IsRegenerating => snapshot.IsRegenerating;
         public float RegenPerSec => snapshot.RegenPerSec;
+        public Vector3 Position => transform.position;
 
         #region lifecycle
         private void Awake()

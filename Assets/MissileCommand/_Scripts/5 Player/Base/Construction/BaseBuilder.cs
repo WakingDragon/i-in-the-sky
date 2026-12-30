@@ -135,6 +135,15 @@ namespace BP.MissileCommand
             }
             return surviving;
         }
+
+        public bool DoAnyPodsNeedRepair()
+        {
+            foreach(var snapshot in liveSnapshots)
+            {
+                if (snapshot.NeedsRepair) return true;
+            }
+            return false;
+        }
         #endregion
     }
 }

@@ -7,7 +7,7 @@ namespace BP.MissileCommand.UIToolkit
     public class WaveEndPanel : UIToolkitPanel
     {
         public VisualElement Wrapper { get; private set; }
-        private Button nextWaveBtn;
+        private Button waveContinueBtn;
         private Label title, score, purge;
         private TallyDisplay missileTally, bombTally, minionTally;
         private TallyDisplay ammoTally, baseTally;
@@ -16,9 +16,9 @@ namespace BP.MissileCommand.UIToolkit
         protected override void BindElements() 
         {
             Wrapper = Root.Q<VisualElement>("wrapper");
-            nextWaveBtn = Root.Q<Button>("nextWaveBtn");
+            waveContinueBtn = Root.Q<Button>("waveContinueBtn");
 
-            nextWaveBtn.clicked += () => PlayerInputRouter.RequestNextWave();
+            waveContinueBtn.clicked += () => PlayerInputRouter.GoToUpgradesBtnClicked();
 
             title = Root.Q<Label>("waveEndTitle");
             score = Root.Q<Label>("scoreTotal");
@@ -70,7 +70,7 @@ namespace BP.MissileCommand.UIToolkit
         public void InjectUIAudioStuff(UIAudioStuff stuff)
         {
             audioStuff = stuff;
-            audioStuff.RegisterBtn(nextWaveBtn);
+            audioStuff.RegisterBtn(waveContinueBtn);
         }
 
         //OnShow and OnHide suppressed in favour of using animated sequence providers below.
@@ -119,9 +119,8 @@ namespace BP.MissileCommand.UIToolkit
 
         public Sequence HideSequence()
         {
-            Debug.Log("HideSequence requested");
             var s = DOTween.Sequence();
-            s.AppendInterval(1f);
+            s.AppendInterval(0.2f);
             return s;
         }
     }
