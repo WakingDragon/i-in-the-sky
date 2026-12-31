@@ -7,7 +7,7 @@ namespace BP.MissileCommand
     [CreateAssetMenu(
         fileName = "New EcoData", 
         menuName = "BP/MissileCommand/Eco Item Data")]
-    public class EcodData : UpgradeData
+    public class EcoData : UpgradeData
     {
         [field: Header("eco item fields")]
         [field: SerializeField]

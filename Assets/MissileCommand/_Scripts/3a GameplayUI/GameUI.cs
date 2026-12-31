@@ -188,6 +188,11 @@ namespace BP.MissileCommand
             //s.Append(upgrades.ShowSequence());
             return s;
         }
+
+        public void CloseUpgradePanel()
+        {
+            upgrades.Toggle(false);
+        }
         #endregion
     }
 }

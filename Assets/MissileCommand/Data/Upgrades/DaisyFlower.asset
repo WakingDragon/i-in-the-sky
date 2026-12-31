@@ -20,6 +20,6 @@ MonoBehaviour:
   <BonusDescription>k__BackingField: BONUS! +0.1/s for each active lifepod!
   <IsStackable>k__BackingField: 1
   <MinimumWave>k__BackingField: 0
-  <EcoPrefab>k__BackingField: {fileID: 709160366007281505, guid: 4a3c624da9c765e4bb4695f751719031, type: 3}
+  <EcoPrefab>k__BackingField: {fileID: 5076718040675006074, guid: 2af0f5cf859325649a2fc86b4dacc883, type: 3}
   <BonusRegenPerSec>k__BackingField: 0.1
   <BonusCondition>k__BackingField: 2

@@ -16,7 +16,10 @@ MonoBehaviour:
   <Description>k__BackingField: Hardworking ecosystem engineers!
   <Icon>k__BackingField: {fileID: 2800000, guid: 2e3988957a1e5d8499668c4f5b181855, type: 3}
   <BaseRegenPerSec>k__BackingField: 0.4
+  <HasBonus>k__BackingField: 0
   <BonusDescription>k__BackingField: No bonuses
-  <EcoPrefab>k__BackingField: {fileID: 2594500678112148589, guid: a930d1cdae871ed4fb847a4d5ffbe9e6, type: 3}
+  <IsStackable>k__BackingField: 1
+  <MinimumWave>k__BackingField: 0
+  <EcoPrefab>k__BackingField: {fileID: 853722036377341804, guid: 1579084380b654d4bab11867c5b9d033, type: 3}
   <BonusRegenPerSec>k__BackingField: 0
   <BonusCondition>k__BackingField: 0

@@ -47,6 +47,7 @@ namespace BP.MissileCommand
             }
 
             gameUI = GetComponent<GameUI>();
+            upgrader = GetComponent<Upgrader>();
         }
 
         public override void Initialise() 
@@ -63,18 +64,20 @@ namespace BP.MissileCommand
             player = new();
             player.Initialise(
                 masterAsset.BaseSettings,
-                masterAsset.BasesRegister);
+                masterAsset.BasesRegister,
+                upgrader);
 
             gameUI.Initialize();
 
             waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
-            upgrader = GetComponent<Upgrader>();
+            
 
             scenery = new();
 
             App.Input.PauseClicked += PauseGame;
             App.Input.ContinueGameClicked += ContinueGame;
             Input.EndWaveContinueBtnClicked += EndWaveContinueBtnClicked;
+            Input.UpgradeSelected += UpgradeSelected;
         }
 
         private void Update()
@@ -97,6 +100,7 @@ namespace BP.MissileCommand
             }
 
             Input.EndWaveContinueBtnClicked -= EndWaveContinueBtnClicked;
+            Input.UpgradeSelected -= UpgradeSelected;
 
             GameStats.Shutdown();
 
@@ -313,17 +317,18 @@ namespace BP.MissileCommand
 
         }
 
-        private void UpgradeSelected()
+        private void UpgradeSelected(UpgradeData data)
         {
-            StartCoroutine(ImplementUpgradesAndTriggerNewWave());
+            StartCoroutine(ImplementUpgradesAndTriggerNewWave(data));
         }
 
-        private IEnumerator ImplementUpgradesAndTriggerNewWave()
+        private IEnumerator ImplementUpgradesAndTriggerNewWave(UpgradeData data)
         {
-            //close menus, await anims
+            upgrader.LogSelectedOffer(data);
+            gameUI.CloseUpgradePanel();
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return player.ApplyUpgrade(data); 
             
-            yield return null;
-
             StartNewWave();
         }
         #endregion

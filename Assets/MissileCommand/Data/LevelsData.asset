@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: LevelsData
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Levels
   <AutoWaveGenerator>k__BackingField:
-    useDebugWave: 0
-    useDebugTypes: 0
+    useDebugWave: 1
+    useDebugTypes: 1
     debugWaveIndex: 1
     debugAmmo: {x: 3, y: 0, z: 0}
-    debugAmmoSpeed: 10
+    debugAmmoSpeed: 7
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7

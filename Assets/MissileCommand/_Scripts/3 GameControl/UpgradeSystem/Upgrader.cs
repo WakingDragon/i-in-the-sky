@@ -77,7 +77,7 @@ namespace BP.MissileCommand
             foreach (var upgrade in allUpgrades)
             {
                 if(upgrade != null && 
-                    upgrade.MinimumWave >= waveIndex &&
+                    upgrade.MinimumWave <= waveIndex &&
                     !usedUnstackables.Contains(upgrade))
                 {
                     list.Add(upgrade);
@@ -86,5 +86,13 @@ namespace BP.MissileCommand
             return list;
         }
         #endregion
+
+        public void LogSelectedOffer(UpgradeData upgrade)
+        {
+            if(!upgrade.IsStackable)
+            {
+                usedUnstackables.Add(upgrade);
+            }
+        }
     }
 }

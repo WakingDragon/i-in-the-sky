@@ -20,7 +20,7 @@ namespace BP.MissileCommand
         public void EnableFiring() => canFire = true;
         public void DisableFiring() => canFire = false;
 
-        public void RequestFireCommand(Vector3 target)
+        public void FireBtnClicked(Vector3 target)
         {
             if(canFire) FireCommand?.Invoke(target);
         }
@@ -32,8 +32,7 @@ namespace BP.MissileCommand
 
         public void UpgradeOptionSelected(UpgradeData choice)
         {
-            MSDebug.LogConsole($"Selected upgrade:{choice.Name}");
-            //UpgradeSelected?.Invoke(choice);
+            UpgradeSelected?.Invoke(choice);
         }
     }
 }
