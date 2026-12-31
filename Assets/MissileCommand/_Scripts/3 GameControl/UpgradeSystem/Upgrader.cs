@@ -17,6 +17,13 @@ namespace BP.MissileCommand
 
         private List<UpgradeData> usedUnstackables = new();
 
+        #region lifecycle
+        public void NewGame()
+        {
+            usedUnstackables.Clear();
+        }
+        #endregion
+
         #region prepare offer
         public UpgradeOffer PrepareOffer(int waveIndex, bool inclBaseRepair = false)
         {

@@ -5,9 +5,6 @@ namespace BP.MissileCommand
     [CreateAssetMenu(fileName = "MasterAsset", menuName = "BP/MissileCommand/MasterAsset")]
     public class MasterAsset : ScriptableObject
     {
-        [Header("Environment")]
-        public GameObject EnvironmentPrefab;
-
         [field: Header("Player Settings")]
         [field: SerializeField]
         public BaseSettings BaseSettings { get; private set; }

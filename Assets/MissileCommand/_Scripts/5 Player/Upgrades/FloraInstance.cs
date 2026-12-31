@@ -1,6 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
 using System.Collections;
+using BP.Core.Foundation.Pooling;
 
 namespace BP.MissileCommand
 {
@@ -70,5 +71,10 @@ namespace BP.MissileCommand
             if(GameStats.Regen != null) GameStats.Regen.UnregisterRegenerator(this);
         }
 
+        public void RemoveAndRepool()
+        {
+            GameStats.Regen.UnregisterRegenerator(this);
+            Pooler.Release(gameObject);
+        }
     }
 }

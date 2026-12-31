@@ -15,7 +15,7 @@ GameObject:
   m_Layer: 0
   m_Name: Game
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.GameControl
   masterAsset: {fileID: 11400000, guid: 94f38540d00905b47aa193f911241954, type: 2}
-  gameUI: {fileID: 1355073586360778254}
 --- !u!114 &4118703164305467779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,8 +61,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.Upgrader
   baseRepairUpgrade: {fileID: 11400000, guid: bb8d068b6ed3e5f4f884a5a9b57fa48e, type: 2}
   allUpgrades:
+  - {fileID: 11400000, guid: df6d4bb0f9f6dc64381d99a59fa771c6, type: 2}
   - {fileID: 11400000, guid: b9866ff294006264595d56eb4e09f923, type: 2}
+  - {fileID: 11400000, guid: 096067134af7a8a47bd6866cba674727, type: 2}
+  - {fileID: 11400000, guid: 05b195dff3a0b034186da7549a9ca2f5, type: 2}
+  - {fileID: 11400000, guid: 1529ead9b69c9e446b8e3d43c12d5e37, type: 2}
+  - {fileID: 11400000, guid: 6dda731a2f1f58447abf7f2faa83adde, type: 2}
+  - {fileID: 11400000, guid: a5e7fccb98d51914eb90db38b33878b1, type: 2}
+  - {fileID: 11400000, guid: 5d3a72b39f662af4db58794e561feb8f, type: 2}
+  - {fileID: 11400000, guid: a9d81960cdb080846a1dd6ed1660a08b, type: 2}
   - {fileID: 11400000, guid: c49bdda1310dc25468f2cbdf713df8ab, type: 2}
+  - {fileID: 11400000, guid: 0ef13f6eb1490bf4c9128067548b7abc, type: 2}
+  - {fileID: 11400000, guid: fe94be91a290ea3418ec1d957d60b630, type: 2}
+  - {fileID: 11400000, guid: db7b70d5223da534eb4ea46992457ca8, type: 2}
 --- !u!114 &1355073586360778254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76,14 +86,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e70976d48c2eab642aab30f0e381c485, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MissileCommandUIController
-  soundtrack: {fileID: 0}
+  soundtrack: {fileID: 11400000, guid: 6e51ce50368253649b59d6f97e356ca8, type: 2}
   audioStuff:
-    btnClickSFX: {fileID: 0}
-    btnHoverSFX: {fileID: 0}
+    btnClickSFX: {fileID: 11400000, guid: 732dd701305c4b84b9de52d6d0f713a5, type: 2}
+    btnHoverSFX: {fileID: 11400000, guid: 6afb73e4192eb3d419647db16c720721, type: 2}
   defaultBgGradient:
     serializedVersion: 2
-    key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 1, g: 1, b: 1, a: 1}
+    key0: {r: 0, g: 0, b: 0, a: 1}
+    key1: {r: 0.11764706, g: 0.023529412, b: 0.11372549, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -110,8 +120,8 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  defaultFadeIn: 1
-  defaultFadeOut: 1
+  defaultFadeIn: 0.3
+  defaultFadeOut: 0.5
   reticulePanel: {fileID: 0}
   waveEndPanel: {fileID: 0}
   hudPanel: {fileID: 0}

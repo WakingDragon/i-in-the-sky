@@ -11,6 +11,9 @@ namespace BP.MissileCommand
     {
         public static GameControl Instance { get; private set; }
 
+        [Header("Set in inspector")]
+        [SerializeField] private SceneryController scenery;
+
         [Header("Assets")]
         [SerializeField] private MasterAsset masterAsset;
         private GameUI gameUI;
@@ -26,7 +29,7 @@ namespace BP.MissileCommand
         private int currentWaveIndex = 0;
         private WaveDataFactory waveFactory;
         public WaveData CurrentWave { get; private set; }
-        private SceneryController scenery;
+        
         private Enemy enemy;
         //private MissileCommandUIController appUI;
         private PlayerEntity player;
@@ -70,10 +73,8 @@ namespace BP.MissileCommand
             gameUI.Initialize();
 
             waveFactory = masterAsset.LevelsList.AutoWaveGenerator;
+            scenery.Initialise();
             
-
-            scenery = new();
-
             App.Input.PauseClicked += PauseGame;
             App.Input.ContinueGameClicked += ContinueGame;
             Input.EndWaveContinueBtnClicked += EndWaveContinueBtnClicked;
@@ -85,7 +86,7 @@ namespace BP.MissileCommand
             //tick the regen manager
             if (state != GameplayState.Playing || App.IsPaused) return;
 
-            GameStats.Regen.Tick(Time.deltaTime);
+            GameStats.Regen.Tick(Time.deltaTime, player.Builder);
         }
 
         public override void Shutdown()
@@ -125,7 +126,7 @@ namespace BP.MissileCommand
             {
                 enemy.Disable();
                 ClearupPool.ClearUp();
-                scenery.ClearScenery();
+                scenery.EndGameBreakdown();
                 //are there other things that need explicit resetting?
             }
 
@@ -138,8 +139,9 @@ namespace BP.MissileCommand
             //set starting stats
             GameStats.StartNewGame(CurrentWave);
 
-            scenery.CreateScenery(masterAsset.EnvironmentPrefab);
+            scenery.NewGamePrep();
             player.NewGameStarted();
+            upgrader.NewGame();
 
             //enemy structures
             TryCreateEnemy(masterAsset);
@@ -239,14 +241,12 @@ namespace BP.MissileCommand
         #region new wave
         public void StartNewWave()
         {
-            MetaState.SetLevelState(GameplayState.SettingUp);
+            state = GameplayState.SettingUp;
 
             currentWaveIndex++;
             CurrentWave = waveFactory.CreateWaveData(currentWaveIndex);
 
             GameStats.StartNewWave(CurrentWave);
-
-            //scenery - make any changes to scenery?
 
             player.PrepareForNewWave(CurrentWave);
 
@@ -264,7 +264,7 @@ namespace BP.MissileCommand
         {
             Input.DisableFiring();
             enemy.Disable();
-            MetaState.SetLevelState(GameplayState.Completing);
+            state = GameplayState.Completing;
             OnLevelStateChanged?.Invoke(GameplayState.Completing);
 
             var result = WaveResultFactory.CreateWaveResult(
@@ -360,7 +360,7 @@ namespace BP.MissileCommand
             ClearupPool.ClearUp();
 
             //clear scenery
-            scenery.ClearScenery();
+            scenery.EndGameBreakdown();
 
             App.GameInProgress = false;
             App.GameOverRevertToMenu();

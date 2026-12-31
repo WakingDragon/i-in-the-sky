@@ -57,6 +57,7 @@ namespace BP.MissileCommand
         public void NewGameStarted()
         {
             liveBasesList = Builder.PrepareNewBase();
+            upgrades.NewGame();
         }
 
         #endregion

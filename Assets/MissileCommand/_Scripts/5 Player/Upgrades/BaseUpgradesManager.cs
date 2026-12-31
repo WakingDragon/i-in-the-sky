@@ -63,6 +63,22 @@ namespace BP.MissileCommand
         }
         #endregion
 
+        public void NewGame()
+        {
+            //clear and reset the locs queue
+            sites.Clear();
+            BuildSpawnPosRegister();
+
+            //repack all the upgrades (and dereg from regen mgr)
+            foreach(var thing in dict)
+            {
+                var item = thing.Value;
+                item.RemoveAndRepool();
+            }
+
+            dict.Clear();
+        }
+
         public Coroutine ApplyUpgrade(UpgradeData upgrade)
         {
             if(upgrade is BaseUpgradeData)

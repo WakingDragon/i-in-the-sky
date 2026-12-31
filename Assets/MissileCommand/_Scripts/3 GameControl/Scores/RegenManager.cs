@@ -69,7 +69,7 @@ namespace BP.MissileCommand
             tickTimer = tickInterval;
         }
 
-        public void Tick(float dt)
+        public void Tick(float dt, BaseBuilder builder)
         {
             if(tickTimer > 0f)
             {
@@ -79,7 +79,7 @@ namespace BP.MissileCommand
 
             tickTimer = tickInterval;
 
-            TickRegenerators();
+            TickRegenerators(builder);
             //var regenThisInterval = totalRegenPerSec * tickInterval;
             //ProcessRegenIncrement(regenThisInterval);            
         }
@@ -118,21 +118,11 @@ namespace BP.MissileCommand
         #endregion
 
         #region regen logging
-        private void TickRegenerators()
+        private void TickRegenerators(BaseBuilder builder)
         {
-            float regenThisCycle = 0f;
-
-            foreach (var regen in regenerators)
-            {
-                if (regen != null && regen.IsRegenerating)
-                {
-                    var contribution = regen.RegenPerSec * tickInterval;
-                    regenThisCycle += contribution;
-                    Vector3 pos = regen.Position + Vector3.up * 5f;
-                    DoFloatingText(contribution, pos);
-                }
-            }
-
+            float regenThisCycle = RegenCalculator.CalculateInterval(
+                regenerators, tickInterval, builder.CalculateRemainingLifePods(),
+                GameplayConsts.MaxPodCount, ShowContribution);
             ProcessRegenIncrement(regenThisCycle);
         }
 
@@ -174,6 +164,11 @@ namespace BP.MissileCommand
             {
                 GameControl.Instance.GameOverWonCheck(out bool hasWon);
             }            
+        }
+
+        private void ShowContribution(IRegenerator regen, float amount)
+        {
+            DoFloatingText(amount, regen.Position + Vector3.up * 5f);
         }
 
         private void DoFloatingText(float regenIncr, Vector3 pos)
