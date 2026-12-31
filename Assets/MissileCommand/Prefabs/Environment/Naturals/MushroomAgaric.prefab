@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94f584844d737434f8213a54da977746, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.FloraInstance
+  model: {fileID: 1803158016494498730}
+  modelScale: 18
+  growDuration: 1
 --- !u!1001 &3912588607493199229
 PrefabInstance:
   m_ObjectHideFlags: 0

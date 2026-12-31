@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33bc7801c95ec8643b1a8e71d66a669e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.BaseManager
+  repairBaseVFX: {fileID: 11400000, guid: 2cb0891621f72b14f8c27d30bde4c7da, type: 2}
   playerAmmoData: {fileID: 11400000, guid: 3969ad7f7c13bd24ca367629f7fa3d93, type: 2}
 --- !u!114 &2197805226019715460
 MonoBehaviour:
@@ -58,5 +59,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f0a55bd6e5a86458c58ea2343fec8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.BaseUpgradesManager
-  upgradeVFX: {fileID: 11400000, guid: 2cb0891621f72b14f8c27d30bde4c7da, type: 2}
-  dict: []
+  upgradeVFX: {fileID: 11400000, guid: 74d1e0fe6ea686242ae6b217262f4189, type: 2}

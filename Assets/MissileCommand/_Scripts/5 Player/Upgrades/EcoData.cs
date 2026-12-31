@@ -15,7 +15,7 @@ namespace BP.MissileCommand
 
         [field:Header("Bonus regen")]
         [field: SerializeField]
-        public float BonusRegenPerSec { get; private set; } = 0.2f;
+        public float Bonus { get; private set; } = 0.2f;
 
         [field: SerializeField]
         public EcoItemBonusCondition BonusCondition { get; private set; }

@@ -306,7 +306,7 @@ namespace BP.MissileCommand
             yield return close.WaitForCompletion();
 
             //prepare upgrade offer
-            var inclBaseRepair = player.Builder.DoAnyPodsNeedRepair();
+            var inclBaseRepair = player.Builder.DoAnyPodsNeedRepair(out BaseUnitSnapshot toRepair);
             var offer = upgrader.PrepareOffer(currentWaveIndex, inclBaseRepair);
 
             //show upgrader
@@ -337,36 +337,24 @@ namespace BP.MissileCommand
         public void GameOverLostCheck(out bool hasLost)
         {
             hasLost = player.IsGameOverLost();
-            if (hasLost)
-            {
-                StartCoroutine(GameOverSequence("YOU DIED"));
-                
-            }
-
+            if (hasLost) StartCoroutine(GameOverSequence("YOU DIED"));
         }
 
         public void GameOverWonCheck(out bool hasWon)
         {
             hasWon = GameStats.Regen.RegenComplete;
-            if (hasWon)
-            {
-                StartCoroutine(GameOverSequence("YOU WON"));
-            }
+            if (hasWon) StartCoroutine(GameOverSequence("YOU WON"));
         }
 
         private IEnumerator GameOverSequence(string msg)
         {
-            Time.timeScale = 0f;
-            Input.DisableFiring();
+            App.PauseSystem();
+            SetUIInputMode();
             enemy.Disable();
+            gameUI.HideGameplayUI();
 
-            yield return StartCoroutine(
-                gameUI.OpenOverlayAlert(msg)
-                );
-
-            MetaState.SetHasLiveGame(false);
-            MetaState.SetAppState(AppState.Menu);
-            MetaState.SetHasLiveGame(false);
+            yield return OpenOverlay(msg);
+            yield return new WaitForSecondsRealtime(1f);
 
             //clear up all projectiles/fx/etc
             ClearupPool.ClearUp();
@@ -374,12 +362,11 @@ namespace BP.MissileCommand
             //clear scenery
             scenery.ClearScenery();
 
-            App.Input.SetInputMode(MouseInputMode.UI);
-            App.appUI.ShowMenu();
-            gameUI.HideGameplayUI();
+            App.GameInProgress = false;
+            App.GameOverRevertToMenu();
 
-            yield return new WaitForSecondsRealtime(1f);
-            yield return StartCoroutine(gameUI.CloseOverlayAlert());
+            
+            yield return CloseOverlay();
         }
         #endregion
 

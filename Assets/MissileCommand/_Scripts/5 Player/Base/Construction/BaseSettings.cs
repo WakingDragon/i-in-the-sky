@@ -11,8 +11,11 @@ namespace BP.MissileCommand
         [field: SerializeField] public BaseUnit PodPrefab;
         [field: SerializeField] public BaseUnit TowerPrefab;
 
-        [field: SerializeField] private float StartHealth = 100f;
-        [field: SerializeField] private float StartShield = 200f;
+        [field: SerializeField] 
+        public float StartHealth { get; private set; } = 100f;
+
+        [field: SerializeField] 
+        public float StartShield { get; private set; } = 200f;
         [field: SerializeField] private float StartRegenPerSec = 5f;
 
 

@@ -83,14 +83,6 @@ namespace BP.MissileCommand
          }
         #endregion
 
-        public void ShowMenu()
-        {
-            //if (splashPanel.IsVisible) splashPanel.Toggle(false);
-            //if (settingsPanel.IsVisible) settingsPanel.Toggle(false);
-            if (MetaState.GameInProgress) HideGameplayUI();
-            //menuPanel.Toggle(true);
-        }
-
         #region GameUI: HUD
         public void ShowGameplayUI()
         {

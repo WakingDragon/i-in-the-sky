@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 906e6fd975578c04397ce1fc84a923a0, type: 3}
-  m_Name: Mushroom
+  m_Name: Maple_tree
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.EcoData
-  <Name>k__BackingField: MAGIC MUSHROOMS
-  <Description>k__BackingField: Hardworking ecosystem engineers!
-  <Icon>k__BackingField: {fileID: 2800000, guid: 2e3988957a1e5d8499668c4f5b181855, type: 3}
+  <Name>k__BackingField: MAPLE TREE
+  <Description>k__BackingField: Powerful soil regenerator and habitat.
+  <Icon>k__BackingField: {fileID: 2800000, guid: 31f5b62bb673c7a45b332d4b850eadbf, type: 3}
   <BaseRegenPerSec>k__BackingField: 0.4
   <HasBonus>k__BackingField: 0
-  <BonusDescription>k__BackingField: No bonuses
+  <BonusDescription>k__BackingField: No bonus
   <IsStackable>k__BackingField: 1
   <MinimumWave>k__BackingField: 0
-  <EcoPrefab>k__BackingField: {fileID: 853722036377341804, guid: 1579084380b654d4bab11867c5b9d033, type: 3}
-  <BonusRegenPerSec>k__BackingField: 0
+  <EcoPrefab>k__BackingField: {fileID: 3818356857058092003, guid: 92c42617e1f45f842855fce9aab1abd1, type: 3}
+  <Bonus>k__BackingField: 0.1
   <BonusCondition>k__BackingField: 0

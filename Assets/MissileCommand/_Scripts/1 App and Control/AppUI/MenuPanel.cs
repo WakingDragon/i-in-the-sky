@@ -30,7 +30,7 @@ namespace BP.MissileCommand.UIToolkit
 
         protected override void OnShow()
         {
-            if(MetaState.GameInProgress)
+            if(App.GameInProgress)
             {
                 continueBtn.style.display = DisplayStyle.Flex;
             }

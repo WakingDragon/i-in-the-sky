@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906e6fd975578c04397ce1fc84a923a0, type: 3}
+  m_Name: Birch_tree
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.EcoData
+  <Name>k__BackingField: SILVER BIRCH
+  <Description>k__BackingField: Powerful soil regenerator and habitat.
+  <Icon>k__BackingField: {fileID: 2800000, guid: 31f5b62bb673c7a45b332d4b850eadbf, type: 3}
+  <BaseRegenPerSec>k__BackingField: 0.4
+  <HasBonus>k__BackingField: 0
+  <BonusDescription>k__BackingField: No bonus
+  <IsStackable>k__BackingField: 1
+  <MinimumWave>k__BackingField: 0
+  <EcoPrefab>k__BackingField: {fileID: 1374357966681411126, guid: 192206d44dd0c5546902866e3deb4ad4, type: 3}
+  <Bonus>k__BackingField: 0.1
+  <BonusCondition>k__BackingField: 0

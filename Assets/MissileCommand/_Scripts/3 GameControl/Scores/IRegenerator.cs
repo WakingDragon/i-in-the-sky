@@ -10,5 +10,11 @@ namespace BP.MissileCommand
 
         Vector3 Position { get; }
     }
+
+    public interface IRegenBonusProvider
+    {
+        float Bonus { get; }
+        EcoItemBonusCondition BonusCondition { get; }
+    }
 }
 

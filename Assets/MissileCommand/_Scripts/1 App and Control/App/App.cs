@@ -74,13 +74,13 @@ namespace BP.MissileCommand
 
         public static void ShowPauseMenu()
         {
-
+            appUI.ShowMenu();
         }
         #endregion
 
         ///when newgame is triggered, app hands off to gamecontrol
         ///gc will then ask UI for timings on the interstitial tween and any other tweens needed (e.g. hud start up)
-        #region new game sequence
+        #region start game sequence
         private static void NewGameClicked()
         {
             State = AppState.Loading;
@@ -94,6 +94,14 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        
+        #region end game sequence
+        public static void GameOverRevertToMenu()
+        {
+            State = AppState.Menu;
+            appUI.ShowMenu();
+        }
+        #endregion
+
+
     }
 }

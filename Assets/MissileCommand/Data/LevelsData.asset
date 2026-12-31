@@ -17,7 +17,7 @@ MonoBehaviour:
     useDebugTypes: 1
     debugWaveIndex: 1
     debugAmmo: {x: 3, y: 0, z: 0}
-    debugAmmoSpeed: 7
+    debugAmmoSpeed: 8
     <StartAtIndex>k__BackingField: 0
     multiplierIncrPower: 0.6
     nMinusCap: 7

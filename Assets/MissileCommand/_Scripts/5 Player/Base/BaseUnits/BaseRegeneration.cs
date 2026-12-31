@@ -34,7 +34,6 @@ namespace BP.MissileCommand
         {
             if(!snapshot.IsRegenerating) GameStats.Regen.UnregisterRegenerator(this);
         }
-
         
     }
 }

@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3d2ced21ceed8458e3e83861bb13ac, type: 3}
   m_Name: MasterAsset
   m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.MasterAsset
-  EnvironmentPrefab: {fileID: 1678836367427244497, guid: aae9b322c1092c44a99b323d96d21c6f, type: 3}
+  EnvironmentPrefab: {fileID: 5654976451073959052, guid: c962b476a9ee53d419bda91b6c7c7aa3, type: 3}
   <BaseSettings>k__BackingField:
     BaseManagerPrefab: {fileID: 9220237016937714137, guid: 90a93028960ebe14ea1d19cf679bfec5, type: 3}
     PodPrefab: {fileID: 882831568445216413, guid: 391e5821717d8a1419ca600eb6cadcaf, type: 3}
     TowerPrefab: {fileID: -2535610405144480082, guid: f817f648046838f42a8d58d00223e550, type: 3}
-    StartHealth: 100
-    StartShield: 200
+    <StartHealth>k__BackingField: 100
+    <StartShield>k__BackingField: 200
     StartRegenPerSec: 0.5
     PodLocations:
     - {x: -26.7, y: 0, z: 0.1}

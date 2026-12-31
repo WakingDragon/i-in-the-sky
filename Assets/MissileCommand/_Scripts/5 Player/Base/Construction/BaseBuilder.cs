@@ -10,6 +10,8 @@ namespace BP.MissileCommand
     /// </summary>
     public class BaseBuilder : MonoBehaviour
     {
+        [SerializeField] private VFXData repairBaseVFX;
+
         [SerializeField]
         private ProjectileData playerAmmoData;
 
@@ -110,7 +112,7 @@ namespace BP.MissileCommand
         }
         #endregion
 
-        #region rebuild tower for new wave
+        #region rebuild tower or base
         public void RebuildTowersForNextWave()
         {
             var towerSettings = profile.GetTowerParams();
@@ -119,6 +121,21 @@ namespace BP.MissileCommand
                 tower.Snapshot.Health = towerSettings.Health;
                 tower.Snapshot.SetShield(towerSettings.Shield);
                 tower.UpdateSnapshot(tower.Snapshot);
+            }
+        }
+
+        public void RepairPod(BaseUnitSnapshot toRepair)
+        {
+            toRepair.Health = profile.StartHealth;
+            toRepair.SetShield(profile.StartShield);
+
+            foreach (var pod in pods)
+            {
+                if(pod.Snapshot == toRepair)
+                {
+                    repairBaseVFX.Play(pod.transform.position);
+                    pod.UpdateSnapshot(pod.Snapshot);
+                }
             }
         }
         #endregion
@@ -136,12 +153,18 @@ namespace BP.MissileCommand
             return surviving;
         }
 
-        public bool DoAnyPodsNeedRepair()
+        public bool DoAnyPodsNeedRepair(out BaseUnitSnapshot toRepair)
         {
             foreach(var snapshot in liveSnapshots)
             {
-                if (snapshot.NeedsRepair) return true;
+                if (snapshot.NeedsRepair)
+                {
+                    toRepair = snapshot;
+                    return true;
+                }
             }
+            
+            toRepair = null;
             return false;
         }
         #endregion

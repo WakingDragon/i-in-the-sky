@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906e6fd975578c04397ce1fc84a923a0, type: 3}
+  m_Name: Plum_tree
+  m_EditorClassIdentifier: Assembly-CSharp::BP.MissileCommand.EcoData
+  <Name>k__BackingField: WILD PLUM TREE
+  <Description>k__BackingField: Rich source of food and nutrients to the ecosystem.
+  <Icon>k__BackingField: {fileID: 2800000, guid: 31f5b62bb673c7a45b332d4b850eadbf, type: 3}
+  <BaseRegenPerSec>k__BackingField: 0.3
+  <HasBonus>k__BackingField: 1
+  <BonusDescription>k__BackingField: BONUS! 0.2/s for every active pod
+  <IsStackable>k__BackingField: 1
+  <MinimumWave>k__BackingField: 0
+  <EcoPrefab>k__BackingField: {fileID: 5431815094581532430, guid: 19793ed13cd010a49aff0c98d23d5bf7, type: 3}
+  <Bonus>k__BackingField: 0.2
+  <BonusCondition>k__BackingField: 2
